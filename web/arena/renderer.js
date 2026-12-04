@@ -106,6 +106,9 @@ export class ArenaRenderer {
         case 'projectile':
           this._spawnSparks(ev.x, ev.y, 3, ev.side === 'away' ? '#ff944d' : '#7aa4ff', 42, 0.18);
           break;
+        case 'wallHit':
+          this._onWallHit(ev);
+          break;
         case 'ko':
           this._onKo(ev);
           break;
@@ -282,6 +285,22 @@ export class ArenaRenderer {
     this.screenShake = Math.min(2.6, this.screenShake + (r >= 50 ? 1.7 : 1.0));
   }
 
+  _onWallHit(ev) {
+    const x = Number(ev.x) || 0;
+    const y = Number(ev.y) || 0;
+    this._spawnSparks(x, y, 6, '#ffcf70', 78, 0.24);
+    this._spawnSparks(x, y, 4, '#c2cee8', 54, 0.2);
+    this.burstRings.push({
+      x,
+      y,
+      radius: 10,
+      life: 0,
+      maxLife: 0.16,
+      color: '#ffd166',
+      lineWidth: 1.6,
+    });
+  }
+
   _onKo(ev) {
     const col = ev.side === 'away' ? '#ff6b7a' : '#85a6ff';
     this.burstRings.push({
@@ -434,7 +453,10 @@ export class ArenaRenderer {
     this._drawArenaFloor(ctx, battleView);
 
     if (battleView) {
+      const obstacles = battleView.obstacles || [];
+      this._drawObstacles(ctx, obstacles, 'ground');
       this._drawZones(ctx, battleView.zones || []);
+      this._drawObstacles(ctx, obstacles, 'solid');
       this._drawAfterimages(ctx);
       this._drawUnits(ctx, battleView.units || [], battleView);
       this._drawProjectiles(ctx, battleView.projectiles || []);
@@ -571,6 +593,206 @@ export class ArenaRenderer {
     ctx.arc(LOGICAL_W / 2, LOGICAL_H / 2, 54, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
+  }
+
+  _drawObstacles(ctx, obstacles, layer = 'all') {
+    if (!Array.isArray(obstacles) || obstacles.length === 0) return;
+    for (const o of obstacles) {
+      if (!o) continue;
+      const isLava = o.kind === 'lava';
+      if (layer === 'ground' && !isLava) continue;
+      if (layer === 'solid' && isLava) continue;
+
+      if (isLava) {
+        this._drawLavaObstacle(ctx, o);
+      } else if (o.kind === 'pillar') {
+        this._drawPillarObstacle(ctx, o);
+      } else {
+        this._drawWallObstacle(ctx, o);
+      }
+    }
+  }
+
+  _drawLavaObstacle(ctx, o) {
+    ctx.save();
+    ctx.beginPath();
+    if (o.shape === 'circle') {
+      const r = Math.max(8, o.r || 20);
+      ctx.arc(o.x, o.y, r, 0, Math.PI * 2);
+    } else {
+      ctx.rect(o.x, o.y, o.w || 40, o.h || 40);
+    }
+
+    // 어두운 붉은 용암 바닥
+    ctx.fillStyle = '#380b10';
+    ctx.fill();
+
+    // 일렁이는 주황 용암 금 (클리핑 내부)
+    ctx.save();
+    ctx.clip();
+    const minX = o.shape === 'circle' ? o.x - (o.r || 20) : o.x;
+    const minY = o.shape === 'circle' ? o.y - (o.r || 20) : o.y;
+    const spanW = o.shape === 'circle' ? (o.r || 20) * 2 : (o.w || 40);
+    const spanH = o.shape === 'circle' ? (o.r || 20) * 2 : (o.h || 40);
+
+    const pulse = 0.42 + 0.24 * Math.sin(this.elapsed * 3.1 + minX * 0.05);
+    const lavaGlow = ctx.createLinearGradient(minX, minY, minX + spanW, minY + spanH);
+    lavaGlow.addColorStop(0, `rgba(255, 90, 36, ${pulse.toFixed(3)})`);
+    lavaGlow.addColorStop(0.5, `rgba(255, 162, 54, ${(pulse * 0.72).toFixed(3)})`);
+    lavaGlow.addColorStop(1, `rgba(214, 42, 58, ${pulse.toFixed(3)})`);
+    ctx.fillStyle = lavaGlow;
+    ctx.fillRect(minX, minY, spanW, spanH);
+
+    // 용암 맥동 물결선
+    ctx.strokeStyle = `rgba(255, 206, 102, ${(0.36 + 0.2 * Math.sin(this.elapsed * 4.2)).toFixed(3)})`;
+    ctx.lineWidth = 1.6;
+    for (let y = minY + 14; y < minY + spanH - 6; y += 26) {
+      const wave = Math.sin(this.elapsed * 2.4 + y * 0.09) * 5;
+      ctx.beginPath();
+      ctx.moveTo(minX + 4, y + wave);
+      ctx.quadraticCurveTo(minX + spanW * 0.5, y - wave, minX + spanW - 4, y + wave * 0.6);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 경계 난간선
+    ctx.strokeStyle = '#ff7b47';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 224, 150, 0.45)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([6, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  _drawPillarObstacle(ctx, o) {
+    ctx.save();
+    if (o.shape === 'rect') {
+      this._drawWallObstacle(ctx, o);
+      ctx.restore();
+      return;
+    }
+    const x = o.x;
+    const y = o.y;
+    const r = Math.max(8, o.r || 20);
+
+    // 바닥 그림자
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+    ctx.beginPath();
+    ctx.ellipse(x + 2.5, y + 4.5, r * 1.04, r * 0.96, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 기단 테두리
+    ctx.fillStyle = '#20263a';
+    ctx.beginPath();
+    ctx.arc(x, y, r + 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 입체 원형 석주 본체
+    const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.12, x, y, r);
+    grad.addColorStop(0, '#7c87ab');
+    grad.addColorStop(0.55, '#464f6e');
+    grad.addColorStop(1, '#23283b');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 돌 테두리
+    ctx.strokeStyle = '#9aa6cf';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // 상단 하이라이트 호 & 내곽 링
+    ctx.strokeStyle = 'rgba(232, 240, 255, 0.42)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.72, -Math.PI * 0.85, -Math.PI * 0.15);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(20, 24, 38, 0.55)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.52, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  _drawWallObstacle(ctx, o) {
+    ctx.save();
+    if (o.shape === 'circle') {
+      this._drawPillarObstacle(ctx, o);
+      ctx.restore();
+      return;
+    }
+    const x = o.x;
+    const y = o.y;
+    const w = Math.max(8, o.w || 40);
+    const h = Math.max(8, o.h || 16);
+    const rad = Math.min(5, w * 0.25, h * 0.25);
+
+    // 그림자
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+    this._roundRectPath(ctx, x + 2, y + 4, w, h, rad);
+    ctx.fill();
+
+    // 두꺼운 석조 장벽 본체
+    const grad = ctx.createLinearGradient(x, y, x, y + h);
+    grad.addColorStop(0, '#626c8f');
+    grad.addColorStop(0.45, '#3b425d');
+    grad.addColorStop(1, '#24293d');
+    ctx.fillStyle = grad;
+    this._roundRectPath(ctx, x, y, w, h, rad);
+    ctx.fill();
+
+    // 석재 이음매 줄
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(15, 18, 30, 0.45)';
+    ctx.lineWidth = 1;
+    if (w >= h) {
+      for (let bx = x + 18; bx < x + w - 4; bx += 22) {
+        ctx.beginPath();
+        ctx.moveTo(bx, y);
+        ctx.lineTo(bx, y + h);
+        ctx.stroke();
+      }
+    } else {
+      for (let by = y + 18; by < y + h - 4; by += 22) {
+        ctx.beginPath();
+        ctx.moveTo(x, by);
+        ctx.lineTo(x + w, by);
+        ctx.stroke();
+      }
+    }
+    // 상단 베벨 하이라이트
+    ctx.fillStyle = 'rgba(225, 234, 255, 0.22)';
+    ctx.fillRect(x, y, w, Math.min(3, h * 0.3));
+    ctx.restore();
+
+    // 외곽 테두리
+    ctx.strokeStyle = '#8b97bf';
+    ctx.lineWidth = 1.6;
+    this._roundRectPath(ctx, x, y, w, h, rad);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  _roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
   }
 
   _drawZones(ctx, zones) {

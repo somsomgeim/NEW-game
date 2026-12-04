@@ -60,19 +60,45 @@
           <p id="match-brief-text" class="brief-text"></p>
         </div>
 
-        <div class="card opponent-card">
-          <div class="card-head">
-            <div>
-              <span class="eyebrow">다음 상대 스카우트</span>
-              <h2 id="opp-name" class="card-title">-</h2>
+        <div id="matchup-vs-card" class="card vs-matchup-card">
+          <div class="vs-top-row">
+            <div class="vs-side vs-home">
+              <span class="vs-club-tag">우리 구단</span>
+              <div class="vs-power-num" id="vs-home-power">전력 0</div>
+              <div class="vs-lvl-sub" id="vs-home-lvl">Lv.1.0</div>
             </div>
-            <div class="opp-meta">
+            <div class="vs-center">
+              <span class="vs-mark">VS</span>
+              <span id="vs-verdict-badge" class="badge vs-verdict">박빙</span>
+            </div>
+            <div class="vs-side vs-away">
               <span id="opp-style" class="badge badge-style">-</span>
-              <span id="opp-power" class="power-pill">전투력 0</span>
+              <div class="vs-club-name" id="opp-name">-</div>
+              <div class="vs-power-num away" id="opp-power">전력 0</div>
             </div>
           </div>
+
+          <div class="vs-power-bar" aria-label="전력 비교">
+            <div id="vs-bar-home" class="vs-bar-fill home" style="width: 50%"></div>
+            <div id="vs-bar-away" class="vs-bar-fill away" style="width: 50%"></div>
+          </div>
+
+          <div id="vs-map-banner" class="vs-map-banner">
+            <span id="vs-map-name" class="vs-map-name">🗺 개활 투기장</span>
+            <span id="vs-map-hint" class="vs-map-hint">장애물 없음</span>
+          </div>
+
+          <div class="vs-threat-box">
+            <div id="opp-ace-line" class="vs-threat-line">상대 정보 확인 중</div>
+            <div id="opp-role-pills" class="vs-role-pills"></div>
+          </div>
+
           <div id="opp-preview-grid" class="mini-formation-grid" aria-label="상대 진형 미리보기"></div>
-          <div id="opp-ace-line" class="opp-ace-line"></div>
+
+          <div class="vs-card-foot">
+            <span class="muted-xs">상대 3×5 진형 · 앞줄부터 전열</span>
+            <button id="btn-goto-squad" class="btn-xs btn-accent-outline" type="button">⚙ 전술/배치 변경</button>
+          </div>
         </div>
 
         <div class="match-actions-grid">
@@ -152,7 +178,7 @@
           <div class="card-head compact">
             <div>
               <h2 class="section-title">출전 진형 (3×5)</h2>
-              <p id="lineup-hint" class="muted-xs">칸 또는 선수를 탭한 뒤 놓을 칸을 탭하세요 (탭-투-스왑)</p>
+              <p id="lineup-hint" class="muted-xs">드래그로 이동·교체 (보드 밖 드롭=해제) · 짧은 탭=전술/오프닝</p>
             </div>
             <div class="seg-mini">
               <button class="seg-btn lineup-mode-btn active" data-mode="league5" type="button">5v5</button>
@@ -168,15 +194,29 @@
           <div id="formation-grid" class="formation-grid"></div>
           <div class="formation-labels bottom">
             <span>후열 (지원·원거리)</span>
-            <button id="btn-clear-slot-sel" class="link-btn hidden" type="button">선택 해제</button>
+            <span class="muted-xs">밖으로 드래그 시 벤치 복귀</span>
           </div>
 
-          <div id="opening-action-bar" class="opening-action-bar hidden">
+          <div id="squad-quick-bar" class="squad-quick-bar hidden">
             <div class="opening-bar-head">
-              <span id="opening-unit-name" class="opening-title">오프닝 2.5초 행동</span>
-              <button id="btn-remove-from-lineup" class="btn-xs btn-danger-outline" type="button">벤치로</button>
+              <div class="quick-unit-head">
+                <span id="quick-unit-name" class="opening-title">선수 퀵 설정</span>
+                <span id="quick-unit-cls" class="muted-xs"></span>
+              </div>
+              <div class="quick-unit-btns">
+                <button id="btn-quick-detail" class="btn-xs btn-accent-outline" type="button">맞춤/상세 ⚙</button>
+                <button id="btn-remove-from-lineup" class="btn-xs btn-danger-outline" type="button">벤치로</button>
+                <button id="btn-close-quick-bar" class="btn-xs" type="button">닫기</button>
+              </div>
             </div>
-            <div id="opening-chips" class="chip-row"></div>
+            <div class="quick-sub-section">
+              <div class="quick-sub-label">대표 · 맞춤 전술 (원탭 적용)</div>
+              <div id="quick-tactic-chips" class="chip-row"></div>
+            </div>
+            <div class="quick-sub-section">
+              <div class="quick-sub-label">초반 2.5초 오프닝</div>
+              <div id="opening-chips" class="chip-row"></div>
+            </div>
           </div>
         </div>
 
@@ -319,6 +359,7 @@
           <div class="battle-title-group">
             <span id="battle-mode-title" class="battle-title">정규 5v5</span>
             <span id="battle-opp-name" class="battle-opp">vs 라이벌</span>
+            <span id="battle-map-badge" class="battle-map-pill hidden"></span>
           </div>
           <div class="battle-timer-group">
             <span id="battle-order-buff" class="battle-buff-pill hidden"></span>

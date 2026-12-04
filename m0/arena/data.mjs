@@ -522,3 +522,139 @@ export const STORY_STAGES = {
   2: { stage: 3, title: '옛 사천왕과의 재회', goal: '2부 리그 4위 이내로 승격' },
   1: { stage: 4, title: '용사 파티 올스타를 꺾고 마왕성 탈환', goal: '1부 리그 우승' },
 };
+
+// ─────────────────────────────────────────────────────────────
+// 직업별 대표 전술 15종 + 조건→행동 매크로 (Y-464 · ARENA-F4)
+// behavior: battle.mjs 전투 AI가 해석하는 대표 행동 키
+// rules: 위에서부터 평가하는 매크로(최대 3줄) — { cond: MACRO_CONDS id, action: MACRO_ACTIONS id }
+// ─────────────────────────────────────────────────────────────
+export const MACRO_CONDS = [
+  { id: 'enemyCluster2', name: '적 2명+ 밀집', desc: '반경 75px 안에 적 2명 이상이 모여 있을 때' },
+  { id: 'enemyCluster3', name: '적 3명+ 밀집', desc: '반경 75px 안에 적 3명 이상이 모여 있을 때' },
+  { id: 'allyLow50', name: '아군 HP 50%↓', desc: '아군 중 한 명이라도 HP 50% 이하일 때' },
+  { id: 'selfLow40', name: '내 HP 40%↓', desc: '내 HP가 40% 이하일 때' },
+  { id: 'enemyBackline', name: '적 후열 생존', desc: '적 원거리·지원가가 살아 있을 때' },
+  { id: 'enemyLow35', name: '적 HP 35%↓', desc: '적 중 HP 35% 이하가 있을 때' },
+  { id: 'always', name: '항상', desc: '조건 없이 항상' },
+];
+export const MACRO_COND_BY_ID = Object.fromEntries(MACRO_CONDS.map((c) => [c.id, c]));
+
+export const MACRO_ACTIONS = [
+  { id: 'castAoe', name: '광역기 우선', desc: '밀집 지점을 노려 범위 스킬을 먼저 쓴다' },
+  { id: 'castCc', name: 'CC기 우선', desc: '기절·빙결·감속 스킬을 먼저 쓴다' },
+  { id: 'castHeal', name: '치유·보호막 우선', desc: '치유·보호막 스킬을 먼저 쓴다' },
+  { id: 'castBuff', name: '버프·소환 우선', desc: '버프·소환 스킬을 먼저 쓴다' },
+  { id: 'diveBackline', name: '후열 침투', desc: '전열을 우회해 적 원거리·지원가를 노린다' },
+  { id: 'tauntHold', name: '전방 도발 사수', desc: '전방을 지키며 주변 적의 어그로를 끈다' },
+  { id: 'kiteRetreat', name: '거리 벌리기', desc: '다가오는 적에게서 물러나며 싸운다' },
+  { id: 'focusLow', name: '빈사 적 점사', desc: 'HP가 낮은 적을 끝까지 쫓아 처치한다' },
+];
+export const MACRO_ACTION_BY_ID = Object.fromEntries(MACRO_ACTIONS.map((a) => [a.id, a]));
+
+export const MACRO_MAX_RULES = 3;
+
+function tp(id, name, icon, role, summary, behavior, aggression, teamwork, targetPriority, engageRange, comboRole, protectBackline, rules) {
+  return { id, name, icon, role, summary, behavior, aggression, teamwork, targetPriority, engageRange, comboRole, protectBackline, rules };
+}
+
+export const TACTIC_PRESETS = [
+  // 전열/탱커
+  tp('iron_taunt', '도발 철벽 수호', '🛡', 'tank', '전방을 지키며 주변 적의 어그로를 끌고 보호막을 우선한다', 'tauntWall',
+    2, 3, 'nearest', 'close', 'opener', false,
+    [{ cond: 'selfLow40', action: 'castHeal' }, { cond: 'always', action: 'tauntHold' }]),
+  tp('vanguard_breaker', '선봉 돌파', '⚡', 'tank', '적 전열에 정면으로 부딪혀 군중제어로 한타를 연다', 'vanguardDive',
+    4, 2, 'nearest', 'close', 'opener', false,
+    [{ cond: 'enemyCluster2', action: 'castCc' }]),
+  tp('backline_bodyguard', '후열 밀착 경호', '⚔', 'tank', '아군 후열 곁에 붙어 다가오는 적을 즉시 막아선다', 'bodyguard',
+    2, 4, 'threat', 'default', 'adaptive', true,
+    [{ cond: 'allyLow50', action: 'castHeal' }]),
+  tp('counter_fortress', '반격 버티기', '🏰', 'tank', '자리를 지키며 생존기를 아끼지 않고 반격으로 버틴다', 'fortress',
+    1, 2, 'nearest', 'close', 'adaptive', false,
+    [{ cond: 'selfLow40', action: 'castHeal' }]),
+  // 근접/전사/암살
+  tp('whirlwind_dive', '적진 광역 난사', '🌪', 'melee', '적이 2명 이상 모인 곳으로 파고들어 광역기를 최우선으로 난사한다', 'aoeDive',
+    4, 2, 'nearest', 'close', 'adaptive', false,
+    [{ cond: 'enemyCluster2', action: 'castAoe' }]),
+  tp('backline_assassin', '후열 암살 침투', '🗡', 'melee', '전열을 무시하고 측면으로 우회해 적 지원가·원딜을 암살한다', 'assassinFlank',
+    4, 1, 'support', 'close', 'finisher', false,
+    [{ cond: 'enemyBackline', action: 'diveBackline' }]),
+  tp('finisher_hunter', '빈사 처형 사냥', '💀', 'melee', '체력이 낮은 적을 집요하게 추격해 처형한다', 'executeLow',
+    3, 2, 'lowHp', 'close', 'finisher', false,
+    [{ cond: 'enemyLow35', action: 'focusLow' }]),
+  tp('skirmish_duelist', '각개 격파 결투', '🔥', 'melee', '가장 위협적인 적 한 명을 골라 콤보로 점사한다', 'duelist',
+    3, 1, 'threat', 'default', 'opener', false,
+    []),
+  // 원거리/마법
+  tp('kite_sniper', '최대 사거리 카이팅', '🏹', 'ranged', '다가오는 적을 피해 최대 사거리에서 안전하게 사격한다', 'kiteSafe',
+    2, 2, 'nearest', 'far', 'adaptive', false,
+    [{ cond: 'selfLow40', action: 'kiteRetreat' }]),
+  tp('aoe_bombard', '밀집 폭격 포화', '☄', 'ranged', '적이 모인 지점을 먼저 겨냥해 광역 마법을 퍼붓는다', 'aoeBombard',
+    2, 3, 'nearest', 'far', 'adaptive', false,
+    [{ cond: 'enemyCluster2', action: 'castAoe' }]),
+  tp('priority_snipe', '후열 저격수', '🎯', 'ranged', '적 힐러·원딜을 먼저 저격한다', 'snipeBack',
+    2, 2, 'support', 'far', 'finisher', false,
+    []),
+  tp('control_weaver', '군중제어 방해', '❄', 'ranged', '기절·빙결·감속 같은 군중제어 스킬을 최우선으로 쓴다', 'ccControl',
+    2, 3, 'threat', 'far', 'opener', false,
+    [{ cond: 'enemyCluster2', action: 'castCc' }]),
+  // 지원/소환
+  tp('triage_healer', '위급 집중 케어', '💚', 'support', '풀피 치유 낭비를 막고 HP 60% 이하 아군을 최우선으로 회복한다', 'triageHeal',
+    1, 4, 'nearest', 'far', 'adaptive', false,
+    [{ cond: 'allyLow50', action: 'castHeal' }]),
+  tp('war_support', '전투 버프·소환 지원', '✨', 'support', '버프와 소환을 끊기지 않게 유지한다', 'warSupport',
+    2, 3, 'nearest', 'default', 'adaptive', false,
+    [{ cond: 'always', action: 'castBuff' }]),
+  tp('curse_disruptor', '약화·저주 교란', '🌀', 'support', '위협적인 적을 약화·군중제어로 방해한다', 'disruptor',
+    2, 3, 'threat', 'default', 'opener', false,
+    [{ cond: 'enemyCluster2', action: 'castCc' }]),
+];
+export const TACTIC_PRESET_BY_ID = Object.fromEntries(TACTIC_PRESETS.map((p) => [p.id, p]));
+export const TACTIC_BEHAVIORS = TACTIC_PRESETS.map((p) => p.behavior);
+
+// 14개 중립 직업별 추천 대표 전술(첫 번째가 기본 대표 전술)
+export const CLASS_PRESET_IDS = {
+  guardian: ['iron_taunt', 'backline_bodyguard', 'vanguard_breaker', 'counter_fortress'],
+  crusher: ['vanguard_breaker', 'iron_taunt', 'counter_fortress', 'whirlwind_dive'],
+  berserker: ['whirlwind_dive', 'finisher_hunter', 'skirmish_duelist', 'vanguard_breaker'],
+  assassin: ['backline_assassin', 'finisher_hunter', 'skirmish_duelist'],
+  lancer: ['skirmish_duelist', 'vanguard_breaker', 'backline_assassin', 'finisher_hunter'],
+  spellblade: ['skirmish_duelist', 'whirlwind_dive', 'backline_assassin', 'finisher_hunter'],
+  butcher: ['finisher_hunter', 'whirlwind_dive', 'skirmish_duelist'],
+  archer: ['kite_sniper', 'priority_snipe', 'aoe_bombard'],
+  pyromancer: ['aoe_bombard', 'kite_sniper', 'priority_snipe'],
+  cryomancer: ['control_weaver', 'aoe_bombard', 'kite_sniper', 'war_support'],
+  stormcaller: ['aoe_bombard', 'priority_snipe', 'kite_sniper', 'control_weaver'],
+  cleric: ['triage_healer', 'war_support', 'curse_disruptor'],
+  shaman: ['curse_disruptor', 'triage_healer', 'war_support'],
+  summoner: ['war_support', 'curse_disruptor', 'triage_healer'],
+};
+
+// ─────────────────────────────────────────────────────────────
+// 투기장 지형 4종 (Y-464 · ARENA-F5)
+// 좌표계 ARENA_W=360 × ARENA_H=440. 시작 진형(홈 y 272/322/372, 원정 68/118/168)을 가리지 않도록
+// 장애물은 중앙 구간(y 175~265)에만 둔다. kind: pillar/wall = 이동+직진 투사체 차단, lava = 이동만 차단.
+// ─────────────────────────────────────────────────────────────
+export const ARENA_MAPS = [
+  { id: 'open', name: '표준 개활지', hint: '장애물 없음 — 측면 우회·기동전 유리', favoredTag: '기동·측면', obstacles: [] },
+  {
+    id: 'pillars', name: '쌍둥이 석주', hint: '기둥 2개가 직선 투사체 차단 — 원거리 견제·근접 우회 유리', favoredTag: '엄폐·우회',
+    obstacles: [
+      { shape: 'circle', x: 112, y: 220, r: 22, kind: 'pillar' },
+      { shape: 'circle', x: 248, y: 220, r: 22, kind: 'pillar' },
+    ],
+  },
+  {
+    id: 'bridge', name: '좁은 용암 다리', hint: '중앙 좁은 통로 격돌 — 도발 탱커·광역 휠윈드 유리', favoredTag: '도발·광역',
+    obstacles: [
+      { shape: 'rect', x: 0, y: 184, w: 82, h: 72, kind: 'lava' },
+      { shape: 'rect', x: 278, y: 184, w: 82, h: 72, kind: 'lava' },
+    ],
+  },
+  {
+    id: 'split', name: '쌍갈래 분단 회랑', hint: '중앙 장벽으로 좌·우 분할전 — 암살 돌파·각개격파 유리', favoredTag: '분할·암살',
+    obstacles: [
+      { shape: 'rect', x: 134, y: 194, w: 92, h: 52, kind: 'wall' },
+    ],
+  },
+];
+export const ARENA_MAP_BY_ID = Object.fromEntries(ARENA_MAPS.map((m) => [m.id, m]));

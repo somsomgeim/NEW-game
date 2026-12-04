@@ -129,6 +129,121 @@ const ORDER_FALLBACK = [
   { id: 'belRoar', name: '벨의 호령', desc: '쿨-15%·자원+12% / 1.5초 이속-15%' },
 ];
 
+const BEHAVIOR_KO = {
+  tauntWall: '도발 철벽 수호',
+  vanguardDive: '선봉 돌파',
+  bodyguard: '후열 밀착 경호',
+  fortress: '반격 버티기',
+  aoeDive: '적진 광역 난사',
+  assassinFlank: '후열 암살 침투',
+  executeLow: '빈사 처형 사냥',
+  duelist: '각개 격파 결투',
+  kiteSafe: '최대 사거리 카이팅',
+  aoeBombard: '밀집 폭격 포화',
+  snipeBack: '후열 저격수',
+  ccControl: '군중제어 방해',
+  triageHeal: '위급 집중 케어',
+  warSupport: '버프·소환 지원',
+  disruptor: '약화·저주 교란',
+};
+
+const CUSTOM_ICON_CHOICES = ['⚔', '🛡', '🎯', '🔥', '💚', '⚡', '🌪', '👑'];
+const ROLE_KO = { tank: '탱커', melee: '근접', ranged: '원거리', support: '지원' };
+
+function getTacticPresets() {
+  return Array.isArray(view?.catalog?.tacticPresets) ? view.catalog.tacticPresets : [];
+}
+
+function getClassPresetIds(classId) {
+  const rec = view?.catalog?.classPresetIds?.[classId];
+  return Array.isArray(rec) ? rec : [];
+}
+
+function getCustomTactics() {
+  return Array.isArray(view?.customTactics) ? view.customTactics : [];
+}
+
+function getMacroConds() {
+  const list = Array.isArray(view?.catalog?.macroConds) ? view.catalog.macroConds : [];
+  return list.map((c) => ({ id: c.id, label: c.label || c.name || c.id, desc: c.desc || '' }));
+}
+
+function getMacroActions() {
+  const list = Array.isArray(view?.catalog?.macroActions) ? view.catalog.macroActions : [];
+  return list.map((a) => ({ id: a.id, label: a.label || a.name || a.id, desc: a.desc || '' }));
+}
+
+function getBehaviorLabel(behaviorId) {
+  if (!behaviorId) return '표준 교전';
+  return BEHAVIOR_KO[behaviorId] || behaviorId;
+}
+
+function getBehaviorOptions() {
+  const out = [{ id: '', label: '표준 (기본)' }];
+  const seen = new Set(['']);
+  const fromCat = view?.catalog?.behaviors;
+  if (Array.isArray(fromCat) && fromCat.length > 0) {
+    for (const b of fromCat) {
+      const id = typeof b === 'string' ? b : b?.id;
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      out.push({ id, label: typeof b === 'string' ? getBehaviorLabel(b) : (b.label || b.name || getBehaviorLabel(id)) });
+    }
+    return out;
+  }
+  for (const p of getTacticPresets()) {
+    if (p?.behavior && !seen.has(p.behavior)) {
+      seen.add(p.behavior);
+      out.push({ id: p.behavior, label: getBehaviorLabel(p.behavior) });
+    }
+  }
+  return out;
+}
+
+function findTacticById(presetId) {
+  if (!presetId) return null;
+  return getTacticPresets().find((p) => p.id === presetId)
+    || getCustomTactics().find((c) => c.id === presetId)
+    || null;
+}
+
+function getUnitTacticBadge(u) {
+  const t = u?.tactics || {};
+  const found = findTacticById(t.presetId);
+  if (found) {
+    return {
+      id: found.id,
+      icon: found.icon || '⚙',
+      name: found.name,
+      summary: found.summary || '',
+      behavior: found.behavior || t.behavior || 'default',
+      isCustom: !getTacticPresets().some((p) => p.id === found.id),
+    };
+  }
+  return {
+    id: '',
+    icon: '⚙',
+    name: getBehaviorLabel(t.behavior),
+    summary: '개별 세부 전술 설정',
+    behavior: t.behavior || 'default',
+    isCustom: false,
+  };
+}
+
+function computeFallbackHomeSummary() {
+  const slots = view?.lineups?.league5 || [];
+  const roster = view?.roster || [];
+  let units = slots.map((s) => roster.find((u) => u.id === s.unitId)).filter(Boolean);
+  if (units.length === 0) {
+    units = [...roster].sort((a, b) => (b.power || 0) - (a.power || 0)).slice(0, 5);
+  }
+  const homePower = units.reduce((sum, u) => sum + (u.power || 0), 0);
+  const homeAvgLevel = units.length > 0
+    ? units.reduce((sum, u) => sum + (u.level || 1), 0) / units.length
+    : 1;
+  return { homePower, homeAvgLevel };
+}
+
 function getClassName(classId, finalClassId = null) {
   if (finalClassId) {
     return CAT.finalClasses.map[finalClassId]?.name || CLASS_KO[finalClassId] || finalClassId;
@@ -228,12 +343,14 @@ const ui = {
   activeTab: 'match',
   standingsMode: '5',
   lineupMode: 'league5',
-  selectedSlot: null,       // { row, col } | null
-  pendingBenchUnitId: null, // 로스터에서 배치 대기 중인 unitId
+  quickSlot: null,          // { unitId, row, col } | null (짧은 탭 퀵 바)
   marketSub: 'players',
   watchOnly: false,
   selectedUnitId: null,
   unitSubTab: 'stats',
+  showAllPresets: false,
+  showTacticAdvanced: false,
+  customTacticDraft: null,
   reclassTargetId: '',
   reclassInheritId: '',
   battleSessionKey: null,
@@ -432,12 +549,42 @@ function renderMatchTab() {
   const c = view.club;
   $('match-brief-text').textContent = c.rakazuelBrief || '오늘 경기를 준비하겠습니다, 벨 님.';
 
-  // 다음 상대 프리뷰
+  // 우리 vs 적 VS 매치업 카드 (ARENA-F5)
   const opp = s.nextOpponent;
+  const fbHome = computeFallbackHomeSummary();
+  const homePower = s.homePower ?? fbHome.homePower;
+  const homeAvgLv = s.homeAvgLevel ?? fbHome.homeAvgLevel;
+  $('vs-home-power').textContent = `전력 ${fmtNum(homePower)}`;
+  $('vs-home-lvl').textContent = `평균 Lv.${Number(homeAvgLv || 1).toFixed(1)}`;
+
+  const nextMap = s.nextMap || { id: 'open', name: '개활 투기장', hint: '장애물 없음 — 순수 전력·진형 승부', favoredTag: '' };
+  $('vs-map-name').textContent = `🗺 ${nextMap.name || '개활 투기장'}${nextMap.favoredTag ? ` · ${nextMap.favoredTag}` : ''}`;
+  $('vs-map-hint').textContent = nextMap.hint || '';
+
   if (opp) {
+    const oppPower = Math.max(1, opp.power || 0);
+    const ratio = homePower / oppPower;
+    const verdictEl = $('vs-verdict-badge');
+    verdictEl.classList.remove('win', 'even', 'lose');
+    if (ratio >= 1.12) {
+      verdictEl.textContent = '우세';
+      verdictEl.classList.add('win');
+    } else if (ratio <= 0.88) {
+      verdictEl.textContent = '열세';
+      verdictEl.classList.add('lose');
+    } else {
+      verdictEl.textContent = '박빙';
+      verdictEl.classList.add('even');
+    }
+
+    const totalPow = Math.max(1, homePower + oppPower);
+    const homeShare = Math.max(14, Math.min(86, (homePower / totalPow) * 100));
+    $('vs-bar-home').style.width = `${homeShare.toFixed(1)}%`;
+    $('vs-bar-away').style.width = `${(100 - homeShare).toFixed(1)}%`;
+
     $('opp-name').textContent = opp.name || '라이벌 구단';
     $('opp-style').textContent = opp.style || '균형';
-    $('opp-power').textContent = `전투력 ${fmtNum(opp.power)} · Lv.${opp.avgLevel || 1}`;
+    $('opp-power').textContent = `전력 ${fmtNum(opp.power)} · Lv.${Number(opp.avgLevel || 1).toFixed(1)}`;
 
     const cells = new Array(15).fill(null);
     let ace = null;
@@ -451,12 +598,25 @@ function renderMatchTab() {
     $('opp-preview-grid').innerHTML = cells.map((u) => {
       if (!u) return '<div class="mini-cell">·</div>';
       const cls = getClassName(u.classId, u.finalClassId).slice(0, 3);
-      return `<div class="mini-cell filled" title="${escHtml(u.name)}">${escHtml(cls)} ${u.level}</div>`;
+      return `<div class="mini-cell filled" title="${escHtml(u.name)}">${escHtml(cls)} ${Number(u.level) || 1}</div>`;
     }).join('');
 
-    $('opp-ace-line').textContent = ace
-      ? `에이스 경계: ${ace.name} (${getClassName(ace.classId, ace.finalClassId)} Lv.${ace.level})`
-      : '상대 출전 선수 정보 확인 중';
+    $('opp-ace-line').textContent = opp.threatSummary
+      ? `⚠ ${opp.threatSummary}`
+      : ace
+        ? `에이스 경계: ${ace.name} (${getClassName(ace.classId, ace.finalClassId)} Lv.${Number(ace.level) || 1})`
+        : '상대 출전 선수 정보 확인 중';
+
+    const rc = opp.roleCounts;
+    if (rc) {
+      const roleOrder = ['tank', 'melee', 'ranged', 'support'];
+      $('opp-role-pills').innerHTML = roleOrder
+        .filter((rk) => (Number(rc[rk]) || 0) > 0)
+        .map((rk) => `<span class="vs-role-chip">${ROLE_KO[rk]} ${Number(rc[rk]) || 0}</span>`)
+        .join('');
+    } else {
+      $('opp-role-pills').innerHTML = '';
+    }
   }
 
   // 출전 버튼 상태
@@ -584,6 +744,17 @@ function getMaxLineupForMode(mode) {
   return 5;
 }
 
+function getRecommendedPresetsForUnit(u) {
+  const all = getTacticPresets();
+  if (all.length === 0) return [];
+  const recIds = getClassPresetIds(u.classId);
+  if (recIds.length > 0) {
+    const matched = recIds.map((id) => all.find((p) => p.id === id)).filter(Boolean);
+    if (matched.length > 0) return matched;
+  }
+  return all.slice(0, 4);
+}
+
 function renderSquadTab() {
   const pendCount = view.pendingGrowth?.length || 0;
   const inboxBtn = $('btn-growth-inbox');
@@ -601,36 +772,36 @@ function renderSquadTab() {
   const slots = view.lineups?.[ui.lineupMode] || [];
   const maxSlots = getMaxLineupForMode(ui.lineupMode);
   $('lineup-count-label').textContent = `${slots.length} / ${maxSlots}명`;
-
-  if (ui.pendingBenchUnitId) {
-    const bu = view.roster.find((u) => u.id === ui.pendingBenchUnitId);
-    $('lineup-hint').textContent = bu
-      ? `배치 중: [${bu.name}] — 아래 3×5 칸을 탭해 배치하세요`
-      : '칸을 탭하세요';
-  } else {
-    $('lineup-hint').textContent = '칸을 탭한 뒤 놓을 칸을 탭하세요 (탭-투-스왑)';
-  }
+  $('lineup-hint').textContent = '드래그로 이동·교체 (보드 밖 드롭=해제) · 짧은 탭=전술/오프닝';
 
   const slotMap = new Map();
   for (const s of slots) slotMap.set(`${s.row}:${s.col}`, s);
+
+  if (ui.quickSlot) {
+    const qEntry = slotMap.get(`${ui.quickSlot.row}:${ui.quickSlot.col}`);
+    if (!qEntry || qEntry.unitId !== ui.quickSlot.unitId) {
+      ui.quickSlot = null;
+    }
+  }
 
   const cellsHtml = [];
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 5; col++) {
       const entry = slotMap.get(`${row}:${col}`);
       const unit = entry ? view.roster.find((u) => u.id === entry.unitId) : null;
-      const isSelected = ui.selectedSlot && ui.selectedSlot.row === row && ui.selectedSlot.col === col;
+      const isQuick = ui.quickSlot && ui.quickSlot.row === row && ui.quickSlot.col === col;
       const cls = ['form-slot'];
       if (unit) cls.push('occupied');
-      if (isSelected) cls.push('selected');
+      if (isQuick) cls.push('quick-active');
 
       if (unit) {
         const clsName = getClassName(unit.classId, unit.finalClassId);
+        const tacBadge = getUnitTacticBadge(unit);
         cellsHtml.push(`
-          <button class="${cls.join(' ')}" data-row="${row}" data-col="${col}" type="button">
+          <button class="${cls.join(' ')}" data-row="${row}" data-col="${col}" data-unit-id="${unit.id}" type="button">
             <span class="form-slot-name">${unit.isBel ? '♛' : ''}${escHtml(unit.name)}</span>
             <span class="form-slot-cls">${escHtml(clsName)}</span>
-            <span class="form-slot-open">${escHtml(getOpeningLabel(entry.opening))}</span>
+            <span class="form-slot-open">${escHtml(tacBadge.icon)} ${escHtml(getOpeningLabel(entry.opening))}</span>
           </button>
         `);
       } else {
@@ -644,25 +815,34 @@ function renderSquadTab() {
   }
   $('formation-grid').innerHTML = cellsHtml.join('');
 
-  // 선택된 칸의 오프닝 행동 바
-  const openBar = $('opening-action-bar');
-  const clearBtn = $('btn-clear-slot-sel');
-  if (ui.selectedSlot) {
-    clearBtn.classList.remove('hidden');
-    const curEntry = slotMap.get(`${ui.selectedSlot.row}:${ui.selectedSlot.col}`);
+  // 짧은 탭으로 열린 선수 퀵 바 (대표 전술 · 오프닝 · 상세)
+  const quickBar = $('squad-quick-bar');
+  if (ui.quickSlot) {
+    const curEntry = slotMap.get(`${ui.quickSlot.row}:${ui.quickSlot.col}`);
     const curUnit = curEntry ? view.roster.find((u) => u.id === curEntry.unitId) : null;
     if (curEntry && curUnit) {
-      openBar.classList.remove('hidden');
-      $('opening-unit-name').textContent = `${curUnit.name} — 초반 2.5초 오프닝`;
+      quickBar.classList.remove('hidden');
+      $('quick-unit-name').textContent = `${curUnit.isBel ? '♛ ' : ''}${curUnit.name}`;
+      $('quick-unit-cls').textContent = `Lv.${curUnit.level} ${getClassName(curUnit.classId, curUnit.finalClassId)}`;
+
+      const recPresets = getRecommendedPresetsForUnit(curUnit);
+      const customList = getCustomTactics();
+      const quickOptions = [...recPresets, ...customList];
+      $('quick-tactic-chips').innerHTML = quickOptions.length > 0
+        ? quickOptions.map((p) => {
+            const isAct = curUnit.tactics?.presetId === p.id;
+            return `<button class="chip-btn ${isAct ? 'active' : ''}" data-quick-preset="${escHtml(p.id)}" type="button">${escHtml(p.icon || '⚙')} ${escHtml(p.name)}</button>`;
+          }).join('')
+        : '<span class="muted-xs">대표 전술 로딩 중</span>';
+
       $('opening-chips').innerHTML = OPENING_OPTIONS.map((op) => `
         <button class="chip-btn ${(curEntry.opening || 'default') === op.id ? 'active' : ''}" data-opening="${op.id}" type="button">${op.label}</button>
       `).join('');
     } else {
-      openBar.classList.add('hidden');
+      quickBar.classList.add('hidden');
     }
   } else {
-    clearBtn.classList.add('hidden');
-    openBar.classList.add('hidden');
+    quickBar.classList.add('hidden');
   }
 
   // 전체 로스터 카드
@@ -670,6 +850,7 @@ function renderSquadTab() {
   $('roster-count').textContent = String(view.roster.length);
   $('roster-list').innerHTML = view.roster.map((u) => {
     const deployed = inLineupIds.has(u.id);
+    const tacBadge = getUnitTacticBadge(u);
     const statusBadges = [];
     if (u.isBel) statusBadges.push('<span class="badge badge-gold">마왕</span>');
     if (deployed) statusBadges.push('<span class="badge badge-style">출전중</span>');
@@ -679,21 +860,26 @@ function renderSquadTab() {
     if (u.training) statusBadges.push('<span class="badge badge-div">훈련</span>');
     if (u.autoGrow) statusBadges.push('<span class="badge badge-div">자동육성</span>');
 
+    const safeId = escHtml(u.id);
     return `
       <div class="unit-card">
         <div class="unit-card-top">
-          <div class="unit-card-main" data-unit-detail="${u.id}">
+          <div class="unit-card-main" data-unit-tactics="${safeId}">
             <div class="unit-name-row">
-              <span class="unit-name">${escHtml(u.name)}</span>
-              <span class="unit-sub">Lv.${u.level} · ${escHtml(getRaceName(u.raceId))} ${escHtml(getClassName(u.classId, u.finalClassId))}</span>
+              <span class="unit-name">${u.isBel ? '♛ ' : ''}${escHtml(u.name)}</span>
+              <button class="badge badge-cls-btn" data-unit-tactics="${safeId}" type="button">Lv.${Number(u.level) || 1} ${escHtml(getClassName(u.classId, u.finalClassId))}</button>
+              <button class="badge badge-tactic-btn ${tacBadge.isCustom ? 'is-custom' : ''}" data-unit-tactics="${safeId}" type="button">${escHtml(tacBadge.icon)} ${escHtml(tacBadge.name)}</button>
             </div>
-            <div class="unit-name-row" style="margin-top:3px;">${statusBadges.join('')}</div>
+            <div class="unit-name-row" style="margin-top:3px;">
+              <span class="unit-sub">${escHtml(getRaceName(u.raceId))}</span>
+              ${statusBadges.join('')}
+            </div>
           </div>
           <div class="unit-card-actions">
-            <button class="btn-xs ${ui.pendingBenchUnitId === u.id ? 'btn-gold-outline' : 'btn-accent-outline'}" data-deploy-unit="${u.id}" type="button">
-              ${deployed ? '이동' : '배치'}
+            <button class="roster-drag-handle ${deployed ? 'is-deployed' : ''}" data-drag-unit="${safeId}" type="button" title="드래그해 진형 칸에 배치 (짧게 탭=자동 배치)">
+              ⠿ ${deployed ? '이동' : '배치'}
             </button>
-            <button class="btn-xs" data-unit-detail="${u.id}" type="button">상세</button>
+            <button class="btn-xs" data-unit-detail="${safeId}" type="button">상세</button>
           </div>
         </div>
         <div class="unit-stats-mini">
@@ -708,75 +894,124 @@ function renderSquadTab() {
   }).join('');
 }
 
-function handleFormationCellTap(row, col) {
-  audio.play('click', 0.65);
+function findAutoDeployCoords(unit, slots) {
+  const occupied = new Set(slots.map((s) => `${s.row}:${s.col}`));
+  const clsId = unit?.finalClassId || unit?.classId || '';
+  const isBackline = ['archer', 'pyromancer', 'cryomancer', 'electromancer', 'cleric', 'shaman', 'summoner', 'archmage', 'saint'].includes(clsId);
+  const rowOrder = isBackline ? [2, 1, 0] : [0, 1, 2];
+  const colOrder = [2, 1, 3, 0, 4];
+  for (const r of rowOrder) {
+    for (const c of colOrder) {
+      if (!occupied.has(`${r}:${c}`)) return { row: r, col: c };
+    }
+  }
+  return null;
+}
+
+function quickDeployUnit(unitId) {
   const mode = ui.lineupMode;
   const maxSlots = getMaxLineupForMode(mode);
   const current = [...(view.lineups?.[mode] || [])];
+  const unit = view.roster.find((u) => u.id === unitId);
+  if (!unit) return;
 
-  // 1) 로스터에서 배치 대기 중인 선수가 있는 경우
-  if (ui.pendingBenchUnitId) {
-    const uid = ui.pendingBenchUnitId;
-    const filtered = current.filter((s) => !(s.row === row && s.col === col) && s.unitId !== uid);
-    if (filtered.length >= maxSlots) {
-      showToast(`최대 ${maxSlots}명까지 배치할 수 있습니다. 기존 선수 칸을 탭해 교체하세요.`, true);
-      return;
-    }
-    filtered.push({ unitId: uid, row, col, opening: 'default' });
-    ui.pendingBenchUnitId = null;
-    ui.selectedSlot = { row, col };
-    dispatch({ type: 'setLineup', mode, slots: filtered });
-    return;
-  }
-
-  const tappedEntry = current.find((s) => s.row === row && s.col === col);
-
-  // 2) 선택된 칸이 없을 때
-  if (!ui.selectedSlot) {
-    if (tappedEntry) {
-      ui.selectedSlot = { row, col };
-      renderSquadTab();
-    } else {
-      showToast('아래 로스터에서 [배치]를 누르거나 배치된 선수를 먼저 탭하세요.');
-    }
-    return;
-  }
-
-  // 3) 같은 칸 다시 탭 → 선택 해제
-  if (ui.selectedSlot.row === row && ui.selectedSlot.col === col) {
-    ui.selectedSlot = null;
+  const existing = current.find((s) => s.unitId === unitId);
+  if (existing) {
+    ui.quickSlot = { unitId, row: existing.row, col: existing.col };
     renderSquadTab();
+    $('main-content').scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
-  // 4) 다른 칸 탭 → 이동 또는 스왑
-  const srcEntry = current.find((s) => s.row === ui.selectedSlot.row && s.col === ui.selectedSlot.col);
-  if (!srcEntry) {
-    ui.selectedSlot = tappedEntry ? { row, col } : null;
-    renderSquadTab();
+  if (current.length >= maxSlots) {
+    showToast(`최대 ${maxSlots}명까지 출전 가능합니다. [⠿ 배치]를 기존 칸 위로 드래그해 교체하세요.`, true);
     return;
   }
 
-  const next = current.map((s) => ({ ...s }));
-  const srcItem = next.find((s) => s.row === ui.selectedSlot.row && s.col === ui.selectedSlot.col);
-  const dstItem = next.find((s) => s.row === row && s.col === col);
+  const pos = findAutoDeployCoords(unit, current);
+  if (!pos) return;
+  const next = [...current, { unitId, row: pos.row, col: pos.col, opening: 'default' }];
+  audio.play('upgrade', 0.65);
+  ui.quickSlot = null;
+  dispatch({ type: 'setLineup', mode, slots: next });
+  showToast(`${unit.name} 출전 배치`);
+}
 
+function moveOrSwapSlot(srcRow, srcCol, dstRow, dstCol) {
+  if (srcRow === dstRow && srcCol === dstCol) return;
+  const mode = ui.lineupMode;
+  const next = (view.lineups?.[mode] || []).map((s) => ({ ...s }));
+  const srcItem = next.find((s) => s.row === srcRow && s.col === srcCol);
+  if (!srcItem) return;
+  const dstItem = next.find((s) => s.row === dstRow && s.col === dstCol);
   if (dstItem) {
-    dstItem.row = ui.selectedSlot.row;
-    dstItem.col = ui.selectedSlot.col;
+    dstItem.row = srcRow;
+    dstItem.col = srcCol;
   }
-  srcItem.row = row;
-  srcItem.col = col;
-
-  ui.selectedSlot = { row, col };
+  srcItem.row = dstRow;
+  srcItem.col = dstCol;
+  audio.play('click', 0.7);
+  ui.quickSlot = null;
   dispatch({ type: 'setLineup', mode, slots: next });
 }
 
-function updateSelectedSlotOpening(openingId) {
-  if (!ui.selectedSlot) return;
+function removeUnitFromBoard(unitId) {
+  const mode = ui.lineupMode;
+  const current = view.lineups?.[mode] || [];
+  if (!current.some((s) => s.unitId === unitId)) return;
+  const next = current.filter((s) => s.unitId !== unitId);
+  const u = view.roster.find((x) => x.id === unitId);
+  audio.play('click', 0.65);
+  ui.quickSlot = null;
+  dispatch({ type: 'setLineup', mode, slots: next });
+  showToast(`${u?.name || '선수'} 출전 해제`);
+}
+
+function placeRosterUnitOnCell(unitId, dstRow, dstCol) {
+  const mode = ui.lineupMode;
+  const maxSlots = getMaxLineupForMode(mode);
+  const current = (view.lineups?.[mode] || []).map((s) => ({ ...s }));
+  const unit = view.roster.find((u) => u.id === unitId);
+  if (!unit) return;
+
+  const srcItem = current.find((s) => s.unitId === unitId);
+  const dstItem = current.find((s) => s.row === dstRow && s.col === dstCol);
+
+  if (srcItem) {
+    if (srcItem.row === dstRow && srcItem.col === dstCol) return;
+    if (dstItem) {
+      dstItem.row = srcItem.row;
+      dstItem.col = srcItem.col;
+    }
+    srcItem.row = dstRow;
+    srcItem.col = dstCol;
+    audio.play('click', 0.7);
+    ui.quickSlot = null;
+    dispatch({ type: 'setLineup', mode, slots: current });
+    return;
+  }
+
+  if (!dstItem && current.length >= maxSlots) {
+    showToast(`최대 ${maxSlots}명까지 배치할 수 있습니다. 기존 선수 칸 위로 드롭해 교체하세요.`, true);
+    return;
+  }
+
+  const next = current.filter((s) => !(s.row === dstRow && s.col === dstCol));
+  next.push({ unitId, row: dstRow, col: dstCol, opening: 'default' });
+  audio.play('upgrade', 0.7);
+  ui.quickSlot = null;
+  dispatch({ type: 'setLineup', mode, slots: next });
+  if (dstItem) {
+    const prevUnit = view.roster.find((x) => x.id === dstItem.unitId);
+    showToast(`${prevUnit?.name || '기존 선수'} ↔ ${unit.name} 교체`);
+  }
+}
+
+function updateQuickSlotOpening(openingId) {
+  if (!ui.quickSlot) return;
   const mode = ui.lineupMode;
   const current = (view.lineups?.[mode] || []).map((s) => {
-    if (s.row === ui.selectedSlot.row && s.col === ui.selectedSlot.col) {
+    if (s.row === ui.quickSlot.row && s.col === ui.quickSlot.col) {
       return { ...s, opening: openingId };
     }
     return { ...s };
@@ -784,19 +1019,18 @@ function updateSelectedSlotOpening(openingId) {
   dispatch({ type: 'setLineup', mode, slots: current });
 }
 
-function removeSelectedSlotFromLineup() {
-  if (!ui.selectedSlot) return;
-  const mode = ui.lineupMode;
-  const next = (view.lineups?.[mode] || []).filter(
-    (s) => !(s.row === ui.selectedSlot.row && s.col === ui.selectedSlot.col)
-  );
-  ui.selectedSlot = null;
-  dispatch({ type: 'setLineup', mode, slots: next });
+function removeQuickSlotFromLineup() {
+  if (!ui.quickSlot) return;
+  removeUnitFromBoard(ui.quickSlot.unitId);
 }
 
 // ======================== 선수 상세 바텀시트 ========================
-function openUnitSheet(unitId) {
+function openUnitSheet(unitId, initialSubTab = null) {
+  if (ui.selectedUnitId !== unitId) {
+    ui.customTacticDraft = null;
+  }
   ui.selectedUnitId = unitId;
+  if (initialSubTab) ui.unitSubTab = initialSubTab;
   ui.reclassTargetId = '';
   ui.reclassInheritId = '';
   $('modal-backdrop').classList.remove('hidden');
@@ -815,6 +1049,278 @@ function closeAllOverlays() {
   // 전투 결과 모달은 continue 버튼으로만 닫기 (오작동 방지)
 }
 
+function createCustomTacticDraft(u, baseTactic = null) {
+  const t = baseTactic || u?.tactics || {};
+  const conds = getMacroConds();
+  const acts = getMacroActions();
+  const baseRules = baseTactic
+    ? (Array.isArray(baseTactic.rules)
+        ? baseTactic.rules.slice(0, 3).map((r) => ({ cond: r.cond || conds[0]?.id || '', action: r.action || acts[0]?.id || '' }))
+        : [])
+    : (Array.isArray(t.rules) && t.rules.length > 0
+        ? t.rules.slice(0, 3).map((r) => ({ cond: r.cond || conds[0]?.id || '', action: r.action || acts[0]?.id || '' }))
+        : (conds[0] && acts[0] ? [{ cond: conds[0].id, action: acts[0].id }] : []));
+  return {
+    id: baseTactic?.id || '',
+    name: baseTactic?.name || `${getClassName(u?.classId)} 맞춤 ${getCustomTactics().length + 1}`,
+    icon: baseTactic?.icon || '⚔',
+    behavior: t.behavior || null,
+    aggression: Number.isFinite(t.aggression) ? t.aggression : 2,
+    teamwork: Number.isFinite(t.teamwork) ? t.teamwork : 2,
+    targetPriority: t.targetPriority || 'nearest',
+    engageRange: t.engageRange || 'default',
+    comboRole: t.comboRole || 'adaptive',
+    protectBackline: Boolean(t.protectBackline),
+    rules: baseRules,
+  };
+}
+
+function renderCustomTacticEditorHtml() {
+  const d = ui.customTacticDraft;
+  if (!d) return '';
+  const behaviors = getBehaviorOptions();
+  const conds = getMacroConds();
+  const acts = getMacroActions();
+
+  return `
+    <div id="custom-tactic-editor" class="custom-editor-box">
+      <div class="card-head compact" style="margin-bottom:2px;">
+        <strong style="font-size:12.5px; color:var(--accent-gold);">${d.id ? '맞춤 전술 수정' : '새 맞춤 전술 만들기'}</strong>
+        <button id="btn-ct-cancel" class="btn-xs" type="button">취소</button>
+      </div>
+
+      <div class="tactic-group">
+        <span class="tactic-label">전술 이름 &amp; 아이콘</span>
+        <input id="ct-name-input" class="text-input" type="text" maxlength="20" value="${escHtml(d.name)}" placeholder="예: 보스 점사 돌격" />
+        <div class="chip-row">
+          ${CUSTOM_ICON_CHOICES.map((ic) => `
+            <button class="chip-btn ${d.icon === ic ? 'active' : ''}" data-ct-icon="${escHtml(ic)}" type="button">${ic}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="tactic-group">
+        <span class="tactic-label">기본 행동 (Behavior)</span>
+        <div class="chip-row">
+          ${behaviors.map((b) => `
+            <button class="chip-btn ${(d.behavior || '') === b.id ? 'active' : ''}" data-ct-behavior="${escHtml(b.id)}" type="button">${escHtml(b.label)}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="tactic-group">
+        <div class="card-head compact" style="margin:0;">
+          <span class="tactic-label">조건 → 행동 매크로 (${d.rules.length}/3줄)</span>
+          ${d.rules.length < 3 && conds.length > 0 && acts.length > 0
+            ? '<button id="btn-ct-add-rule" class="btn-xs btn-accent-outline" type="button">+ 규칙 추가</button>'
+            : ''}
+        </div>
+        ${conds.length === 0 || acts.length === 0
+          ? '<div class="muted-xs">매크로 조건/행동 카탈로그 로딩 대기 중</div>'
+          : d.rules.length === 0
+            ? '<div class="muted-xs">규칙 없음 — [+ 규칙 추가]로 조건부 행동을 설정하세요</div>'
+            : d.rules.map((rule, idx) => `
+              <div class="macro-rule-row">
+                <select class="macro-select" data-ct-cond="${idx}">
+                  ${conds.map((c) => `<option value="${escHtml(c.id)}" ${rule.cond === c.id ? 'selected' : ''}>${escHtml(c.label)}</option>`).join('')}
+                </select>
+                <span class="macro-arrow">→</span>
+                <select class="macro-select" data-ct-action="${idx}">
+                  ${acts.map((a) => `<option value="${escHtml(a.id)}" ${rule.action === a.id ? 'selected' : ''}>${escHtml(a.label)}</option>`).join('')}
+                </select>
+                <button class="icon-btn-sm btn-danger-outline" data-ct-del-rule="${idx}" type="button" aria-label="규칙 삭제">✕</button>
+              </div>
+            `).join('')
+        }
+      </div>
+
+      <div class="tactic-group">
+        <span class="tactic-label">세부 성향</span>
+        <div class="editor-mini-grid">
+          <div>
+            <div class="muted-xs">공격성 (0~4)</div>
+            <div class="seg-5">
+              ${[0, 1, 2, 3, 4].map((v) => `<button class="opt-btn ${d.aggression === v ? 'active' : ''}" data-ct-param="aggression" data-val="${v}" type="button">${v}</button>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="muted-xs">팀워크 (0~4)</div>
+            <div class="seg-5">
+              ${[0, 1, 2, 3, 4].map((v) => `<button class="opt-btn ${d.teamwork === v ? 'active' : ''}" data-ct-param="teamwork" data-val="${v}" type="button">${v}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="seg-4" style="margin-top:4px;">
+          ${TARGET_PRIORITY_OPTS.map((o) => `<button class="opt-btn ${d.targetPriority === o.id ? 'active' : ''}" data-ct-param="targetPriority" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
+        </div>
+        <div class="seg-3" style="margin-top:4px;">
+          ${ENGAGE_RANGE_OPTS.map((o) => `<button class="opt-btn ${d.engageRange === o.id ? 'active' : ''}" data-ct-param="engageRange" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
+        </div>
+        <div class="seg-3" style="margin-top:4px;">
+          ${COMBO_ROLE_OPTS.map((o) => `<button class="opt-btn ${d.comboRole === o.id ? 'active' : ''}" data-ct-param="comboRole" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
+        </div>
+        <div class="toggle-row" style="margin-top:4px;">
+          <span class="tactic-label">후방 보호 (Protect Backline)</span>
+          <button class="switch-btn" id="btn-ct-protect" aria-pressed="${Boolean(d.protectBackline)}" type="button">${d.protectBackline ? 'ON' : 'OFF'}</button>
+        </div>
+      </div>
+
+      <button id="btn-ct-save" class="btn btn-primary full-width" type="button">저장하고 바로 적용</button>
+    </div>
+  `;
+}
+
+function renderUnitTacticsBodyHtml(u) {
+  const t = u.tactics || {};
+  const badge = getUnitTacticBadge(u);
+  const allPresets = getTacticPresets();
+  const recIds = new Set(getClassPresetIds(u.classId));
+  const recPresets = getRecommendedPresetsForUnit(u);
+  const otherPresets = allPresets.filter((p) => !recIds.has(p.id));
+  const customList = getCustomTactics();
+  const condMap = new Map(getMacroConds().map((c) => [c.id, c.label]));
+  const actMap = new Map(getMacroActions().map((a) => [a.id, a.label]));
+  const curRules = Array.isArray(t.rules) ? t.rules : [];
+
+  return `
+    <div class="active-tactic-banner">
+      <div class="active-tactic-head">
+        <strong>${escHtml(badge.icon)} 현재 전술: ${escHtml(badge.name)}</strong>
+        <span class="badge badge-style">${escHtml(getBehaviorLabel(t.behavior || badge.behavior))}</span>
+      </div>
+      <div class="muted-xs">${escHtml(badge.summary || '원탭으로 직업 대표 전술 또는 맞춤 전술을 적용하세요.')}</div>
+      ${curRules.length > 0 ? `
+        <div class="active-rules-chips">
+          ${curRules.map((r) => `<span class="rule-pill">${escHtml(condMap.get(r.cond) || r.cond)} → ${escHtml(actMap.get(r.action) || r.action)}</span>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="tactic-group">
+      <span class="tactic-label">${escHtml(getClassName(u.classId, u.finalClassId))} 추천 대표 전술 (원탭 적용)</span>
+      ${recPresets.length > 0 ? `
+        <div class="tactic-preset-grid">
+          ${recPresets.map((p) => `
+            <button class="tactic-preset-card ${t.presetId === p.id ? 'active' : ''}" data-apply-preset="${escHtml(p.id)}" type="button">
+              <div class="tp-head">
+                <span class="tp-icon">${escHtml(p.icon || '⚔')}</span>
+                <span class="tp-name">${escHtml(p.name)}</span>
+              </div>
+              <div class="tp-desc">${escHtml(p.summary || '')}</div>
+            </button>
+          `).join('')}
+        </div>
+      ` : '<div class="muted-xs">대표 전술 목록이 아직 로드되지 않았습니다.</div>'}
+
+      ${otherPresets.length > 0 ? `
+        <button id="btn-toggle-all-presets" class="btn-xs full-width" type="button">
+          ${ui.showAllPresets ? '다른 계열 전술 접기 ▴' : `다른 계열 전술 더 보기 (${otherPresets.length}종) ▾`}
+        </button>
+        ${ui.showAllPresets ? `
+          <div class="tactic-preset-grid">
+            ${otherPresets.map((p) => `
+              <button class="tactic-preset-card ${t.presetId === p.id ? 'active' : ''}" data-apply-preset="${escHtml(p.id)}" type="button">
+                <div class="tp-head">
+                  <span class="tp-icon">${escHtml(p.icon || '⚔')}</span>
+                  <span class="tp-name">${escHtml(p.name)}</span>
+                </div>
+                <div class="tp-desc">${escHtml(p.summary || '')}</div>
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      ` : ''}
+    </div>
+
+    <div class="tactic-group">
+      <div class="card-head compact" style="margin:0;">
+        <span class="tactic-label">내 맞춤 전술 (${customList.length}개 · 원탭 적용)</span>
+        <button id="btn-new-custom-tactic" class="btn-xs btn-gold-outline" type="button">+ 새 맞춤 전술 만들기</button>
+      </div>
+      ${customList.length > 0 ? `
+        <div class="custom-tactic-list">
+          ${customList.map((ct) => `
+            <div class="custom-tactic-item ${t.presetId === ct.id ? 'active' : ''}">
+              <button class="ct-apply-btn" data-apply-preset="${escHtml(ct.id)}" type="button">
+                <span class="ct-title">${escHtml(ct.icon || '★')} ${escHtml(ct.name)}</span>
+                <span class="ct-sub">${escHtml(getBehaviorLabel(ct.behavior))} · 매크로 ${(ct.rules || []).length}줄</span>
+              </button>
+              <div class="ct-ops">
+                <button class="icon-btn-sm" data-edit-custom="${escHtml(ct.id)}" type="button" aria-label="수정">✎</button>
+                <button class="icon-btn-sm btn-danger-outline" data-del-custom="${escHtml(ct.id)}" type="button" aria-label="삭제">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '<div class="muted-xs">저장된 맞춤 전술이 없습니다. 나만의 매크로 전술을 만들어 저장해 보세요.</div>'}
+      ${renderCustomTacticEditorHtml()}
+    </div>
+
+    <div class="tactic-group">
+      <button id="btn-toggle-adv-tactics" class="btn-xs full-width" type="button">
+        ${ui.showTacticAdvanced ? '상세 슬라이더 · 스킬 타이밍 접기 ▴' : '상세 슬라이더 · 스킬 타이밍 직접 조정 ▾'}
+      </button>
+      ${ui.showTacticAdvanced ? `
+        <div class="adv-tactic-box">
+          <div class="tactic-group">
+            <span class="tactic-label">공격성 (0 신중 ~ 4 광폭)</span>
+            <div class="seg-5">
+              ${[0, 1, 2, 3, 4].map((v) => `<button class="opt-btn ${t.aggression === v ? 'active' : ''}" data-tac="aggression" data-val="${v}" type="button">${v}</button>`).join('')}
+            </div>
+          </div>
+          <div class="tactic-group">
+            <span class="tactic-label">팀워크 (0 단독 ~ 4 협력)</span>
+            <div class="seg-5">
+              ${[0, 1, 2, 3, 4].map((v) => `<button class="opt-btn ${t.teamwork === v ? 'active' : ''}" data-tac="teamwork" data-val="${v}" type="button">${v}</button>`).join('')}
+            </div>
+          </div>
+          <div class="tactic-group">
+            <span class="tactic-label">타겟 우선순위</span>
+            <div class="seg-4">
+              ${TARGET_PRIORITY_OPTS.map((o) => `<button class="opt-btn ${t.targetPriority === o.id ? 'active' : ''}" data-tac="targetPriority" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
+            </div>
+          </div>
+          <div class="tactic-group">
+            <span class="tactic-label">교전 거리</span>
+            <div class="seg-3">
+              ${ENGAGE_RANGE_OPTS.map((o) => `<button class="opt-btn ${t.engageRange === o.id ? 'active' : ''}" data-tac="engageRange" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
+            </div>
+          </div>
+          <div class="tactic-group">
+            <span class="tactic-label">콤보 역할</span>
+            <div class="seg-3">
+              ${COMBO_ROLE_OPTS.map((o) => `<button class="opt-btn ${t.comboRole === o.id ? 'active' : ''}" data-tac="comboRole" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="tactic-label">후방 보호 (Protect Backline)</span>
+            <button class="switch-btn" data-tac-toggle="protectBackline" aria-pressed="${Boolean(t.protectBackline)}" type="button">
+              ${t.protectBackline ? 'ON' : 'OFF'}
+            </button>
+          </div>
+          <div class="tactic-group">
+            <span class="tactic-label">스킬별 사용 타이밍</span>
+            ${(u.skills || []).map((sk) => {
+              const meta = getSkillMeta(sk.skillId);
+              const curTiming = t.skillTimings?.[sk.skillId] || 'default';
+              return `
+                <div class="skill-row-box">
+                  <strong style="font-size:12px;">${escHtml(meta.name)}</strong>
+                  <div class="seg-4">
+                    ${SKILL_TIMING_OPTS.map((st) => `
+                      <button class="opt-btn ${curTiming === st.id ? 'active' : ''}" data-sk-time="${sk.skillId}" data-val="${st.id}" type="button">${st.label}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
 function renderUnitSheet() {
   const u = view.roster.find((x) => x.id === ui.selectedUnitId);
   if (!u) {
@@ -831,7 +1337,7 @@ function renderUnitSheet() {
       <div>
         <div class="unit-name-row">
           <h2 class="modal-title">${u.isBel ? '♛ ' : ''}${escHtml(u.name)}</h2>
-          <span class="badge badge-div">Lv.${u.level}</span>
+          <span class="badge badge-div">Lv.${Number(u.level) || 1}</span>
         </div>
         <div class="unit-sub">
           ${escHtml(getRaceName(u.raceId))} · ${escHtml(getClassName(u.classId, u.finalClassId))}
@@ -891,62 +1397,7 @@ function renderUnitSheet() {
       </div>
     `;
   } else if (ui.unitSubTab === 'tactics') {
-    const t = u.tactics || {};
-    body.innerHTML = `
-      <div class="tactic-group">
-        <span class="tactic-label">공격성 (0 신중 ~ 4 광폭)</span>
-        <div class="seg-5">
-          ${[0, 1, 2, 3, 4].map((v) => `<button class="opt-btn ${t.aggression === v ? 'active' : ''}" data-tac="aggression" data-val="${v}" type="button">${v}</button>`).join('')}
-        </div>
-      </div>
-      <div class="tactic-group">
-        <span class="tactic-label">팀워크 (0 단독 ~ 4 협력)</span>
-        <div class="seg-5">
-          ${[0, 1, 2, 3, 4].map((v) => `<button class="opt-btn ${t.teamwork === v ? 'active' : ''}" data-tac="teamwork" data-val="${v}" type="button">${v}</button>`).join('')}
-        </div>
-      </div>
-      <div class="tactic-group">
-        <span class="tactic-label">타겟 우선순위</span>
-        <div class="seg-4">
-          ${TARGET_PRIORITY_OPTS.map((o) => `<button class="opt-btn ${t.targetPriority === o.id ? 'active' : ''}" data-tac="targetPriority" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
-        </div>
-      </div>
-      <div class="tactic-group">
-        <span class="tactic-label">교전 거리</span>
-        <div class="seg-3">
-          ${ENGAGE_RANGE_OPTS.map((o) => `<button class="opt-btn ${t.engageRange === o.id ? 'active' : ''}" data-tac="engageRange" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
-        </div>
-      </div>
-      <div class="tactic-group">
-        <span class="tactic-label">콤보 역할</span>
-        <div class="seg-3">
-          ${COMBO_ROLE_OPTS.map((o) => `<button class="opt-btn ${t.comboRole === o.id ? 'active' : ''}" data-tac="comboRole" data-val="${o.id}" type="button">${o.label}</button>`).join('')}
-        </div>
-      </div>
-      <div class="toggle-row">
-        <span class="tactic-label">후방 보호 (Protect Backline)</span>
-        <button class="switch-btn" data-tac-toggle="protectBackline" aria-pressed="${Boolean(t.protectBackline)}" type="button">
-          ${t.protectBackline ? 'ON' : 'OFF'}
-        </button>
-      </div>
-      <div class="tactic-group">
-        <span class="tactic-label">스킬별 사용 타이밍</span>
-        ${(u.skills || []).map((sk) => {
-          const meta = getSkillMeta(sk.skillId);
-          const curTiming = t.skillTimings?.[sk.skillId] || 'default';
-          return `
-            <div class="skill-row-box">
-              <strong style="font-size:12px;">${escHtml(meta.name)}</strong>
-              <div class="seg-4">
-                ${SKILL_TIMING_OPTS.map((st) => `
-                  <button class="opt-btn ${curTiming === st.id ? 'active' : ''}" data-sk-time="${sk.skillId}" data-val="${st.id}" type="button">${st.label}</button>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
+    body.innerHTML = renderUnitTacticsBodyHtml(u);
   } else if (ui.unitSubTab === 'adv') {
     const bag = view.club.relicBag || [];
     const neutralChoices = CAT.classes.list.filter((c) => c.id !== u.classId);
@@ -1222,9 +1673,9 @@ function openTradeModal(candidateId) {
       ${tradable.map((u) => {
         const delta = Math.max(0, (cand.price || 500) - (u.marketValue || 400));
         return `
-          <button class="mkt-card" style="text-align:left; cursor:pointer;" data-trade-give="${u.id}" data-trade-take="${cand.id}" data-trade-delta="${delta}" type="button">
+          <button class="mkt-card" style="text-align:left; cursor:pointer;" data-trade-give="${escHtml(u.id)}" data-trade-take="${escHtml(cand.id)}" data-trade-delta="${delta}" type="button">
             <div class="card-head compact" style="margin:0;">
-              <strong>${escHtml(u.name)} (Lv.${u.level} ${escHtml(getClassName(u.classId))})</strong>
+              <strong>${escHtml(u.name)} (Lv.${Number(u.level) || 1} ${escHtml(getClassName(u.classId))})</strong>
               <strong style="color:var(--accent-gold);">추가금 ${fmtNum(delta)}G</strong>
             </div>
             <div class="muted-xs">추정 가치 ${fmtNum(u.marketValue)}G ↔ 상대 ${fmtNum(cand.price)}G</div>
@@ -1620,6 +2071,7 @@ function syncBattleOverlayState() {
     ui.battleSessionKey = key;
     ui.battleResultShownKey = null;
     bv.classList.remove('hidden');
+    $('sheet-unit').classList.add('hidden');
     $('modal-battle-result').classList.add('hidden');
     $('modal-backdrop').classList.add('hidden');
     $('battle-chain-banner').classList.add('hidden');
@@ -1640,6 +2092,16 @@ function updateBattleDomInPlace(b) {
 
   $('battle-mode-title').textContent = b.title || '투기장 전투';
   $('battle-opp-name').textContent = `vs ${b.opponentName || '상대'}`;
+  const mapBadge = $('battle-map-badge');
+  if (mapBadge) {
+    if (b.mapName) {
+      mapBadge.textContent = `🗺 ${b.mapName}`;
+      mapBadge.title = b.mapHint || '';
+      mapBadge.classList.remove('hidden');
+    } else {
+      mapBadge.classList.add('hidden');
+    }
+  }
   $('battle-timer').textContent = `${Math.max(0, b.time ?? b.maxTime ?? 0).toFixed(1)}s`;
   $('battle-sudden-badge').classList.toggle('hidden', !b.suddenDeath);
   $('btn-battle-mute').textContent = audio.muted ? '🔇' : '🔊';
@@ -1935,6 +2397,209 @@ function battleLoop(ts) {
   requestAnimationFrame(battleLoop);
 }
 
+function switchMainTab(tab) {
+  if (!tab || tab === ui.activeTab) return;
+  ui.activeTab = tab;
+  document.querySelectorAll('.nav-btn').forEach((n) => n.classList.toggle('active', n.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tab}`));
+  renderAll();
+}
+
+function setupFormationDragAndDrop() {
+  const drag = {
+    active: false,
+    started: false,
+    pointerId: null,
+    sourceKind: null,
+    unitId: null,
+    srcRow: -1,
+    srcCol: -1,
+    startX: 0,
+    startY: 0,
+    srcEl: null,
+    ghostEl: null,
+    hoverCell: null,
+    suppressClickUntil: 0,
+  };
+
+  function clearHover() {
+    if (drag.hoverCell) {
+      drag.hoverCell.classList.remove('drag-over');
+      drag.hoverCell = null;
+    }
+  }
+
+  function cleanupDrag() {
+    clearHover();
+    if (drag.srcEl) {
+      drag.srcEl.classList.remove('is-dragging');
+      drag.srcEl = null;
+    }
+    if (drag.ghostEl) {
+      drag.ghostEl.remove();
+      drag.ghostEl = null;
+    }
+    drag.active = false;
+    drag.started = false;
+    drag.pointerId = null;
+    drag.sourceKind = null;
+    drag.unitId = null;
+    drag.srcRow = -1;
+    drag.srcCol = -1;
+  }
+
+  function createGhost(unit, x, y) {
+    const el = document.createElement('div');
+    el.className = 'drag-ghost';
+    const clsName = getClassName(unit.classId, unit.finalClassId);
+    el.innerHTML = `
+      <div class="dg-name">${unit.isBel ? '♛ ' : ''}${escHtml(unit.name)}</div>
+      <div class="dg-cls">${escHtml(clsName)} Lv.${unit.level}</div>
+      <div class="dg-hint">칸 위로 이동</div>
+    `;
+    el.style.left = `${x}px`;
+    el.style.top = `${y - 14}px`;
+    document.body.appendChild(el);
+    return el;
+  }
+
+  $('formation-grid').addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const cell = e.target.closest('.form-slot.occupied');
+    if (!cell || !cell.dataset.unitId) return;
+    cleanupDrag();
+    drag.active = true;
+    drag.pointerId = e.pointerId;
+    drag.sourceKind = 'slot';
+    drag.unitId = cell.dataset.unitId;
+    drag.srcRow = Number(cell.dataset.row);
+    drag.srcCol = Number(cell.dataset.col);
+    drag.startX = e.clientX;
+    drag.startY = e.clientY;
+    drag.srcEl = cell;
+  });
+
+  $('roster-list').addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const handle = e.target.closest('.roster-drag-handle');
+    if (!handle || !handle.dataset.dragUnit) return;
+    cleanupDrag();
+    drag.active = true;
+    drag.pointerId = e.pointerId;
+    drag.sourceKind = 'roster';
+    drag.unitId = handle.dataset.dragUnit;
+    drag.startX = e.clientX;
+    drag.startY = e.clientY;
+    drag.srcEl = handle;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!drag.active || e.pointerId !== drag.pointerId) return;
+    const dist = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
+    if (!drag.started) {
+      if (dist < 8) return;
+      const unit = view?.roster?.find((u) => u.id === drag.unitId);
+      if (!unit) {
+        cleanupDrag();
+        return;
+      }
+      drag.started = true;
+      drag.srcEl?.classList.add('is-dragging');
+      drag.ghostEl = createGhost(unit, e.clientX, e.clientY);
+    }
+
+    if (drag.ghostEl) {
+      drag.ghostEl.style.left = `${e.clientX}px`;
+      drag.ghostEl.style.top = `${e.clientY - 14}px`;
+    }
+
+    const mainEl = $('main-content');
+    if (mainEl) {
+      const mr = mainEl.getBoundingClientRect();
+      if (e.clientY < mr.top + 48 && mainEl.scrollTop > 0) mainEl.scrollTop -= 14;
+      else if (e.clientY > mr.bottom - 48) mainEl.scrollTop += 14;
+    }
+
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const targetCell = hit?.closest?.('.form-slot') || null;
+    const insideBoard = Boolean(hit?.closest?.('#formation-grid'));
+
+    if (drag.hoverCell !== targetCell) {
+      clearHover();
+      if (targetCell) {
+        targetCell.classList.add('drag-over');
+        drag.hoverCell = targetCell;
+      }
+    }
+
+    if (drag.ghostEl) {
+      const hintEl = drag.ghostEl.querySelector('.dg-hint');
+      if (drag.sourceKind === 'slot') {
+        const willRemove = !insideBoard;
+        drag.ghostEl.classList.toggle('will-remove', willRemove);
+        if (hintEl) {
+          hintEl.textContent = willRemove
+            ? '놓으면 출전 해제'
+            : targetCell
+              ? (targetCell.classList.contains('occupied') ? '놓으면 자리 교체' : '놓으면 이동')
+              : '칸 위로 이동';
+        }
+      } else if (hintEl) {
+        drag.ghostEl.classList.remove('will-remove');
+        hintEl.textContent = targetCell
+          ? (targetCell.classList.contains('occupied') ? '놓으면 선수 교체' : '놓으면 배치')
+          : '위 3×5 진형 칸에 놓으세요';
+      }
+    }
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!drag.active || e.pointerId !== drag.pointerId) return;
+    const { started, sourceKind, unitId, srcRow, srcCol } = drag;
+    const cx = e.clientX;
+    const cy = e.clientY;
+    cleanupDrag();
+    drag.suppressClickUntil = Date.now() + 260;
+
+    if (started) {
+      const overlayOpen = !$('sheet-unit').classList.contains('hidden')
+        || !$('modal-backdrop').classList.contains('hidden')
+        || !$('battle-view').classList.contains('hidden');
+      if (overlayOpen) return;
+      const hit = document.elementFromPoint(cx, cy);
+      const targetCell = hit?.closest?.('.form-slot') || null;
+      const insideBoard = Boolean(hit?.closest?.('#formation-grid'));
+      if (sourceKind === 'slot') {
+        if (targetCell) {
+          moveOrSwapSlot(srcRow, srcCol, Number(targetCell.dataset.row), Number(targetCell.dataset.col));
+        } else if (!insideBoard) {
+          removeUnitFromBoard(unitId);
+        }
+      } else if (sourceKind === 'roster' && targetCell) {
+        placeRosterUnitOnCell(unitId, Number(targetCell.dataset.row), Number(targetCell.dataset.col));
+      }
+      return;
+    }
+
+    // 8px 미만 짧은 탭
+    if (sourceKind === 'slot') {
+      audio.play('click', 0.65);
+      ui.quickSlot = { unitId, row: srcRow, col: srcCol };
+      renderSquadTab();
+    } else if (sourceKind === 'roster') {
+      quickDeployUnit(unitId);
+    }
+  });
+
+  window.addEventListener('pointercancel', (e) => {
+    if (!drag.active || e.pointerId !== drag.pointerId) return;
+    cleanupDrag();
+  });
+  window.addEventListener('blur', cleanupDrag);
+
+  return () => drag.suppressClickUntil;
+}
+
 // ======================== 이벤트 바인딩 ========================
 function bindEvents() {
   // 첫 제스처 오디오 언락
@@ -1964,13 +2629,16 @@ function bindEvents() {
     const tab = btn.dataset.tab;
     if (!tab || tab === ui.activeTab) return;
     audio.play('tab', 0.7);
-    ui.activeTab = tab;
-    document.querySelectorAll('.nav-btn').forEach((n) => n.classList.toggle('active', n.dataset.tab === tab));
-    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tab}`));
-    renderAll();
+    switchMainTab(tab);
   });
 
   // 경기 탭 버튼들
+  $('btn-goto-squad')?.addEventListener('click', () => {
+    audio.play('tab', 0.7);
+    switchMainTab('squad');
+    $('main-content').scrollTop = 0;
+  });
+
   $('btn-play-league').addEventListener('click', () => {
     audio.play('waveStart');
     dispatch({ type: 'startMatch', mode: 'league', autoFill: true });
@@ -2024,34 +2692,61 @@ function bindEvents() {
     btn.addEventListener('click', () => {
       audio.play('tab', 0.7);
       ui.lineupMode = btn.dataset.mode;
-      ui.selectedSlot = null;
-      ui.pendingBenchUnitId = null;
+      ui.quickSlot = null;
       renderSquadTab();
     });
   });
 
+  const dragSuppress = setupFormationDragAndDrop();
+
   $('formation-grid').addEventListener('click', (e) => {
+    if (Date.now() < dragSuppress()) return;
     const cell = e.target.closest('.form-slot');
     if (!cell) return;
-    handleFormationCellTap(Number(cell.dataset.row), Number(cell.dataset.col));
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+    const uid = cell.dataset.unitId;
+    if (uid) {
+      audio.play('click', 0.65);
+      ui.quickSlot = { unitId: uid, row, col };
+      renderSquadTab();
+    } else if (ui.quickSlot) {
+      audio.play('click', 0.55);
+      ui.quickSlot = null;
+      renderSquadTab();
+    }
   });
 
-  $('btn-clear-slot-sel').addEventListener('click', () => {
-    ui.selectedSlot = null;
-    ui.pendingBenchUnitId = null;
+  $('btn-close-quick-bar')?.addEventListener('click', () => {
+    audio.play('click', 0.6);
+    ui.quickSlot = null;
     renderSquadTab();
+  });
+
+  $('btn-quick-detail')?.addEventListener('click', () => {
+    if (!ui.quickSlot) return;
+    audio.play('click');
+    openUnitSheet(ui.quickSlot.unitId, 'tactics');
+  });
+
+  $('quick-tactic-chips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-quick-preset]');
+    if (!btn || !ui.quickSlot) return;
+    audio.play('upgrade', 0.65);
+    const r = dispatch({ type: 'applyTacticPreset', unitId: ui.quickSlot.unitId, presetId: btn.dataset.quickPreset });
+    if (r && r.ok !== false) showToast('전술을 적용했습니다.');
   });
 
   $('opening-chips').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-opening]');
     if (!btn) return;
     audio.play('click');
-    updateSelectedSlotOpening(btn.dataset.opening);
+    updateQuickSlotOpening(btn.dataset.opening);
   });
 
   $('btn-remove-from-lineup').addEventListener('click', () => {
     audio.play('click');
-    removeSelectedSlotFromLineup();
+    removeQuickSlotFromLineup();
   });
 
   $('btn-auto-optimize-relics').addEventListener('click', () => {
@@ -2061,19 +2756,22 @@ function bindEvents() {
   });
 
   $('roster-list').addEventListener('click', (e) => {
-    const deployBtn = e.target.closest('[data-deploy-unit]');
-    if (deployBtn) {
+    const handle = e.target.closest('.roster-drag-handle');
+    if (handle) {
+      if (Date.now() < dragSuppress()) return;
+      quickDeployUnit(handle.dataset.dragUnit);
+      return;
+    }
+    const tacEl = e.target.closest('[data-unit-tactics]');
+    if (tacEl) {
       audio.play('click');
-      ui.pendingBenchUnitId = deployBtn.dataset.deployUnit;
-      ui.selectedSlot = null;
-      renderSquadTab();
-      $('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+      openUnitSheet(tacEl.dataset.unitTactics, 'tactics');
       return;
     }
     const detailEl = e.target.closest('[data-unit-detail]');
     if (detailEl) {
       audio.play('click');
-      openUnitSheet(detailEl.dataset.unitDetail);
+      openUnitSheet(detailEl.dataset.unitDetail, 'stats');
     }
   });
 
@@ -2118,13 +2816,169 @@ function bindEvents() {
       return;
     }
 
+    const presetBtn = e.target.closest('[data-apply-preset]');
+    if (presetBtn) {
+      audio.play('upgrade', 0.65);
+      const r = dispatch({ type: 'applyTacticPreset', unitId: u.id, presetId: presetBtn.dataset.applyPreset });
+      if (r && r.ok !== false) showToast('전술 프리셋을 적용했습니다.');
+      return;
+    }
+
+    if (e.target.closest('#btn-toggle-all-presets')) {
+      audio.play('click', 0.6);
+      ui.showAllPresets = !ui.showAllPresets;
+      renderUnitSheet();
+      return;
+    }
+
+    if (e.target.closest('#btn-toggle-adv-tactics')) {
+      audio.play('click', 0.6);
+      ui.showTacticAdvanced = !ui.showTacticAdvanced;
+      renderUnitSheet();
+      return;
+    }
+
+    if (e.target.closest('#btn-new-custom-tactic')) {
+      audio.play('click', 0.65);
+      ui.customTacticDraft = createCustomTacticDraft(u, null);
+      renderUnitSheet();
+      return;
+    }
+
+    const editCt = e.target.closest('[data-edit-custom]');
+    if (editCt) {
+      audio.play('click', 0.65);
+      const ct = getCustomTactics().find((x) => x.id === editCt.dataset.editCustom);
+      if (ct) {
+        ui.customTacticDraft = createCustomTacticDraft(u, ct);
+        renderUnitSheet();
+      }
+      return;
+    }
+
+    const delCt = e.target.closest('[data-del-custom]');
+    if (delCt) {
+      audio.play('click', 0.65);
+      const tid = delCt.dataset.delCustom;
+      const r = dispatch({ type: 'deleteCustomTactic', tacticId: tid });
+      if (r && r.ok !== false) {
+        if (ui.customTacticDraft?.id === tid) ui.customTacticDraft = null;
+        showToast('맞춤 전술을 삭제했습니다.');
+      }
+      return;
+    }
+
+    if (e.target.closest('#btn-ct-cancel')) {
+      audio.play('click', 0.6);
+      ui.customTacticDraft = null;
+      renderUnitSheet();
+      return;
+    }
+
+    const ctIcon = e.target.closest('[data-ct-icon]');
+    if (ctIcon && ui.customTacticDraft) {
+      audio.play('click', 0.55);
+      ui.customTacticDraft.icon = ctIcon.dataset.ctIcon;
+      renderUnitSheet();
+      return;
+    }
+
+    const ctBeh = e.target.closest('[data-ct-behavior]');
+    if (ctBeh && ui.customTacticDraft) {
+      audio.play('click', 0.55);
+      ui.customTacticDraft.behavior = ctBeh.dataset.ctBehavior || null;
+      renderUnitSheet();
+      return;
+    }
+
+    if (e.target.closest('#btn-ct-add-rule') && ui.customTacticDraft) {
+      const conds = getMacroConds();
+      const acts = getMacroActions();
+      if (ui.customTacticDraft.rules.length < 3 && conds[0] && acts[0]) {
+        audio.play('click', 0.55);
+        ui.customTacticDraft.rules.push({ cond: conds[0].id, action: acts[0].id });
+        renderUnitSheet();
+      }
+      return;
+    }
+
+    const delRule = e.target.closest('[data-ct-del-rule]');
+    if (delRule && ui.customTacticDraft) {
+      audio.play('click', 0.55);
+      const idx = Number(delRule.dataset.ctDelRule);
+      ui.customTacticDraft.rules.splice(idx, 1);
+      renderUnitSheet();
+      return;
+    }
+
+    const ctParam = e.target.closest('[data-ct-param]');
+    if (ctParam && ui.customTacticDraft) {
+      audio.play('click', 0.55);
+      const key = ctParam.dataset.ctParam;
+      const raw = ctParam.dataset.val;
+      ui.customTacticDraft[key] = (key === 'aggression' || key === 'teamwork') ? Number(raw) : raw;
+      renderUnitSheet();
+      return;
+    }
+
+    if (e.target.closest('#btn-ct-protect') && ui.customTacticDraft) {
+      audio.play('click', 0.55);
+      ui.customTacticDraft.protectBackline = !ui.customTacticDraft.protectBackline;
+      renderUnitSheet();
+      return;
+    }
+
+    if (e.target.closest('#btn-ct-save') && ui.customTacticDraft) {
+      const d = ui.customTacticDraft;
+      const name = (d.name || '').trim();
+      if (!name) {
+        showToast('맞춤 전술 이름을 입력하세요.', true);
+        $('ct-name-input')?.focus();
+        return;
+      }
+      const payload = {
+        ...(d.id ? { id: d.id } : {}),
+        name,
+        icon: d.icon || '⚔',
+        behavior: d.behavior || null,
+        aggression: d.aggression,
+        teamwork: d.teamwork,
+        targetPriority: d.targetPriority,
+        engageRange: d.engageRange,
+        comboRole: d.comboRole,
+        protectBackline: Boolean(d.protectBackline),
+        rules: (d.rules || []).filter((r) => r && r.cond && r.action).slice(0, 3),
+      };
+      const saveRes = dispatch({ type: 'saveCustomTactic', tactic: payload });
+      if (saveRes && saveRes.ok !== false) {
+        const list = getCustomTactics();
+        const savedEv = Array.isArray(saveRes.events)
+          ? saveRes.events.find((ev) => ev?.type === 'customTacticSaved')
+          : null;
+        const savedId = savedEv?.tacticId
+          || saveRes.tacticId
+          || saveRes.id
+          || saveRes.tactic?.id
+          || (d.id && list.some((x) => x.id === d.id) ? d.id : null)
+          || list.slice().reverse().find((x) => x.name === name)?.id
+          || list[list.length - 1]?.id;
+        ui.customTacticDraft = null;
+        if (savedId) {
+          dispatch({ type: 'applyTacticPreset', unitId: u.id, presetId: savedId });
+        }
+        audio.play('levelup', 0.75);
+        showToast(`맞춤 전술 "${name}" 저장 및 적용 완료!`);
+      }
+      return;
+    }
+
     const tacBtn = e.target.closest('[data-tac]');
     if (tacBtn) {
       audio.play('click', 0.6);
       const key = tacBtn.dataset.tac;
       const rawVal = tacBtn.dataset.val;
       const val = (key === 'aggression' || key === 'teamwork') ? Number(rawVal) : rawVal;
-      dispatch({ type: 'setUnitTactics', unitId: u.id, tactics: { ...u.tactics, [key]: val } });
+      dispatch({ type: 'setUnitTactics', unitId: u.id, tactics: { ...u.tactics, [key]: val, presetId: null } });
       return;
     }
 
@@ -2132,7 +2986,7 @@ function bindEvents() {
     if (tacTog) {
       audio.play('click', 0.6);
       const key = tacTog.dataset.tacToggle;
-      dispatch({ type: 'setUnitTactics', unitId: u.id, tactics: { ...u.tactics, [key]: !u.tactics?.[key] } });
+      dispatch({ type: 'setUnitTactics', unitId: u.id, tactics: { ...u.tactics, [key]: !u.tactics?.[key], presetId: null } });
       return;
     }
 
@@ -2205,6 +3059,27 @@ function bindEvents() {
         finalClassId: promBtn.dataset.promoteFinal,
       });
       if (r && r.ok !== false) showToast('신화 최종 전직을 달성했습니다!');
+    }
+  });
+
+  $('sheet-unit').addEventListener('input', (e) => {
+    if (e.target.id === 'ct-name-input' && ui.customTacticDraft) {
+      ui.customTacticDraft.name = e.target.value;
+    }
+  });
+
+  $('sheet-unit').addEventListener('change', (e) => {
+    if (!ui.customTacticDraft) return;
+    if (e.target.dataset.ctCond != null) {
+      const idx = Number(e.target.dataset.ctCond);
+      if (ui.customTacticDraft.rules[idx]) {
+        ui.customTacticDraft.rules[idx].cond = e.target.value;
+      }
+    } else if (e.target.dataset.ctAction != null) {
+      const idx = Number(e.target.dataset.ctAction);
+      if (ui.customTacticDraft.rules[idx]) {
+        ui.customTacticDraft.rules[idx].action = e.target.value;
+      }
     }
   });
 
@@ -2436,8 +3311,8 @@ function bindEvents() {
     state = createGame({ seed: newSeed });
     view = exportStateView(state);
     saveToLocal(true);
-    ui.selectedSlot = null;
-    ui.pendingBenchUnitId = null;
+    ui.quickSlot = null;
+    ui.customTacticDraft = null;
     renderAll();
     showToast(`새 구단을 창단했습니다 (seed ${newSeed}).`);
   });

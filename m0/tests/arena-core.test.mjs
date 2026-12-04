@@ -3,7 +3,10 @@ import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { apply, createGame, deserialize, exportStateView, FIXED_DT, serialize, step } from '../arena/index.mjs';
 import { createBattle, stepBattle, setSpeed, battleView } from '../arena/battle.mjs';
-import { ORDERS, ORDER_MAX_USES, ORDER_HEAT_MAX } from '../arena/data.mjs';
+import {
+  ORDERS, ORDER_MAX_USES, ORDER_HEAT_MAX,
+  TACTIC_PRESETS, TACTIC_PRESET_BY_ID, CLASS_PRESET_IDS, CLASSES, MACRO_CONDS, MACRO_ACTIONS, ARENA_MAPS, ARENA_MAP_BY_ID,
+} from '../arena/data.mjs';
 
 const seed = 7;
 const orderIds = ['charge', 'protect', 'belRoar'];
@@ -1020,4 +1023,555 @@ test('Astra 회귀 5: 구 세이브 1회 제한·오프닝 다중 적 반경·�
   const dt = 1 / 30;
   g3.tick();
   assert.ok(Math.abs((1.0 - u3.atkTimer) - dt * 1.12) < 1e-6);
+});
+
+
+// ─────────────────────────────────────────────────────────────
+// Y-464 · ARENA-F4 · ARENA-F5: 대표 전술·매크로·맞춤 전술·투기장 지형
+// ─────────────────────────────────────────────────────────────
+function presetTactics(id, extra = {}) {
+  const p = TACTIC_PRESET_BY_ID[id];
+  return {
+    presetId: p.id, behavior: p.behavior, rules: p.rules.map((r) => ({ ...r })),
+    aggression: p.aggression, teamwork: p.teamwork, targetPriority: p.targetPriority,
+    engageRange: p.engageRange, comboRole: p.comboRole, protectBackline: p.protectBackline,
+    ...extra,
+  };
+}
+
+function classSpec(name, classId, tactics, skills = []) {
+  const cls = CLASSES.find((c) => c.id === classId);
+  return {
+    unitId: null, name, raceId: 'human', classId, level: 5,
+    stats: { ...cls.base }, form: 80, personalityId: 'stubborn',
+    skills: skills.map((skillId) => ({ skillId, level: 1, spec: null })), relics: [],
+    tactics: tactics || {},
+  };
+}
+
+function place(b, name, x, y) {
+  const u = b.units.find((v) => v.name === name);
+  assert.ok(u, `유닛 ${name} 누락`);
+  u.x = x;
+  u.y = y;
+  u.homeX = x;
+  u.homeY = y;
+  return u;
+}
+
+function oneTick(b) {
+  const events = [];
+  stepBattle(b, FIXED_DT, events);
+  return events;
+}
+
+test('Y-464 데이터: 대표 전술 15종·14직업 3~4개 추천·매크로 7조건/8행동·지형 4종이 정본 형식이다', () => {
+  assert.equal(TACTIC_PRESETS.length, 15);
+  const roles = { tank: 0, melee: 0, ranged: 0, support: 0 };
+  for (const p of TACTIC_PRESETS) {
+    for (const k of ['id', 'name', 'icon', 'role', 'summary', 'behavior', 'aggression', 'teamwork', 'targetPriority', 'engageRange', 'comboRole', 'protectBackline', 'rules']) {
+      assert.ok(p[k] !== undefined, `${p.id}.${k} 누락`);
+    }
+    roles[p.role] += 1;
+    assert.ok(p.rules.length <= 3);
+    for (const r of p.rules) {
+      assert.ok(MACRO_CONDS.some((c) => c.id === r.cond), `${p.id} 조건 ${r.cond}`);
+      assert.ok(MACRO_ACTIONS.some((a) => a.id === r.action), `${p.id} 행동 ${r.action}`);
+    }
+  }
+  assert.deepEqual(roles, { tank: 4, melee: 4, ranged: 4, support: 3 });
+  assert.equal(MACRO_CONDS.length, 7);
+  assert.equal(MACRO_ACTIONS.length, 8);
+  assert.equal(Object.keys(CLASS_PRESET_IDS).length, 14);
+  for (const cls of CLASSES) {
+    const ids = CLASS_PRESET_IDS[cls.id];
+    assert.ok(ids && ids.length >= 3 && ids.length <= 4, `${cls.id} 추천 개수`);
+    for (const id of ids) assert.ok(TACTIC_PRESET_BY_ID[id], `${cls.id} → ${id}`);
+  }
+  assert.deepEqual(ARENA_MAPS.map((m) => m.id), ['open', 'pillars', 'bridge', 'split']);
+  // 장애물은 시작 진형(홈 y≥260, 원정 y≤180)을 가리지 않는 중앙 구간에만
+  for (const m of ARENA_MAPS) {
+    for (const o of m.obstacles) {
+      const top = o.shape === 'circle' ? o.y - o.r : o.y;
+      const bottom = o.shape === 'circle' ? o.y + o.r : o.y + o.h;
+      assert.ok(top >= 175 && bottom <= 265, `${m.id} 장애물 y ${top}~${bottom}`);
+    }
+  }
+});
+
+test('Y-464 구단: 기본 대표 전술·applyTacticPreset·맞춤 전술 CRUD·직렬화 라운드트립·손상 거부', () => {
+  const g = game();
+  // 기본: 직업 첫 번째 대표 전술(벨=마검사 → skirmish_duelist)
+  for (const u of g.view.roster) {
+    assert.equal(u.tactics.presetId, CLASS_PRESET_IDS[u.classId][0], `${u.name} 기본 전술`);
+    assert.equal(u.tactics.behavior, TACTIC_PRESET_BY_ID[u.tactics.presetId].behavior);
+    assert.ok(Array.isArray(u.tactics.rules));
+  }
+  const bel = player(g.view);
+  const timingsBefore = { ...bel.tactics.skillTimings };
+  g.command('setUnitTactics', { unitId: bel.id, tactics: { skillTimings: { s_runeSlash: 'save' } } });
+  g.command('applyTacticPreset', { unitId: bel.id, presetId: 'whirlwind_dive' });
+  let t = member(g.view, bel.id).tactics;
+  assert.equal(t.presetId, 'whirlwind_dive');
+  assert.equal(t.behavior, 'aoeDive');
+  assert.equal(t.aggression, 4);
+  assert.deepEqual(t.rules, [{ cond: 'enemyCluster2', action: 'castAoe' }]);
+  assert.equal(t.skillTimings.s_runeSlash, 'save', 'skillTimings 보존');
+  assert.equal(Object.keys(t.skillTimings).length, Object.keys(timingsBefore).length);
+  g.reject({ type: 'applyTacticPreset', unitId: bel.id, presetId: 'nope' });
+  g.reject({ type: 'applyTacticPreset', unitId: 'ghost', presetId: 'iron_taunt' });
+
+  // 맞춤 전술 생성 2개
+  const ev1 = g.command('saveCustomTactic', { tactic: { name: '  벨 돌격대  ', behavior: 'assassinFlank', aggression: 9, rules: [{ cond: 'enemyBackline', action: 'diveBackline' }, { cond: 'selfLow40', action: 'kiteRetreat' }] } });
+  const id1 = ev1.find((e) => e.type === 'customTacticSaved').tacticId;
+  const ev2 = g.command('saveCustomTactic', { tactic: { name: '거북이', icon: '🐢', behavior: 'fortress', targetPriority: 'threat' } });
+  const id2 = ev2.find((e) => e.type === 'customTacticSaved').tacticId;
+  assert.deepEqual([id1, id2], ['ct_1', 'ct_2']);
+  let list = g.view.customTactics;
+  assert.equal(list.length, 2);
+  assert.equal(list[0].name, '벨 돌격대');
+  assert.equal(list[0].aggression, 4, '공격성 0~4로 보정');
+  assert.equal(list[1].icon, '🐢');
+  // 수정
+  g.command('saveCustomTactic', { tactic: { id: id2, name: '거북이 2', rules: [{ cond: 'always', action: 'tauntHold' }] } });
+  list = g.view.customTactics;
+  assert.equal(list.length, 2);
+  assert.equal(list[1].name, '거북이 2');
+  assert.equal(list[1].behavior, 'fortress', '수정 시 기존 필드 유지');
+  assert.deepEqual(list[1].rules, [{ cond: 'always', action: 'tauntHold' }]);
+  // 거절: 빈 이름·규칙 4줄·잘못된 조건·잘못된 행동
+  g.reject({ type: 'saveCustomTactic', tactic: { name: '   ' } });
+  g.reject({ type: 'saveCustomTactic', tactic: { name: 'x', rules: [1, 2, 3, 4].map(() => ({ cond: 'always', action: 'castAoe' })) } });
+  g.reject({ type: 'saveCustomTactic', tactic: { name: 'x', rules: [{ cond: 'bogus', action: 'castAoe' }] } });
+  g.reject({ type: 'saveCustomTactic', tactic: { name: 'x', behavior: 'teleport' } });
+  g.reject({ type: 'setUnitTactics', unitId: bel.id, tactics: { rules: [{ cond: 'always', action: 'fly' }] } });
+  // 적용
+  const other = g.view.roster.find((u) => !u.isBel);
+  g.command('applyTacticPreset', { unitId: bel.id, presetId: id1 });
+  g.command('applyTacticPreset', { unitId: other.id, presetId: id1 });
+  t = member(g.view, bel.id).tactics;
+  assert.equal(t.presetId, id1);
+  assert.equal(t.behavior, 'assassinFlank');
+  assert.equal(t.rules.length, 2);
+  assert.equal(t.skillTimings.s_runeSlash, 'save');
+  // setUnitTactics 확장 필드
+  g.command('setUnitTactics', { unitId: other.id, tactics: { behavior: 'kiteSafe', rules: [{ cond: 'enemyLow35', action: 'focusLow' }], presetId: null } });
+  assert.equal(member(g.view, other.id).tactics.behavior, 'kiteSafe');
+  assert.equal(member(g.view, other.id).tactics.presetId, null);
+  g.command('applyTacticPreset', { unitId: other.id, presetId: id1 });
+  // 20개 상한
+  for (let i = 3; i <= 20; i++) g.command('saveCustomTactic', { tactic: { name: `전술 ${i}` } });
+  assert.equal(g.view.customTactics.length, 20);
+  g.reject({ type: 'saveCustomTactic', tactic: { name: '21번째' } });
+  // 직렬화 라운드트립(맞춤 전술·유닛 전술 보존)
+  const restored = deserialize(serialize(g.state));
+  assert.equal(serialize(restored), serialize(g.state));
+  assert.deepEqual(exportStateView(restored).customTactics, g.view.customTactics);
+  // 삭제: 해당 전술을 쓰던 선수는 presetId만 null
+  const evDel = g.command('deleteCustomTactic', { tacticId: id1 });
+  assert.equal(evDel.find((e) => e.type === 'customTacticDeleted').clearedUnits, 2);
+  assert.equal(g.view.customTactics.length, 19);
+  assert.equal(member(g.view, bel.id).tactics.presetId, null);
+  assert.equal(member(g.view, bel.id).tactics.behavior, 'assassinFlank', '행동은 유지');
+  g.reject({ type: 'deleteCustomTactic', tacticId: id1 });
+  // 삭제 후 새 ID는 재사용하지 않고 최대값+1
+  const ev3 = g.command('saveCustomTactic', { tactic: { name: '새 전술' } });
+  assert.equal(ev3.find((e) => e.type === 'customTacticSaved').tacticId, 'ct_21');
+  // 카탈로그 노출
+  const cat = g.view.catalog;
+  assert.equal(cat.tacticPresets.length, 15);
+  assert.equal(Object.keys(cat.classPresetIds).length, 14);
+  assert.equal(cat.macroConds.length, 7);
+  assert.equal(cat.macroActions.length, 8);
+  assert.equal(cat.arenaMaps.length, 4);
+
+  // 구 세이브: customTactics·behavior·rules·presetId 없음 → 보정
+  const old = JSON.parse(serialize(game().state));
+  delete old.club.customTactics;
+  for (const u of old.roster) {
+    delete u.tactics.behavior;
+    delete u.tactics.rules;
+    delete u.tactics.presetId;
+  }
+  const fixed = deserialize(JSON.stringify(old));
+  assert.deepEqual(fixed.club.customTactics, []);
+  for (const u of fixed.roster) {
+    assert.equal(u.tactics.presetId, CLASS_PRESET_IDS[u.classId][0]);
+    assert.ok(typeof u.tactics.behavior === 'string' && Array.isArray(u.tactics.rules));
+  }
+  // 손상: 비배열 / 원소 형식 / 잘못된 규칙 / 중복 ID / 유닛 rules 손상
+  const bad = (mutate) => {
+    const s = JSON.parse(serialize(g.state));
+    mutate(s);
+    assert.throws(() => deserialize(JSON.stringify(s)));
+  };
+  bad((s) => { s.club.customTactics = 'list'; });
+  bad((s) => { s.club.customTactics = [{ id: 7, name: 'x' }]; });
+  bad((s) => { s.club.customTactics = [{ id: 'ct_1', name: '' }]; });
+  bad((s) => { s.club.customTactics[0].rules = [{ cond: 'always', action: 'nope' }]; });
+  bad((s) => { s.club.customTactics[1].id = s.club.customTactics[0].id; });
+  bad((s) => { s.club.customTactics[0].behavior = 'teleport'; });
+  bad((s) => { s.roster[0].tactics.rules = 'x'; });
+  bad((s) => { s.roster[0].tactics.behavior = 42; });
+});
+
+test('Y-464 AI: iron_taunt 도발 탱커가 85px 안 적의 어그로를 끈다(비교: counter_fortress)', () => {
+  function run(tankPreset) {
+    const b = directBattle(
+      [
+        { spec: classSpec('탱커', 'guardian', presetTactics(tankPreset)), row: 0, col: 2, opening: 'default' },
+        { spec: classSpec('사제', 'cleric', presetTactics('triage_healer')), row: 2, col: 2, opening: 'default' },
+      ],
+      [{ spec: classSpec('화염', 'pyromancer', { targetPriority: 'support', behavior: null, rules: [], teamwork: 1 }), row: 0, col: 2, opening: 'default' }],
+    );
+    place(b, '탱커', 180, 250);
+    place(b, '사제', 180, 300);
+    const pyro = place(b, '화염', 180, 180);
+    oneTick(b);
+    return b.units.find((u) => u.uid === pyro.targetUid).name;
+  }
+  assert.equal(run('counter_fortress'), '사제', '도발 없으면 후열 지원가를 노림');
+  assert.equal(run('iron_taunt'), '탱커', '도발 탱커가 어그로를 끔');
+  // 매크로 tauntHold(항상)만 켜도 같은 도발
+  const b = directBattle(
+    [
+      { spec: classSpec('탱커', 'guardian', presetTactics('counter_fortress', { rules: [{ cond: 'always', action: 'tauntHold' }] })), row: 0, col: 2, opening: 'default' },
+      { spec: classSpec('사제', 'cleric', presetTactics('triage_healer')), row: 2, col: 2, opening: 'default' },
+    ],
+    [{ spec: classSpec('화염', 'pyromancer', { targetPriority: 'support', behavior: null, rules: [], teamwork: 1 }), row: 0, col: 2, opening: 'default' }],
+  );
+  const tank = place(b, '탱커', 180, 250);
+  place(b, '사제', 180, 300);
+  const pyro = place(b, '화염', 180, 180);
+  oneTick(b);
+  assert.equal(tank.macro, 'tauntHold');
+  assert.equal(pyro.targetUid, tank.uid);
+  assert.equal(battleView(b).units.find((u) => u.uid === tank.uid).macro, 'tauntHold');
+});
+
+test('Y-464 AI: backline_assassin은 전열을 두고 후열 궁수를 노리고 측면 우회로 실제 타격한다', () => {
+  function run(preset) {
+    const b = directBattle(
+      [{ spec: classSpec('암살', 'assassin', presetTactics(preset)), row: 0, col: 2, opening: 'default' }],
+      [
+        { spec: classSpec('방패', 'guardian', presetTactics('counter_fortress', { aggression: 0 })), row: 0, col: 2, opening: 'default' },
+        { spec: classSpec('궁수', 'archer', presetTactics('kite_sniper', { aggression: 0 })), row: 2, col: 2, opening: 'default' },
+      ],
+    );
+    const sin = place(b, '암살', 180, 300);
+    const guard = place(b, '방패', 180, 240);
+    const archer = place(b, '궁수', 180, 150);
+    oneTick(b);
+    const first = b.units.find((u) => u.uid === sin.targetUid).name;
+    const events = runDirect(b, 1, 6);
+    const archerHitBySin = archer.dmgTaken > 0;
+    return { first, archerHitBySin, guard, events, b };
+  }
+  const control = run('finisher_hunter');
+  assert.equal(control.first, '방패', '대조군은 가까운 전열을 노림');
+  const dive = run('backline_assassin');
+  assert.equal(dive.first, '궁수', '후열 암살 침투는 궁수를 노림');
+  assert.ok(dive.archerHitBySin, '6초 안에 후열 궁수를 실제로 타격');
+});
+
+test('Y-464 AI: whirlwind_dive는 적 2명 밀집 시 광역기를 우선 시전한다(비교: skirmish_duelist는 돌진기)', () => {
+  function run(preset) {
+    const b = directBattle(
+      [{ spec: classSpec('광전', 'berserker', presetTactics(preset), ['b_leap', 'b_whirlwind']), row: 0, col: 2, opening: 'default' }],
+      [
+        { spec: classSpec('적1', 'guardian', presetTactics('counter_fortress')), row: 0, col: 1, opening: 'default' },
+        { spec: classSpec('적2', 'guardian', presetTactics('counter_fortress')), row: 0, col: 3, opening: 'default' },
+      ],
+    );
+    const me = place(b, '광전', 180, 240);
+    place(b, '적1', 165, 210);
+    place(b, '적2', 195, 210);
+    for (const s of me.skills) s.cdLeft = 0;
+    for (const u of b.units) if (u.side === 'away') u.stun = 5;
+    oneTick(b);
+    return me.casting ? me.casting.skillId : null;
+  }
+  assert.equal(run('skirmish_duelist'), 'b_leap');
+  assert.equal(run('whirlwind_dive'), 'b_whirlwind');
+});
+
+test('Y-464 AI: whirlwind_dive는 혼자 있는 가까운 적보다 2명이 뭉친 쪽을 표적으로 삼는다', () => {
+  function run(preset) {
+    const b = directBattle(
+      [{ spec: classSpec('광전', 'berserker', presetTactics(preset)), row: 0, col: 2, opening: 'default' }],
+      [
+        { spec: classSpec('외톨이', 'archer', {}), row: 0, col: 0, opening: 'default' },
+        { spec: classSpec('뭉치1', 'archer', {}), row: 0, col: 3, opening: 'default' },
+        { spec: classSpec('뭉치2', 'archer', {}), row: 0, col: 4, opening: 'default' },
+      ],
+    );
+    const me = place(b, '광전', 180, 330);
+    place(b, '외톨이', 100, 250);
+    place(b, '뭉치1', 250, 230);
+    place(b, '뭉치2', 280, 230);
+    for (const u of b.units) if (u.side === 'away') u.stun = 5;
+    oneTick(b);
+    return b.units.find((u) => u.uid === me.targetUid).name;
+  }
+  assert.equal(run('finisher_hunter'), '외톨이');
+  assert.ok(run('whirlwind_dive').startsWith('뭉치'));
+});
+
+test('Y-464 AI: triage_healer는 HP 65% 아군에게 치유를 낭비하지 않고, 50% 아군은 즉시 치유한다', () => {
+  function run(preset, hpRatio) {
+    const b = directBattle(
+      [
+        { spec: classSpec('사제', 'cleric', presetTactics(preset, { aggression: 0 }), ['cl_heal']), row: 2, col: 2, opening: 'default' },
+        { spec: classSpec('방패', 'guardian', presetTactics('counter_fortress', { aggression: 0 })), row: 0, col: 2, opening: 'default' },
+      ],
+      [{ spec: classSpec('먼적', 'archer', {}), row: 2, col: 2, opening: 'default' }],
+    );
+    const healer = place(b, '사제', 180, 380);
+    const tank = place(b, '방패', 180, 330);
+    const foe = place(b, '먼적', 180, 20);
+    foe.stun = 10;
+    tank.hp = Math.round(tank.maxHp * hpRatio);
+    for (const s of healer.skills) s.cdLeft = 0;
+    runDirect(b, 1, 1);
+    return { cast: healer.healDone > 0 || b.units.some((u) => u.casting && u.casting.skillId === 'cl_heal'), healed: tank.hp > Math.round(tank.maxHp * hpRatio) };
+  }
+  assert.equal(run('war_support', 0.65).cast, true, '대조군은 65%에도 치유');
+  assert.equal(run('triage_healer', 0.65).cast, false, '위급 집중 케어는 65% 치유 낭비 차단');
+  const urgent = run('triage_healer', 0.5);
+  assert.equal(urgent.cast, true);
+  assert.equal(urgent.healed, true);
+});
+
+function mixedLineup(prefix) {
+  const classes = ['guardian', 'berserker', 'assassin', 'archer', 'stormcaller', 'cleric'];
+  return classes.map((classId, i) => {
+    const preset = CLASS_PRESET_IDS[classId][0];
+    const row = ['guardian', 'berserker', 'assassin'].includes(classId) ? 0 : classId === 'cleric' ? 2 : 1;
+    return { spec: classSpec(`${prefix}${i}`, classId, presetTactics(preset), CLASSES.find((c) => c.id === classId).skills.slice(0, 2)), row, col: [0, 2, 4, 1, 3, 2][i], opening: 'default' };
+  });
+}
+
+function obstaclePenetration(b) {
+  let worst = 0;
+  for (const u of b.units) {
+    if (!u.alive) continue;
+    for (const o of b.obstacles) {
+      let depth;
+      if (o.shape === 'circle') {
+        depth = o.r + u.radius - Math.hypot(u.x - o.x, u.y - o.y);
+      } else {
+        const cx = Math.min(Math.max(u.x, o.x), o.x + o.w);
+        const cy = Math.min(Math.max(u.y, o.y), o.y + o.h);
+        const inside = u.x > o.x && u.x < o.x + o.w && u.y > o.y && u.y < o.y + o.h;
+        depth = inside ? u.radius + 50 : u.radius - Math.hypot(u.x - cx, u.y - cy);
+      }
+      worst = Math.max(worst, depth);
+    }
+  }
+  return worst;
+}
+
+test('Y-464 지형: 쌍둥이 석주는 직진 투사체를 막아 wallHit를 낸다(용암은 통과)', () => {
+  function shoot(mapId) {
+    const b = createBattle({
+      mode: 'mock', title: '지형', opponentName: 'AI', seed: 5, mapId,
+      home: [{ spec: classSpec('궁수', 'archer', presetTactics('kite_sniper')), row: 1, col: 1, opening: 'default' }],
+      away: [{ spec: classSpec('표적', 'guardian', presetTactics('counter_fortress')), row: 1, col: 1, opening: 'default' }],
+    });
+    const archer = place(b, '궁수', mapId === 'bridge' ? 40 : 112, 300);
+    const target = place(b, '표적', mapId === 'bridge' ? 40 : 112, 140);
+    archer.root = 5;
+    archer.skills = [];
+    target.stun = 5;
+    const events = runDirect(b, 1, 2);
+    return { b, events, target };
+  }
+  const pillars = shoot('pillars');
+  assert.equal(pillars.b.mapId, 'pillars');
+  assert.equal(pillars.b.obstacles.length, 2);
+  const walls = pillars.events.filter((e) => e.type === 'wallHit');
+  assert.ok(walls.length >= 1, 'wallHit 없음');
+  assert.equal(pillars.target.dmgTaken, 0, '기둥 뒤 표적이 맞음');
+  for (const w of walls) assert.ok(Math.hypot(w.x - 112, w.y - 220) <= 22.5);
+  const view = battleView(pillars.b);
+  assert.equal(view.mapId, 'pillars');
+  assert.equal(view.mapName, ARENA_MAP_BY_ID.pillars.name);
+  assert.equal(view.obstacles.length, 2);
+  assert.ok(view.units.every((u) => 'presetId' in u && 'behavior' in u));
+  // 용암 다리: 이동만 막고 투사체는 통과 → 표적 피격
+  const bridge = shoot('bridge');
+  assert.equal(bridge.events.filter((e) => e.type === 'wallHit').length, 0);
+  assert.ok(bridge.target.dmgTaken > 0, '용암 너머 사격이 맞지 않음');
+  // 지정 없으면 개활지
+  const open = createBattle({ mode: 'mock', title: 'x', opponentName: 'x', seed: 1, home: [], away: [] });
+  assert.equal(open.mapId, 'open');
+  assert.deepEqual(open.obstacles, []);
+});
+
+for (const mapId of ['pillars', 'bridge', 'split']) {
+  test(`Y-464 지형 ${mapId}: 6v6 혼합 전투에서 장애물 침범 0 · 교전 완주 · ×1/×3 SHA-256 일치`, () => {
+    function run(speed, checkEveryFrame) {
+      const b = createBattle({ mode: 'mock', title: mapId, opponentName: 'AI', seed: 31, mapId, home: mixedLineup('H'), away: mixedLineup('A') });
+      setSpeed(b, speed);
+      const events = [];
+      let worst = obstaclePenetration(b);
+      const frames = Math.round(50 / (FIXED_DT * speed));
+      for (let i = 0; i < frames && !b.done; i++) {
+        stepBattle(b, FIXED_DT, events);
+        if (checkEveryFrame) worst = Math.max(worst, obstaclePenetration(b));
+      }
+      return { b, events, worst };
+    }
+    const one = run(1, true);
+    const three = run(3, false);
+    assert.ok(one.worst <= 0.01, `장애물 침범 깊이 ${one.worst.toFixed(3)}px`);
+    assert.ok(one.events.some((e) => e.type === 'hit'), '교전 없음');
+    assert.ok(one.b.done, '전투 미완료');
+    for (const u of one.b.units) assert.ok(Number.isFinite(u.x) && Number.isFinite(u.y));
+    const h = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
+    assert.equal(h(one.events), h(three.events));
+    setSpeed(three.b, 1);
+    assert.equal(h(one.b), h(three.b));
+  });
+}
+
+test('Y-464 구단: schedule.homePower·homeAvgLevel·nextMap·nextOpponent 위협 요약과 지형 로테이션', () => {
+  const g = game();
+  const sc = g.view.schedule;
+  assert.ok(Number.isInteger(sc.homePower) && sc.homePower > 0);
+  // 선발 5명(라인업+자동 보충+임시 용병) 전투력 합계 = roster power 합(5명 미만이면 용병 포함)
+  const roster = g.view.roster.filter((u) => u.injuryWeeks === 0 && u.reclassWeeks === 0 && u.academyRestWeeks === 0);
+  if (roster.length >= 5) {
+    const ids = new Set();
+    for (const s of g.view.lineups.league5) ids.add(s.unitId);
+    const starters = roster.filter((u) => ids.has(u.id));
+    const rest = roster.filter((u) => !ids.has(u.id)).sort((a, b) => b.power - a.power);
+    const five = starters.concat(rest).slice(0, 5);
+    assert.equal(sc.homePower, five.reduce((a, u) => a + u.power, 0));
+    assert.equal(sc.homeAvgLevel, Math.round((five.reduce((a, u) => a + u.level, 0) / 5) * 10) / 10);
+  }
+  assert.deepEqual(sc.nextMap, { id: 'open', name: ARENA_MAP_BY_ID.open.name, hint: ARENA_MAP_BY_ID.open.hint, favoredTag: ARENA_MAP_BY_ID.open.favoredTag });
+  const opp = sc.nextOpponent;
+  assert.ok(opp.power > 0 && Number.isInteger(opp.power));
+  assert.equal(Object.values(opp.roleCounts).reduce((a, n) => a + n, 0), opp.previewUnits.length);
+  assert.ok(typeof opp.threatSummary === 'string' && opp.threatSummary.includes('추천'), opp.threatSummary);
+  // W1 정규전은 개활지
+  g.command('startMatch', { mode: 'league', autoFill: true });
+  assert.equal(g.state.battle.mapId, 'open');
+  assert.equal(g.view.battle.mapId, 'open');
+  completeBattle(g);
+  finish(g);
+  nextWeek(g);
+  // W2 이후: 결정적 순환(4종 중 하나, 같은 시드는 같은 결과) + 경기와 미리보기가 일치
+  const seen = new Set();
+  for (let w = 2; w <= 9; w++) {
+    const next = g.view.schedule.nextMap;
+    assert.ok(ARENA_MAP_BY_ID[next.id]);
+    seen.add(next.id);
+    g.command('startMatch', { mode: 'league', autoFill: true });
+    assert.equal(g.state.battle.mapId, next.id, `W${w} 미리보기와 실제 지형 불일치`);
+    assert.equal(g.view.battle.obstacles.length, ARENA_MAP_BY_ID[next.id].obstacles.length);
+    completeBattle(g);
+    finish(g);
+    nextWeek(g);
+  }
+  assert.equal(seen.size, 4, `8주 동안 지형 4종이 모두 나와야 함(${[...seen]})`);
+});
+
+test('Astra 회귀 6: 구 세이브 상대 전력 갱신·손상 전술 거부·맞춤 전술 다중 동기화·선분 기둥 차단·iron_taunt 순서', () => {
+  // 1) 구 세이브 nextOpponent(power=65, threatSummary 누락) 복원 시 5명 합산 전력+위협 요약으로 자동 갱신
+  const g1 = game(7);
+  const expectedPower = g1.view.schedule.nextOpponent.power;
+  const oldSave = JSON.parse(serialize(g1.state));
+  oldSave.schedule.nextOpponent.power = 65;
+  delete oldSave.schedule.nextOpponent.threatSummary;
+  delete oldSave.schedule.nextOpponent.roleCounts;
+  const restored = deserialize(JSON.stringify(oldSave));
+  const v1 = exportStateView(restored);
+  assert.equal(v1.schedule.nextOpponent.power, expectedPower);
+  assert.ok(typeof v1.schedule.nextOpponent.threatSummary === 'string' && v1.schedule.nextOpponent.threatSummary.length > 0);
+  assert.ok(v1.schedule.nextOpponent.roleCounts);
+
+  // 2) 손상 전술(배열 cond/action, 배열 protectBackline, 배열 tactics, 전투 유닛 tactics:[]) 거절·예외
+  const badRule = apply(g1.state, {
+    type: 'saveCustomTactic',
+    tactic: { name: '손상', rules: [{ cond: ['always'], action: ['castHeal'] }] },
+  });
+  assert.equal(badRule.ok, false);
+  const badBool = apply(g1.state, {
+    type: 'saveCustomTactic',
+    tactic: { name: '손상2', protectBackline: [] },
+  });
+  assert.equal(badBool.ok, false);
+  const u0 = g1.view.roster[0].id;
+  const badUnitTac = apply(g1.state, { type: 'setUnitTactics', unitId: u0, tactics: [] });
+  assert.equal(badUnitTac.ok, false);
+  g1.command('startMatch', { mode: 'league' });
+  const badBattleSave = JSON.parse(serialize(g1.state));
+  badBattleSave.battle.units[0].tactics = [];
+  assert.throws(() => deserialize(JSON.stringify(badBattleSave)));
+  const badRosterPb = JSON.parse(serialize(g1.state));
+  badRosterPb.roster[0].tactics.protectBackline = [];
+  assert.throws(() => deserialize(JSON.stringify(badRosterPb)));
+  const badBattlePb = JSON.parse(serialize(g1.state));
+  badBattlePb.battle.units[0].tactics.protectBackline = [];
+  assert.throws(() => deserialize(JSON.stringify(badBattlePb)));
+  const badLevel = JSON.parse(serialize(g1.state));
+  badLevel.roster[0].level = '<img src=x>';
+  assert.throws(() => deserialize(JSON.stringify(badLevel)));
+
+  // 3) 맞춤 전술 수정 시 동일 presetId 사용 중인 두 선수 모두 동기화 + 기존 presetId 포함 수치 수정 시에도 presetId 해제
+  const g2 = game(9);
+  const [a, b] = g2.view.roster.slice(0, 2);
+  g2.command('saveCustomTactic', {
+    tactic: { name: '공용 맞춤', behavior: 'aoeDive', aggression: 4, rules: [{ cond: 'enemyCluster2', action: 'castAoe' }] },
+  });
+  const tid = g2.view.customTactics[0].id;
+  g2.command('applyTacticPreset', { unitId: a.id, presetId: tid });
+  g2.command('applyTacticPreset', { unitId: b.id, presetId: tid });
+  g2.command('saveCustomTactic', {
+    tactic: { id: tid, name: '공용 맞춤 수정', behavior: 'assassinFlank', aggression: 3, rules: [] },
+  });
+  const afterA = g2.view.roster.find((x) => x.id === a.id);
+  const afterB = g2.view.roster.find((x) => x.id === b.id);
+  assert.equal(afterA.tactics.behavior, 'assassinFlank');
+  assert.equal(afterB.tactics.behavior, 'assassinFlank');
+  assert.deepEqual(afterB.tactics.rules, []);
+  g2.command('setUnitTactics', { unitId: a.id, tactics: { ...afterA.tactics, aggression: 1 } });
+  const modA = g2.view.roster.find((x) => x.id === a.id);
+  assert.equal(modA.tactics.presetId, null);
+
+  // 4) 직진 투사체 선분이 석주 가장자리를 스칠 때도 차단(wallHit)
+  const bt = createBattle({ mode: 'mock', title: 'pillars', opponentName: 'AI', seed: 1, mapId: 'pillars', home: mixedLineup('H'), away: mixedLineup('A') });
+  bt.projectiles.push({
+    id: 'p_edge',
+    side: 'home',
+    srcUid: bt.units[0].uid,
+    kind: 'straight',
+    x: 107,
+    y: 198.2,
+    vx: 300,
+    vy: 0,
+    tx: 200,
+    ty: 198.2,
+    targetUid: null,
+    dmg: 20,
+    isSkill: false,
+    speed: 300,
+    color: '#fff',
+    radius: 3,
+    range: 200,
+    traveled: 0,
+    life: 2,
+    trail: [],
+  });
+  const evs = [];
+  stepBattle(bt, FIXED_DT, evs);
+  assert.ok(evs.some((e) => e.type === 'wallHit'), '선분 교차 석주 wallHit 누락');
+  assert.equal(bt.projectiles.some((p) => p.id === 'p_edge'), false);
+
+  // 5) iron_taunt 첫 매크로가 selfLow40(생존 우선) -> 두 번째가 always(도발 사수)
+  const iron = TACTIC_PRESET_BY_ID.iron_taunt;
+  assert.equal(iron.rules[0].cond, 'selfLow40');
+  assert.equal(iron.rules[1].cond, 'always');
 });

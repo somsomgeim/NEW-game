@@ -10,6 +10,9 @@ import {
   SKILL_RARITY_WEIGHTS, SKILL_PITY, STYLES, RIVAL_CLUBS, DIVISION_LEVEL,
   WIN_PRIZE, DRAW_PRIZE, LOSS_PRIZE, LEAGUE8_WEEKS, LEAGUE8_FINAL_WEEK, SPECIAL_WEEKS, CUP_WEEKS,
   SEASON_WEEKS, SPECIAL_TOURNAMENTS, NAME_HEAD, NAME_TAIL, NAME_TITLE, STORY_STAGES,
+  TACTIC_PRESETS, TACTIC_PRESET_BY_ID, TACTIC_BEHAVIORS, CLASS_PRESET_IDS,
+  MACRO_CONDS, MACRO_ACTIONS, MACRO_COND_BY_ID, MACRO_ACTION_BY_ID, MACRO_MAX_RULES,
+  ARENA_MAPS, ARENA_MAP_BY_ID,
 } from './data.mjs';
 import {
   createBattle, stepBattle, runToEnd, setPaused, setSpeed, issueOrder as battleIssueOrder, battleView, normalizeBattle,
@@ -25,6 +28,14 @@ const RECLASS_COST = 800;
 const SCOUT_COST = 250;
 const MAX_STAFF = 3;
 const MAX_SKILLS = 5;
+// 맞춤 전술(Y-464)
+const MAX_CUSTOM_TACTICS = 20;
+const TACTIC_NAME_MAX = 24;
+const TARGET_PRIORITIES = ['nearest', 'threat', 'support', 'lowHp'];
+const ENGAGE_RANGES = ['close', 'default', 'far'];
+const COMBO_ROLES = ['opener', 'finisher', 'adaptive'];
+const MAP_ROTATION = ['open', 'pillars', 'bridge', 'split'];
+const MAP_MODE_OFFSET = { league: 0, league8: 1, academy: 2, cup: 3, mirror: 0, draft: 1 };
 
 // ─────────────────────────────────────────────────────────────
 // 작은 도구
@@ -106,8 +117,29 @@ function rollPotential(holder, quality) {
   return weightedPick(holder, entries).g;
 }
 
+// 대표 전술(프리셋/맞춤)의 전투 필드만 뽑는다(skillTimings 제외)
+function presetTacticFields(preset) {
+  const out = {
+    presetId: preset.id,
+    behavior: TACTIC_BEHAVIORS.includes(preset.behavior) ? preset.behavior : null,
+    rules: (preset.rules || []).map((r) => ({ cond: r.cond, action: r.action })),
+  };
+  for (const k of ['aggression', 'teamwork', 'targetPriority', 'engageRange', 'comboRole', 'protectBackline']) {
+    if (preset[k] !== undefined) {
+      out[k] = preset[k];
+    }
+  }
+  return out;
+}
+
+function classDefaultPreset(classId) {
+  const ids = CLASS_PRESET_IDS[classId];
+  return ids && ids.length ? TACTIC_PRESET_BY_ID[ids[0]] : null;
+}
+
 function defaultTactics(personalityId, cls, skills) {
   const p = PERSONALITY_BY_ID[personalityId] || PERSONALITY_BY_ID.calm;
+  const preset = classDefaultPreset(cls.id);
   const t = {
     aggression: 2,
     teamwork: 2,
@@ -115,8 +147,13 @@ function defaultTactics(personalityId, cls, skills) {
     engageRange: 'default',
     comboRole: 'adaptive',
     protectBackline: cls.role === 'tank',
+    presetId: null,
+    behavior: null,
+    rules: [],
     skillTimings: {},
     ...clone(p.tactics || {}),
+    // 직업 기본 대표 전술(Y-464): CLASS_PRESET_IDS[직업][0]
+    ...(preset ? presetTacticFields(preset) : {}),
   };
   if (!t.skillTimings) {
     t.skillTimings = {};
@@ -272,6 +309,7 @@ export function createGame(opts = {}) {
       skillPity: 0,
       debutRollGiven: false,
       trophies: [],
+      customTactics: [],
     },
     schedule: {
       week: 1,
@@ -653,18 +691,91 @@ function sortStandings(list) {
   return list.slice().sort((a, b) => b.pts - a.pts || b.w - a.w || a.l - b.l || (a.name < b.name ? -1 : 1));
 }
 
+// 선수 1명 전투력(unitPower와 같은 공식) — 홈·상대 공정 비교용
+function specPower(spec) {
+  const st = spec.stats;
+  return Math.round(st.hp / 10 + st.pwr * 2 + st.def + st.spd * 0.5 + spec.level * 3);
+}
+
+function roleCountsOf(classIds) {
+  const rc = { tank: 0, melee: 0, ranged: 0, support: 0 };
+  for (const id of classIds) {
+    const cls = CLASS_BY_ID[id];
+    if (cls && rc[cls.role] !== undefined) {
+      rc[cls.role] += 1;
+    }
+  }
+  return rc;
+}
+
+function uniqueClassNames(classIds, roles) {
+  const out = [];
+  for (const id of classIds) {
+    const cls = CLASS_BY_ID[id];
+    if (cls && roles.includes(cls.role) && !out.includes(cls.name)) {
+      out.push(cls.name);
+    }
+  }
+  return out;
+}
+
+// 상대 실제 구성 기반 위협 1줄 요약(Y-464)
+function threatSummaryOf(classIds) {
+  const rc = roleCountsOf(classIds);
+  const back = rc.ranged + rc.support;
+  const front = rc.tank + rc.melee;
+  if (back >= 3) {
+    return `${uniqueClassNames(classIds, ['ranged', 'support']).join('·')} 후열 ${back}명 화력 주의 · 후열 암살/도발 추천`;
+  }
+  if (classIds.includes('assassin') && classIds.filter((c) => c === 'assassin').length >= 2) {
+    return '암살자 다수 후열 침투 주의 · 후열 밀착 경호/도발 추천';
+  }
+  if (front >= 4) {
+    return `${uniqueClassNames(classIds, ['tank', 'melee']).join('·')} 전열 ${front}명 난전 주의 · 광역 난사/카이팅 추천`;
+  }
+  if (rc.support >= 2) {
+    return `지원가 ${rc.support}명 지구전 주의 · 후열 저격/빈사 처형 추천`;
+  }
+  if (classIds.includes('summoner')) {
+    return '소환 물량 주의 · 밀집 폭격/광역 난사 추천';
+  }
+  if (rc.tank >= 2) {
+    return `탱커 ${rc.tank}명 방어벽 주의 · 군중제어/광역 폭격 추천`;
+  }
+  return '균형 잡힌 구성 · 직업 대표 전술 유지 추천';
+}
+
 function previewOf(state, club, size, tag) {
   const specs = genAITeam(state, club, size, tag);
   const slots = aiLineup(specs);
   const avg = specs.reduce((a, s) => a + s.level, 0) / specs.length;
+  const classIds = specs.map((s) => s.classId);
   return {
     clubId: club.clubId,
     name: club.name,
     style: STYLES[club.style] ? STYLES[club.style].name : club.style,
-    power: clubPower(state, club),
+    // 출전 선수 전투력 합계(schedule.homePower와 같은 공식, Y-464)
+    power: specs.reduce((a, s) => a + specPower(s), 0),
     avgLevel: Math.round(avg * 10) / 10,
     previewUnits: slots.map((s) => ({ name: s.spec.name, classId: s.spec.classId, finalClassId: s.spec.finalClassId, level: s.spec.level, row: s.row, col: s.col })),
+    roleCounts: roleCountsOf(classIds),
+    threatSummary: threatSummaryOf(classIds),
   };
+}
+
+// 주차별 투기장 지형 로테이션(Y-464): W1 정규전은 개활지, 이후 결정적 순환
+export function mapIdForMatch(state, mode) {
+  if (state.club.week === 1 && mode === 'league') {
+    return 'open';
+  }
+  const off = MAP_MODE_OFFSET[mode] || 0;
+  const n = ((state.seed >>> 0) + state.club.season * 37 + state.club.week * 7 + off) >>> 0;
+  return MAP_ROTATION[n % MAP_ROTATION.length];
+}
+
+function mapInfo(id) {
+  const m = ARENA_MAP_BY_ID[id] || ARENA_MAP_BY_ID.open;
+  return { id: m.id, name: m.name, hint: m.hint, favoredTag: m.favoredTag };
 }
 
 function refreshWeek(state) {
@@ -815,6 +926,7 @@ function startMatch(state, cmd) {
     seed: hashSeed(state.seed, state.club.season, state.club.week, mode, state.matchCounter),
     seasonMods: battleSeasonMods(state),
     autoOrder: !!state.club.featureUp.autoOrder,
+    mapId: mapIdForMatch(state, mode),
   });
   b.oppClubId = oppClubId;
   b.homeUnitIds = home.map((h) => h.unitId).filter(Boolean);
@@ -1441,6 +1553,7 @@ function startDraftBattle(state) {
     seed: hashSeed(state.seed, 'draftB', d.round, state.matchCounter),
     seasonMods: battleSeasonMods(state),
     autoOrder: !!state.club.featureUp.autoOrder,
+    mapId: mapIdForMatch(state, 'draft'),
   });
   b.homeUnitIds = [];
   state.battle = b;
@@ -1801,6 +1914,14 @@ function completeReclass(state, u, events) {
   for (const s of u.skills) {
     u.tactics.skillTimings[s.skillId] = 'default';
   }
+  // 기본 대표 전술이 새 직업 추천 목록에 없으면 새 직업 기본 대표 전술로 교체(맞춤 전술은 유지)
+  const curPreset = u.tactics.presetId;
+  if (!curPreset || (TACTIC_PRESET_BY_ID[curPreset] && !(CLASS_PRESET_IDS[target.id] || []).includes(curPreset))) {
+    const np = classDefaultPreset(target.id);
+    if (np) {
+      u.tactics = { ...u.tactics, ...presetTacticFields(np) };
+    }
+  }
   u.reclassTo = null;
   u.reclassWeeks = 0;
   refreshValue(u);
@@ -1966,6 +2087,196 @@ function validateSlots(state, mode, slots) {
   return null;
 }
 
+// ─────────────────────────────────────────────────────────────
+// 대표 전술·맞춤 전술(Y-464 · ARENA-F4)
+// ─────────────────────────────────────────────────────────────
+// 매크로 규칙 검증: 배열·최대 3줄·유효 조건/행동 ID만 허용. 잘못되면 null
+function validRules(rules) {
+  if (!Array.isArray(rules) || rules.length > MACRO_MAX_RULES) {
+    return null;
+  }
+  const out = [];
+  for (const r of rules) {
+    if (
+      !r || typeof r !== 'object' || Array.isArray(r)
+      || typeof r.cond !== 'string' || !Object.prototype.hasOwnProperty.call(MACRO_COND_BY_ID, r.cond)
+      || typeof r.action !== 'string' || !Object.prototype.hasOwnProperty.call(MACRO_ACTION_BY_ID, r.action)
+    ) {
+      return null;
+    }
+    out.push({ cond: r.cond, action: r.action });
+  }
+  return out;
+}
+
+function findTacticPreset(state, presetId) {
+  if (typeof presetId !== 'string') {
+    return null;
+  }
+  if (Object.prototype.hasOwnProperty.call(TACTIC_PRESET_BY_ID, presetId)) {
+    return TACTIC_PRESET_BY_ID[presetId];
+  }
+  return (state.club.customTactics || []).find((t) => t.id === presetId) || null;
+}
+
+// 맞춤 전술 입력을 검증해 정규화한다. 오류면 { error }
+function normalizeCustomTactic(input, base) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return { error: '전술 형식 오류' };
+  }
+  const out = base ? clone(base) : {
+    icon: '⭐',
+    behavior: null,
+    aggression: 2,
+    teamwork: 2,
+    targetPriority: 'nearest',
+    engageRange: 'default',
+    comboRole: 'adaptive',
+    protectBackline: false,
+    rules: [],
+  };
+  if (input.name !== undefined || !base) {
+    const name = typeof input.name === 'string' ? input.name.trim() : '';
+    if (!name) {
+      return { error: '전술 이름이 비어 있다' };
+    }
+    out.name = name.slice(0, TACTIC_NAME_MAX);
+  }
+  if (input.icon !== undefined) {
+    if (typeof input.icon !== 'string' || !input.icon.trim()) {
+      return { error: '아이콘 형식 오류' };
+    }
+    out.icon = input.icon.trim().slice(0, 4);
+  }
+  if (input.behavior !== undefined) {
+    if (input.behavior !== null && (typeof input.behavior !== 'string' || !TACTIC_BEHAVIORS.includes(input.behavior))) {
+      return { error: '알 수 없는 대표 행동' };
+    }
+    out.behavior = input.behavior;
+  }
+  if (input.aggression !== undefined) {
+    if (typeof input.aggression !== 'number' || !Number.isFinite(input.aggression)) {
+      return { error: '공격성 형식 오류' };
+    }
+    out.aggression = Math.max(0, Math.min(4, input.aggression | 0));
+  }
+  if (input.teamwork !== undefined) {
+    if (typeof input.teamwork !== 'number' || !Number.isFinite(input.teamwork)) {
+      return { error: '팀워크 형식 오류' };
+    }
+    out.teamwork = Math.max(0, Math.min(4, input.teamwork | 0));
+  }
+  if (input.targetPriority !== undefined) {
+    if (!TARGET_PRIORITIES.includes(input.targetPriority)) {
+      return { error: '알 수 없는 표적 우선순위' };
+    }
+    out.targetPriority = input.targetPriority;
+  }
+  if (input.engageRange !== undefined) {
+    if (!ENGAGE_RANGES.includes(input.engageRange)) {
+      return { error: '알 수 없는 교전 거리' };
+    }
+    out.engageRange = input.engageRange;
+  }
+  if (input.comboRole !== undefined) {
+    if (!COMBO_ROLES.includes(input.comboRole)) {
+      return { error: '알 수 없는 콤보 역할' };
+    }
+    out.comboRole = input.comboRole;
+  }
+  if (input.protectBackline !== undefined) {
+    if (typeof input.protectBackline !== 'boolean') {
+      return { error: '후방 보호 형식 오류' };
+    }
+    out.protectBackline = input.protectBackline;
+  }
+  if (input.rules !== undefined) {
+    const rules = validRules(input.rules);
+    if (!rules) {
+      return { error: `매크로는 최대 ${MACRO_MAX_RULES}줄, 유효한 조건·행동만 쓸 수 있다` };
+    }
+    out.rules = rules;
+  }
+  return { tactic: out };
+}
+
+function nextCustomTacticId(state) {
+  let n = 0;
+  for (const t of state.club.customTactics) {
+    const m = /^ct_(\d+)$/.exec(t.id);
+    if (m) {
+      n = Math.max(n, Number(m[1]));
+    }
+  }
+  return `ct_${n + 1}`;
+}
+
+function saveCustomTactic(state, cmd) {
+  const list = state.club.customTactics;
+  const input = cmd.tactic;
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return fail('전술 형식 오류', state);
+  }
+  const existing = typeof input.id === 'string' ? list.find((t) => t.id === input.id) : null;
+  if (!existing && list.length >= MAX_CUSTOM_TACTICS) {
+    return fail(`맞춤 전술은 최대 ${MAX_CUSTOM_TACTICS}개까지 저장할 수 있다`, state);
+  }
+  const r = normalizeCustomTactic(input, existing);
+  if (r.error) {
+    return fail(r.error, state);
+  }
+  let id;
+  if (existing) {
+    id = existing.id;
+    Object.assign(existing, r.tactic, { id });
+    // 같은 맞춤 전술을 쓰고 있는 모든 선수의 실제 전술도 즉시 동기화
+    const synced = presetTacticFields(existing);
+    for (const u of state.roster) {
+      if (u.tactics && u.tactics.presetId === id) {
+        const skillTimings = { ...(u.tactics.skillTimings || {}) };
+        u.tactics = { ...u.tactics, ...synced, skillTimings };
+      }
+    }
+  } else {
+    id = nextCustomTacticId(state);
+    list.push({ id, ...r.tactic });
+  }
+  log(state, `맞춤 전술 「${r.tactic.name}」 ${existing ? '수정' : '저장'}`);
+  return okRes(state, [{ type: 'customTacticSaved', tacticId: id, updated: !!existing }], { tacticId: id });
+}
+
+function deleteCustomTactic(state, cmd) {
+  const list = state.club.customTactics;
+  const idx = list.findIndex((t) => t.id === cmd.tacticId);
+  if (idx < 0) {
+    return fail('맞춤 전술을 찾을 수 없다', state);
+  }
+  const [removed] = list.splice(idx, 1);
+  let cleared = 0;
+  for (const u of state.roster) {
+    if (u.tactics && u.tactics.presetId === removed.id) {
+      u.tactics.presetId = null;
+      cleared += 1;
+    }
+  }
+  log(state, `맞춤 전술 「${removed.name}」 삭제`);
+  return okRes(state, [{ type: 'customTacticDeleted', tacticId: removed.id, clearedUnits: cleared }]);
+}
+
+function applyTacticPreset(state, cmd) {
+  const u = findUnit(state, cmd.unitId);
+  if (!u) {
+    return fail('선수를 찾을 수 없다', state);
+  }
+  const preset = findTacticPreset(state, cmd.presetId);
+  if (!preset) {
+    return fail('알 수 없는 전술', state);
+  }
+  const skillTimings = { ...((u.tactics && u.tactics.skillTimings) || {}) };
+  u.tactics = { ...u.tactics, ...presetTacticFields(preset), skillTimings };
+  return okRes(state, [{ type: 'tacticApplied', unitId: u.id, presetId: preset.id }]);
+}
+
 export function applyCommand(state, cmd) {
   if (!cmd || typeof cmd.type !== 'string') {
     return fail('명령 형식 오류', state);
@@ -2037,27 +2348,58 @@ export function applyCommand(state, cmd) {
       if (!u) {
         return fail('선수를 찾을 수 없다', state);
       }
-      const t = cmd.tactics || {};
+      if (!cmd.tactics || typeof cmd.tactics !== 'object' || Array.isArray(cmd.tactics)) {
+        return fail('전술 형식 오류', state);
+      }
+      const t = cmd.tactics;
       const nt = { ...u.tactics };
-      if (t.aggression != null) {
+      let customChanged = false;
+      if (t.aggression !== undefined) {
+        if (typeof t.aggression !== 'number' || !Number.isFinite(t.aggression)) {
+          return fail('공격성 형식 오류', state);
+        }
         nt.aggression = Math.max(0, Math.min(4, t.aggression | 0));
+        if (nt.aggression !== u.tactics.aggression) customChanged = true;
       }
-      if (t.teamwork != null) {
+      if (t.teamwork !== undefined) {
+        if (typeof t.teamwork !== 'number' || !Number.isFinite(t.teamwork)) {
+          return fail('팀워크 형식 오류', state);
+        }
         nt.teamwork = Math.max(0, Math.min(4, t.teamwork | 0));
+        if (nt.teamwork !== u.tactics.teamwork) customChanged = true;
       }
-      if (['nearest', 'threat', 'support', 'lowHp'].includes(t.targetPriority)) {
+      if (t.targetPriority !== undefined) {
+        if (typeof t.targetPriority !== 'string' || !TARGET_PRIORITIES.includes(t.targetPriority)) {
+          return fail('알 수 없는 표적 우선순위', state);
+        }
         nt.targetPriority = t.targetPriority;
+        if (nt.targetPriority !== u.tactics.targetPriority) customChanged = true;
       }
-      if (['close', 'default', 'far'].includes(t.engageRange)) {
+      if (t.engageRange !== undefined) {
+        if (typeof t.engageRange !== 'string' || !ENGAGE_RANGES.includes(t.engageRange)) {
+          return fail('알 수 없는 교전 거리', state);
+        }
         nt.engageRange = t.engageRange;
+        if (nt.engageRange !== u.tactics.engageRange) customChanged = true;
       }
-      if (['opener', 'finisher', 'adaptive'].includes(t.comboRole)) {
+      if (t.comboRole !== undefined) {
+        if (typeof t.comboRole !== 'string' || !COMBO_ROLES.includes(t.comboRole)) {
+          return fail('알 수 없는 콤보 역할', state);
+        }
         nt.comboRole = t.comboRole;
+        if (nt.comboRole !== u.tactics.comboRole) customChanged = true;
       }
-      if (t.protectBackline != null) {
-        nt.protectBackline = !!t.protectBackline;
+      if (t.protectBackline !== undefined) {
+        if (typeof t.protectBackline !== 'boolean') {
+          return fail('후방 보호 형식 오류', state);
+        }
+        nt.protectBackline = t.protectBackline;
+        if (nt.protectBackline !== u.tactics.protectBackline) customChanged = true;
       }
-      if (t.skillTimings) {
+      if (t.skillTimings !== undefined) {
+        if (!t.skillTimings || typeof t.skillTimings !== 'object' || Array.isArray(t.skillTimings)) {
+          return fail('스킬 타이밍 형식 오류', state);
+        }
         nt.skillTimings = { ...nt.skillTimings };
         for (const [k, v] of Object.entries(t.skillTimings)) {
           if (['open', 'default', 'save', 'emergency'].includes(v)) {
@@ -2065,9 +2407,39 @@ export function applyCommand(state, cmd) {
           }
         }
       }
+      // 대표 행동·매크로·전술 ID(Y-464)
+      if (t.behavior !== undefined) {
+        if (t.behavior !== null && (typeof t.behavior !== 'string' || !TACTIC_BEHAVIORS.includes(t.behavior))) {
+          return fail('알 수 없는 대표 행동', state);
+        }
+        nt.behavior = t.behavior;
+        if (nt.behavior !== u.tactics.behavior) customChanged = true;
+      }
+      if (t.rules !== undefined) {
+        const rules = validRules(t.rules);
+        if (!rules) {
+          return fail(`매크로는 최대 ${MACRO_MAX_RULES}줄, 유효한 조건·행동만 쓸 수 있다`, state);
+        }
+        nt.rules = rules;
+        customChanged = true;
+      }
+      if (t.presetId !== undefined) {
+        if (t.presetId !== null && (typeof t.presetId !== 'string' || !findTacticPreset(state, t.presetId))) {
+          return fail('알 수 없는 전술', state);
+        }
+        nt.presetId = (customChanged && t.presetId === u.tactics.presetId) ? null : t.presetId;
+      } else if (customChanged) {
+        nt.presetId = null;
+      }
       u.tactics = nt;
       return okRes(state);
     }
+    case 'saveCustomTactic':
+      return saveCustomTactic(state, cmd);
+    case 'deleteCustomTactic':
+      return deleteCustomTactic(state, cmd);
+    case 'applyTacticPreset':
+      return applyTacticPreset(state, cmd);
     case 'toggleAutoGrow': {
       const u = findUnit(state, cmd.unitId);
       if (!u) {
@@ -2430,9 +2802,32 @@ function unitView(u) {
   };
 }
 
+// 정규전 선발 5명(부족 시 자동 보충·임시 용병 기준) 전투력 합계·평균 레벨(Y-464)
+function homeStarterSummary(state) {
+  const slots = buildHomeLineup(state, 'league', true);
+  let power = 0;
+  let lv = 0;
+  for (const sl of slots) {
+    power += specPower(sl.spec);
+    lv += sl.spec.level;
+  }
+  return { power, avgLevel: slots.length ? Math.round((lv / slots.length) * 10) / 10 : 0 };
+}
+
+function catalogView() {
+  return {
+    tacticPresets: clone(TACTIC_PRESETS),
+    classPresetIds: clone(CLASS_PRESET_IDS),
+    macroConds: clone(MACRO_CONDS),
+    macroActions: clone(MACRO_ACTIONS),
+    arenaMaps: clone(ARENA_MAPS),
+  };
+}
+
 export function exportView(state) {
   const c = state.club;
   const sc = state.schedule;
+  const home = homeStarterSummary(state);
   return {
     seed: state.seed,
     tick: state.tick,
@@ -2462,6 +2857,9 @@ export function exportView(state) {
     schedule: {
       week: sc.week,
       nextOpponent: sc.nextOpponent ? clone(sc.nextOpponent) : null,
+      homePower: home.power,
+      homeAvgLevel: home.avgLevel,
+      nextMap: mapInfo(mapIdForMatch(state, 'league')),
       leagueDone: sc.leagueDone,
       league8Due: sc.league8Due,
       league8Done: sc.league8Done,
@@ -2480,6 +2878,8 @@ export function exportView(state) {
       league8Clubs: sortStandings(state.standings.league8Clubs).map((x) => ({ clubId: x.clubId, name: x.name, isPlayer: x.isPlayer, w: x.w, d: x.d, l: x.l, pts: x.pts })),
     },
     roster: state.roster.map(unitView),
+    customTactics: clone(c.customTactics || []),
+    catalog: catalogView(),
     lineups: clone(state.lineups),
     pendingGrowth: clone(state.pendingGrowth),
     market: {
@@ -2563,6 +2963,78 @@ export function deserializeState(json) {
   }
   s.club.featureUp.weeklyWages = !!s.club.featureUp.weeklyWages;
   s.club.featureUp.autoOrder = !!s.club.featureUp.autoOrder;
+  // 맞춤 전술(Y-464): 구 저장은 빈 목록, 비배열·원소 손상은 거부
+  if (s.club.customTactics === undefined) {
+    s.club.customTactics = [];
+  } else if (!Array.isArray(s.club.customTactics) || s.club.customTactics.length > MAX_CUSTOM_TACTICS) {
+    throw new Error('arena: 손상된 저장 데이터(customTactics)');
+  }
+  const seenIds = new Set();
+  for (const t of s.club.customTactics) {
+    if (
+      !t || typeof t !== 'object' || Array.isArray(t)
+      || typeof t.id !== 'string' || !t.id || seenIds.has(t.id) || Object.prototype.hasOwnProperty.call(TACTIC_PRESET_BY_ID, t.id)
+      || typeof t.name !== 'string' || !t.name.trim()
+    ) {
+      throw new Error('arena: 손상된 저장 데이터(customTactics 원소)');
+    }
+    seenIds.add(t.id);
+    const r = normalizeCustomTactic({ ...t, rules: t.rules === undefined ? [] : t.rules }, null);
+    if (r.error) {
+      throw new Error(`arena: 손상된 저장 데이터(customTactics 원소: ${r.error})`);
+    }
+    Object.assign(t, r.tactic, { id: t.id });
+  }
+  // 선수 전술: behavior/rules/presetId 누락은 직업 기본 대표 전술로 안전 보정, 형식 손상은 거부
+  for (const u of s.roster) {
+    if (!u || typeof u !== 'object' || typeof u.level !== 'number' || !Number.isFinite(u.level)) {
+      throw new Error('arena: 손상된 저장 데이터(roster)');
+    }
+    if (!u.tactics || typeof u.tactics !== 'object' || Array.isArray(u.tactics)) {
+      throw new Error('arena: 손상된 저장 데이터(tactics)');
+    }
+    if (u.tactics.protectBackline !== undefined && typeof u.tactics.protectBackline !== 'boolean') {
+      throw new Error('arena: 손상된 저장 데이터(tactics.protectBackline)');
+    }
+    u.tactics.protectBackline = !!u.tactics.protectBackline;
+    const t = u.tactics;
+    const preset = classDefaultPreset(u.classId);
+    if (t.behavior === undefined && t.rules === undefined && t.presetId === undefined && preset) {
+      t.presetId = preset.id;
+      t.behavior = preset.behavior;
+      t.rules = preset.rules.map((r) => ({ cond: r.cond, action: r.action }));
+    }
+    if (t.behavior === undefined) {
+      t.behavior = null;
+    } else if (t.behavior !== null && !TACTIC_BEHAVIORS.includes(t.behavior)) {
+      throw new Error('arena: 손상된 저장 데이터(tactics.behavior)');
+    }
+    if (t.rules === undefined) {
+      t.rules = [];
+    } else {
+      const rules = validRules(t.rules);
+      if (!rules) {
+        throw new Error('arena: 손상된 저장 데이터(tactics.rules)');
+      }
+      t.rules = rules;
+    }
+    if (t.presetId === undefined) {
+      t.presetId = null;
+    } else if (t.presetId !== null && typeof t.presetId !== 'string') {
+      throw new Error('arena: 손상된 저장 데이터(tactics.presetId)');
+    } else if (t.presetId !== null && !Object.prototype.hasOwnProperty.call(TACTIC_PRESET_BY_ID, t.presetId) && !seenIds.has(t.presetId)) {
+      t.presetId = null;
+    }
+  }
+  if (s.schedule && s.standings && Array.isArray(s.standings.divisionClubs) && s.standings.divisionClubs.length > 1) {
+    const nxt = s.schedule.nextOpponent;
+    if (!nxt || !nxt.threatSummary || !nxt.roleCounts) {
+      const opp = currentLeagueOpponent(s);
+      if (opp) {
+        s.schedule.nextOpponent = previewOf(s, opp, 5, 'league');
+      }
+    }
+  }
   if (s.battle) {
     normalizeBattle(s.battle, s.club.featureUp.autoOrder);
   }

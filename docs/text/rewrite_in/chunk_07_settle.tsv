@@ -1,0 +1,12 @@
+key	kind	speaker	text	ids
+mod_battle_settle.0008	settle		잃었다{0} — 소재를 뜯긴 채 놓쳤다	src/mod/battle_settle.js:79:8
+mod_battle_settle.0010	settle		그 밖에 {0}마리의 기분이 달라졌다 — 근무 현황(J)에서 본다	src/mod/battle_settle.js:98:10
+mod_battle_settle.0011	settle		특별한 소식이 없다.	src/mod/battle_settle.js:103:11
+mod_battle_settle.0013	settle		{0}명이 빠져나갔다	src/mod/battle_settle.js:117:13
+mod_battle_settle.0014	settle		승급전을 막아 냈다	src/mod/battle_settle.js:117:14
+mod_battle_settle.0015	settle		막아 냈다	src/mod/battle_settle.js:117:15
+mod_battle_settle.0029	settle		아무도 피해를 주지 못했다.	src/mod/battle_settle.js:145:27
+mod_battle_settle.0031	settle		웨이브 기록이 없다.	src/mod/battle_settle.js:155:29
+mod_battle_settle.0033	settle		연쇄가 없었다 — 미는 판·갈고리의 도착 칸에 다른 함정을 두자	src/mod/battle_settle.js:160:31
+mod_battle_settle.0059	settle		켜진 시너지가 없다.	src/mod/battle_settle.js:246:59
+mod_battle_settle.0060	settle		그 밖에 {0}개가 더 켜져 있다	src/mod/battle_settle.js:248:60

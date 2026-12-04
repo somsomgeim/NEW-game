@@ -1,0 +1,17 @@
+{
+ "name": "mage_idle",
+ "frames": 48,
+ "fps": 24.0,
+ "loop": true,
+ "cell": [
+  123,
+  187
+ ],
+ "anchor": [
+  61.9,
+  183.4
+ ],
+ "body_h_art": 178.0,
+ "screen_scale": 0.5,
+ "note": "그림 px = 화면의 2배. anchor = 첫 칸 몸 바닥 가운데(발 기준점). 가로 줄 그림, 칸 순서대로 재생"
+}

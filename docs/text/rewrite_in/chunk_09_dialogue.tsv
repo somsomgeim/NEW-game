@@ -1,0 +1,74 @@
+key	kind	speaker	text	ids
+data.0501	dialogue	bel	짐은 마왕이다! 무릎을 꿇어라!	src/data.js:466:557
+data.0502	dialogue	rakazuel	…지금은 소녀이십니다, 마왕님.	src/data.js:466:558
+data.0503	dialogue	bel	시끄럽다! 어서 짐의 성을 지켜라, 집사!	src/data.js:466:559
+data.0506	dialogue	boss	오늘이야말로 이 동굴을 턴다! 가자, 얘들아!	src/data.js:469:562
+data.0507	dialogue	rakazuel	또 왔군요. 세 번째입니다.	src/data.js:469:563
+data.0509	dialogue	bel	보았느냐! 짐의 위엄을!	src/data.js:474:565
+data.0510	dialogue	rakazuel	(함정이 다 했습니다만.)	src/data.js:474:566
+data.0513	dialogue	rakazuel	봉인된 사이 5년이 지났습니다. 세상이 바뀌었어요.	src/data.js:478:569
+data.0514	dialogue	bel	흥. 그럼 다시 바꾸면 될 일.	src/data.js:478:570
+data.0515	dialogue	rakazuel	연구실과 대장간을 지을 수 있습니다. 성직자가 늘었으니 먼저 치셔야 합니다.	src/data.js:478:571
+data.0518	dialogue	boss	「마왕이 살아 있다」… 그 소문, 내가 확인하지.	src/data.js:481:574
+data.0519	dialogue	rakazuel	함정을 멈추면서 옵니다. 무리로 막아야 해요!	src/data.js:481:575
+data.0521	dialogue	boss	쳇… 진짜였잖아. 길드에 알려야겠어.	src/data.js:486:577
+data.0522	dialogue	bel	알려라! 짐이 돌아왔다고!	src/data.js:486:578
+data.0523	dialogue	rakazuel	(알리면 곤란한데요.)	src/data.js:486:579
+data.0526	dialogue	rakazuel	새 터가 열렸습니다. 길을 둘로 가를 수도 있어요.	src/data.js:490:582
+data.0527	dialogue	bel	길이 둘이면 구경할 것도 둘이로구나!	src/data.js:490:583
+data.0528	dialogue	rakazuel	…부디 옥좌에 계셔 주십시오.	src/data.js:490:584
+data.0531	dialogue	boss	어머, 귀여운 마왕님이네? 그 왕관, 내가 가져갈게.	src/data.js:493:587
+data.0532	dialogue	bel	저, 저것은 짐의 마검?! 내놓아라!	src/data.js:493:588
+data.0534	dialogue	boss	아야야… 알았어, 이 칼은 돌려줄게!	src/data.js:498:590
+data.0535	dialogue	bel	그람몬! 짐의 마검!	src/data.js:498:591
+data.0536	dialogue	rakazuel	(이제 직접 싸우시겠군요. 더 돌아다니시겠고.)	src/data.js:498:592
+data.0539	dialogue	bel	보아라, 짐의 마검이다! 이제 짐이 직접 벤다!	src/data.js:502:595
+data.0540	dialogue	rakazuel	(기쁜 소식이자 나쁜 소식입니다.)	src/data.js:502:596
+data.0541	dialogue	rakazuel	처치실과 세뇌실을 연구할 수 있습니다. 대가는 길드의 눈입니다.	src/data.js:502:597
+data.0544	dialogue	boss	니나가 당했다고? 그럼 우리 차례군.	src/data.js:505:600
+data.0545	dialogue	rakazuel	방패는 밀리지 않고, 마법사는 함정을 부숩니다. 뒷줄부터!	src/data.js:505:601
+data.0548	dialogue	boss	…물러난다. 궁정이 알아야 할 일이군.	src/data.js:510:604
+data.0549	dialogue	bel	가서 전하라! 마왕 녹스벨리온이 돌아왔다!	src/data.js:510:605
+data.0552	dialogue	rakazuel	길드와 궁정이 움직입니다. 다음은 용사가 올 겁니다.	src/data.js:514:608
+data.0553	dialogue	bel	오라지! 짐은 준비됐다!	src/data.js:514:609
+data.0554	dialogue	rakazuel	옛 마왕성을 복원할 수 있게 됐습니다. (저는 아직 준비가 안 됐습니다만.)	src/data.js:514:610
+data.0557	dialogue	boss	마왕… 정말 소녀가 됐군. 그래도 벤다.	src/data.js:517:613
+data.0558	dialogue	bel	흥! 5년 전의 빚을 갚아 주마!	src/data.js:517:614
+data.0561	dialogue	boss	…졌다. 축복이, 저주였던 건가.	src/data.js:522:617
+data.0562	dialogue	bel	짐의 성으로 돌아간다! 앞장서라, 집사!	src/data.js:522:618
+data.0563	dialogue	rakazuel	분부대로, 마왕님.	src/data.js:522:619
+data.0566	dialogue	rakazuel	마왕성이 보입니다.	src/data.js:524:622
+data.0567	dialogue	bel	짐이 돌아왔다!	src/data.js:524:623
+data_resident.0099	dialogue	resident	침대가 필요해요	src/data_resident.js:164:113
+data_resident.0103	dialogue	resident	제대로 된 밥	src/data_resident.js:165:117
+data_resident.0107	dialogue	resident	쉬고 싶어요	src/data_resident.js:166:121
+data_resident.0111	dialogue	resident	친구와 같은 무리로	src/data_resident.js:167:125
+data_resident.0115	dialogue	resident	저 녀석과 떼어 주세요	src/data_resident.js:168:129
+data_resident.0119	dialogue	resident	장비를 주세요	src/data_resident.js:169:133
+data_resident.0123	dialogue	resident	월급을 올려 주세요	src/data_resident.js:170:137
+data_resident.0127	dialogue	resident	방을 꾸며 주세요	src/data_resident.js:171:141
+data_resident.0131	dialogue	resident	강해지고 싶어요	src/data_resident.js:172:145
+data_resident.0135	dialogue	resident	다른 일을 하고 싶어요	src/data_resident.js:173:149
+data_resident.0149	dialogue	resident	배고파	src/data_resident.js:188:163
+data_resident.0150	dialogue	resident	굶주림	src/data_resident.js:189:164
+data_resident.0151	dialogue	resident	졸려	src/data_resident.js:190:165
+data_resident.0152	dialogue	resident	자는 중	src/data_resident.js:191:166
+data_resident.0153	dialogue	resident	신남	src/data_resident.js:192:167
+data_resident.0154	dialogue	resident	시무룩	src/data_resident.js:193:168
+data_resident.0155	dialogue	resident	태업	src/data_resident.js:194:169
+data_resident.0156	dialogue	resident	수다	src/data_resident.js:195:170
+data_resident.0157	dialogue	resident	냠냠	src/data_resident.js:196:171
+data_resident.0158	dialogue	resident	숙련 오름	src/data_resident.js:197:172
+data_resident.0159	dialogue	resident	다툼	src/data_resident.js:198:173
+data_resident.0160	dialogue	resident	친구	src/data_resident.js:199:174
+mod_resident_pages.0298	dialogue	resident	「{0}이제 일할 기분이 아니에요.」	src/mod/resident_pages.js:855:382
+mod_resident_pages.0299	dialogue	resident	「{0}조금 기운이 없어요.」	src/mod/resident_pages.js:858:383
+mod_resident_pages.0300	dialogue	resident	「무슨 일이세요, 집사님?」	src/mod/resident_pages.js:860:384
+mod_resident_pages.0301	dialogue	resident	「역시 돈이 최고죠! 열심히 할게요!」	src/mod/resident_pages.js:864:385
+mod_resident_pages.0302	dialogue	resident	「이, 이걸 제게…? 열심히 할게요!」	src/mod/resident_pages.js:864:386
+mod_resident_pages.0303	dialogue	resident	「맛있다…! 힘이 나요.」	src/mod/resident_pages.js:865:387
+mod_resident_pages.0304	dialogue	resident	「정말요? 푹 쉬고 올게요!」	src/mod/resident_pages.js:866:388
+mod_resident_pages.0305	dialogue	resident	「들어주셨네요… 고맙습니다!」	src/mod/resident_pages.js:867:389
+mod_resident_pages.0306	dialogue	resident	「…알겠어요. 그럴 줄 알았어요.」	src/mod/resident_pages.js:868:390
+mod_resident_pages.0307	dialogue	resident	「흥… 나쁘진 않네요.」	src/mod/resident_pages.js:869:391
+mod_resident_pages.0308	dialogue	resident	「헤헤…」	src/mod/resident_pages.js:869:392

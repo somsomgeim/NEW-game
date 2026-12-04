@@ -1,0 +1,33 @@
+key	kind	speaker	text	ids
+data.0019	room		효과 없음. 가장 싸다. 함정과 칸막이로 길을 짜는 방.	src/data.js:84:19
+data.0021	room		몬스터 정원이 늘고, 이 방 안에서 싸우는 우리 편이 강해진다.	src/data.js:85:21
+data.0026	room		보물상자를 이 방에 두면 털리는 양이 줄고, 매일 아침 이자가 붙는다.	src/data.js:86:26
+data.0031	room		이 방 안의 함정은 장전이 빠르고 더 오래 쓴다.	src/data.js:87:31
+data.0036	room		이 방 바닥에서 쓰러진 모험가는 처치된다. 마력 2배 + 시체. 대신 길드 경계도가 오른다.	src/data.js:88:36
+data.0040	room		이 방 바닥에서 쓰러진 모험가는 포로가 된다. 밤에 마력을 써서 동료로 만든다(경계도 +2).	src/data.js:89:40
+data.0044	room		밤마다 버섯이 자란다. 가까이 가면 저절로 거둔다. 방을 넓히면 더 심는다.	src/data.js:90:44
+data.0049	room		쉬는 몬스터의 피로가 크게 풀린다(침대 수만큼).	src/data.js:91:49
+data.0054	room		철광석과 돌을 캔다. 가까이 서면 곡괭이질.	src/data.js:92:54
+data.0059	room		함정을 강화하고 전리품을 녹인다. 단계가 오르면 재장전 값이 줄고 3단계 강화가 열린다.	src/data.js:93:59
+data.0064	room		마력으로 연구한다. 하룻밤에 하나, 다음 아침 완료.	src/data.js:94:64
+data.0069	room		버섯·돌·철광석·마석 상한이 늘어난다.	src/data.js:95:69
+data.0074	room		요리 일꾼이 화덕에서 버섯으로 요리를 만든다(집사가 곁에 서도 된다). 만들 요리와 순서는 시설 현황(P)의 대기열에서 정한다. 요리는 주민이 먹거나 무리를 강하게 하거나 마왕님께 바친다.	src/data.js:96:74
+data.0079	room		시체 2구와 마석 1개로 상위 몬스터를 탄생시킨다. 탄생한 몬스터는 월급이 없다.	src/data.js:97:79
+data.0082	room		주민이 식탁에 둘러앉아 먹는다. 함께 먹으면 「함께 먹었다」와 관계가 오른다.	src/data.js:99:82
+data.0087	room		「훈련」을 맡은 주민이 허수아비를 두드려 밤마다 경험치와 전투 숙련을 쌓는다. 피로가 쌓인다.	src/data.js:100:87
+data.0088	room		과녁 2 · 밤마다 경험치 +12	src/data.js:100:88
+data.0092	room		다친 주민이 침상에서 쉬고 부상이 하루 더 빨리 낫는다. 쓰러진 몬스터가 다치는 일도 줄어든다. 약죽을 만들 수 있다.	src/data.js:101:92
+data.0095	room		침상 3 · 쓰러져도 다치지 않는다	src/data.js:101:95
+data.0097	room		요리 일꾼이 버섯으로 버섯술을 빚는다. 기분을 올리고, 전사를 끄는 술통 미끼가 된다.	src/data.js:102:97
+data.0102	room		시체와 마석을 바쳐 마력을 얻고, 마력으로 가호를 빈다.	src/data.js:103:102
+data.0104	room		공양이 후하다	src/data.js:103:104
+data.0107	room		높은 곳에서 내일 올 침입을 내다본다. 시설 현황에 예상 규모가 뜬다.	src/data.js:104:107
+data_facility.0032	room		바닥에 깐다. 발이 덜 시리다.	src/data_facility.js:30:34
+data_facility.0033	room		경비실에 두면 그 방 무리가 기력 5를 더 쥐고 싸움을 시작한다.	src/data_facility.js:31:36
+data_facility.0035	room		방이 환해진다.	src/data_facility.js:32:39
+data_facility.0036	room		버섯밭에 두면 버섯이 한 포기 더 자란다.	src/data_facility.js:33:41
+data_facility.0038	room		식당과 휴게실에서는 안락함 2로 친다.	src/data_facility.js:34:44
+data_facility.0041	room		충성 특성 주민은 안락함을 2 더 느끼고, 마왕님 기분이 하루 3 오른다.	src/data_facility.js:36:49
+data_facility.0043	room		승급전을 이기면 하나씩 받는다.	src/data_facility.js:37:52
+data_facility.0078	room		오늘 밤 재장전 철광석이 반값이다.	src/data_facility.js:189:89
+data_facility.0082	room		오늘 밤 시계가 40초 늘어난다.	src/data_facility.js:191:93

@@ -1,0 +1,18 @@
+{
+ "name": "cleric_attack",
+ "frames": 28,
+ "fps": 24.0,
+ "loop": false,
+ "cell": [
+  222,
+  190
+ ],
+ "anchor": [
+  73.5,
+  185.7
+ ],
+ "body_h_art": 180.0,
+ "screen_scale": 0.5,
+ "note": "그림 px = 화면의 2배. anchor = 첫 칸 몸 바닥 가운데(발 기준점). 가로 줄 그림, 칸 순서대로 재생 · 공격 = 한 번 재생 · hit = 타격 칸(게임 접촉 260ms에 맞춤) · 그록 불똥 칸 건너뜀",
+ "hit": 19
+}

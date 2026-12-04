@@ -1,0 +1,88 @@
+key	kind	speaker	text	ids
+data.0571	item		도적이 함정을 멈추는 시간이 절반. 비밀문이 덜 들킨다.	src/data.js:530:627
+data_facility.0045	item		버섯 3개로 두 그릇. 먹으면 배고픔이 크게 내리고 「맛있는 요리」 기분이 붙는다. 마왕님께 바치면 기분 +45.	src/data_facility.js:128:54
+data_facility.0048	item		무리 하나(네 마리까지)가 다음 낮 한 번 힘을 낸다.	src/data_facility.js:132:57
+data_facility.0051	item		든든한 한 그릇. 무리가 다음 낮 더 버틴다.	src/data_facility.js:136:60
+data_facility.0054	item		의무실 약장에서 꺼낸 풀을 넣어 끓인 죽. 부상이 하루 빨리 낫는다.	src/data_facility.js:140:63
+data_facility.0057	item		버섯을 버섯술에 쪄 낸다. 먹은 무리는 기력이 찬 채로 싸움을 시작한다.	src/data_facility.js:144:66
+data_facility.0060	item		식당에 차려 모두가 함께 먹는다. 서로 가까워진다.	src/data_facility.js:148:69
+data_facility.0063	item		마석 가루를 넣은 보양식. 한 마리가 단숨에 큰다.	src/data_facility.js:152:72
+data_facility.0066	item		한 통을 돌리면 모두 「버섯술 한 잔」(+8)이지만 피로가 5 오른다. 술통 미끼의 재료다.	src/data_facility.js:156:75
+data_facility.0069	item		술통 미끼로 쓰면 모험가가 12초 취한다. 불이 붙으면 3×3칸이 터진다.	src/data_facility.js:160:78
+data_facility.0072	item		술꾼이 탐내는 한 병. 행상인에게 120G에 팔 수 있다.	src/data_facility.js:164:81
+data_facility.0075	item		약초와 전리품을 담근 술. 주민 하나의 「제대로 된 밥」·「쉬고 싶어요」 요구를 바로 채운다.	src/data_facility.js:168:84
+data_facility.0076	item		요구 하나를 바로 채운다	src/data_facility.js:168:85
+data_info.0112	item		정예가 떨어뜨린다	src/data_info.js:66:123
+data_info.0114	item		승급전 대장이 준다	src/data_info.js:66:125
+data_info.0121	item		처음부터 가지고 있다	src/data_info.js:67:132
+data_items.0027	item		맞은 적이 1.5초 느려진다	src/data_items.js:47:28
+data_items.0031	item		맞은 적이 3초 동안 초당 2의 독을 입는다	src/data_items.js:49:32
+data_items.0039	item		근접으로 맞을 때마다 4를 되돌린다	src/data_items.js:53:40
+data_items.0041	item		6초마다 정면 화살 한 대를 튕긴다	src/data_items.js:54:42
+data_items.0043	item		쓰러질 때 하루 한 번 체력 40%로 일어난다	src/data_items.js:55:44
+data_items.0045	item		둘레 1칸의 적도 함께 벤다	src/data_items.js:56:46
+data_items.0049	item		세 발째 탄마다 작은 폭발(반경 0.8칸, 6)	src/data_items.js:58:50
+data_items.0051	item		열 발째 탄마다 줄 4칸에 20	src/data_items.js:59:52
+data_items.0061	item		싸움이 시작되면 표적 뒤로 뛴다(첫 타 뒤치기)	src/data_items.js:65:62
+data_items.0065	item		스킬을 쓸 때 표적을 1칸 끌어온다	src/data_items.js:67:66
+data_items.0067	item		웨이브가 시작될 때마다 기력 +15	src/data_items.js:68:68
+data_items.0071	item		폭주 중에는 탄이 터진다(반경 1칸)	src/data_items.js:70:72
+data_items.0073	item		문을 3칸 밖에서 여닫는다, 문 체력 +30%	src/data_items.js:71:74
+data_items.0077	item		친구와 같은 무리면 협공 +5%p 더, 관계가 50% 빨리 오른다	src/data_items.js:73:78
+data_items.0079	item		적을 보면 9칸 안 무리까지 지원 온다	src/data_items.js:74:80
+data_items.0081	item		종족 시너지를 한 마리 적게 채워도 된다	src/data_items.js:75:82
+data_items.0083	item		어두운 터에서 받는 피해 −20%, 싸우기 전에는 보이는 몬스터로 안 친다	src/data_items.js:76:84
+data_items.0085	item		배고픔이 30% 느리게 오른다	src/data_items.js:77:86
+data_items.0095	item		손에 익은 나무 막대. 탄이 조금 아프다.	src/data_items.js:149:96
+data_items.0097	item		끝에 박힌 수정이 마력을 모은다.	src/data_items.js:150:98
+data_items.0099	item		가시에 긁힌 적은 걸음이 무뎌진다.	src/data_items.js:151:100
+data_items.0101	item		휘두를 때마다 바람이 따라온다.	src/data_items.js:152:102
+data_items.0103	item		학회 조사단이 아끼던 지팡이. 같은 마법사에게 더 매섭다.	src/data_items.js:153:104
+data_items.0105	item		들여다보면 깊은 데서 무언가 마주 본다.	src/data_items.js:154:106
+data_items.0107	item		처음부터 입고 있던 집사복. 소매가 닳았다.	src/data_items.js:155:108
+data_items.0109	item		주머니가 많다. 손놀림이 빨라진다.	src/data_items.js:156:110
+data_items.0111	item		입으면 발소리가 줄어든다.	src/data_items.js:157:112
+data_items.0113	item		안감에 얇은 강판을 덧댔다. 쓰러져도 빨리 일어난다.	src/data_items.js:158:114
+data_items.0115	item		옛 무기고에서 나온 예복. 입은 이의 말이 무리를 움직인다.	src/data_items.js:159:116
+data_items.0117	item		밤이 조금 더 길어 보인다.	src/data_items.js:160:118
+data_items.0119	item		어깨가 덜 아프다.	src/data_items.js:161:120
+data_items.0121	item		손이 더 빨리 돌아온다.	src/data_items.js:162:122
+data_items.0123	item		문이 알아서 열린다. 어쩐지.	src/data_items.js:163:124
+data_items.0125	item		이름 있는 적의 버릇까지 적어 둔다.	src/data_items.js:164:126
+data_items.0127	item		해가 늦게 진다.	src/data_items.js:165:128
+data_items.0129	item		마력이 맥박처럼 뛴다.	src/data_items.js:166:130
+data_items.0131	item		뿔을 가리면 길드가 덜 경계한다.	src/data_items.js:167:132
+data_items.0133	item		날은 무디지만 칼은 칼이다.	src/data_items.js:168:134
+data_items.0135	item		캐는 일에 더 좋다.	src/data_items.js:169:136
+data_items.0137	item		맞으면 아프다.	src/data_items.js:170:138
+data_items.0139	item		찌르면 독이 번진다.	src/data_items.js:171:140
+data_items.0141	item		조금 더 멀리서 찌른다.	src/data_items.js:172:142
+data_items.0143	item		방패를 쪼갠다.	src/data_items.js:173:144
+data_items.0145	item		사수만 쓸 수 있다.	src/data_items.js:174:146
+data_items.0147	item		스킬로 표적을 끌어온다.	src/data_items.js:175:148
+data_items.0149	item		기력이 빨리 찬다.	src/data_items.js:176:150
+data_items.0151	item		그림자 속에서 더 깊이 박힌다.	src/data_items.js:177:152
+data_items.0153	item		없는 것보단 낫다.	src/data_items.js:178:154
+data_items.0155	item		화살이 팅 하고 튕긴다.	src/data_items.js:179:156
+data_items.0157	item		짤랑거리지만 든든하다.	src/data_items.js:180:158
+data_items.0159	item		불똥도 서리도 잘 막는다.	src/data_items.js:181:160
+data_items.0161	item		방패 역할만 들 수 있다.	src/data_items.js:182:162
+data_items.0163	item		때린 쪽이 더 아프다.	src/data_items.js:183:164
+data_items.0165	item		어둠에 섞인다.	src/data_items.js:184:166
+data_items.0169	item		배고픔이 천천히 온다.	src/data_items.js:186:170
+data_items.0171	item		주머니 속에서 따뜻하다.	src/data_items.js:187:172
+data_items.0173	item		질끈 매면 힘이 솟는다.	src/data_items.js:188:174
+data_items.0175	item		굳은살이 덜 박인다.	src/data_items.js:189:176
+data_items.0177	item		친구와 나눠 낀다.	src/data_items.js:190:178
+data_items.0178	item		딸랑, 하면 동료가 달려온다.	src/data_items.js:191:180
+data_items.0180	item		발이 가볍다.	src/data_items.js:192:182
+data_items.0182	item		스킬이 더 크게 터진다.	src/data_items.js:193:184
+data_items.0183	item		작은 무리도 큰 무리처럼 군다.	src/data_items.js:194:186
+data_items.0185	item		6초마다 정면 화살 한 대를 튕긴다.	src/data_items.js:196:188
+data_items.0187	item		사수만. 그물에 걸린 적은 못 움직인다.	src/data_items.js:197:190
+data_items.0189	item		싸움이 시작되면 표적 뒤로 뛴다.	src/data_items.js:198:192
+data_items.0191	item		세 발째마다 작은 폭발이 인다.	src/data_items.js:199:194
+data_items.0193	item		그 낮의 첫 정예에게 표식을 남긴다.	src/data_items.js:200:196
+data_items.0195	item		둘레 1칸을 함께 벤다. 무겁다.	src/data_items.js:201:198
+data_items.0197	item		열 발째마다 일섬이 인다.	src/data_items.js:202:200
+data_items.0199	item		쓰러질 때 하루 한 번 일어난다.	src/data_items.js:203:202

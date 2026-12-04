@@ -1,0 +1,204 @@
+b6.ch9.intro.3	니나는 「위약금이 무섭다」며 빠졌답니다.
+b6.ch9.intro.4	전하라! 이번엔 축복 따위 통하지 않는다고!
+b6.ch9.day2.night.1	저 종… 주인이 화나면 치던 종이지.
+b6.ch9.day2.night.2	아니다! 밥때 치던 종이다!
+b6.ch9.day2.night.3	둘 다 맞습니다.
+b6.ch9.day5.night.1	쉿, 장사만 할게. 너네 성 물건인데 싸게 줄까?
+b6.ch9.day5.night.2	(훔친 물건을 주인에게 파는군요.)
+b6.ch9.day6.morning.1	왕국군 방패병이 옵니다. 보급로도 막혔습니다.
+b6.ch9.day6.morning.2	짐을 굶기겠다는 거냐! 비겁한 놈들!
+b6.ch9.day6.morning.3	(비축해 둔 버섯이 있습니다.)
+b6.ch9.day8.night.1	집사, 5년 동안… 수고했느니라.
+b6.ch9.day8.night.2	갑자기 왜 그러십니까?
+b6.ch9.day8.night.3	시끄럽다! 내일 이기면 다시 말해 주마!
+b6.ch9.day8.night.4	(그럼 이겨야겠군요.)
+b6.ch9.boss.name	왕국 연합
+b6.ch9.boss.hint	세 국면입니다. 선봉 가렛 → 포위 오르티아 → 용사와 성녀. 국면마다 다른 문으로 옵니다. 이름 있는 넷을 모두 쓰러뜨리세요.
+b6.ch9.boss.line.1	마왕 녹스벨리온! 이번에는 넷이서 정면으로 가겠습니다!
+b6.ch9.boss.line.2	오너라! 짐의 성이고, 짐의 집사고, 짐의 부하들이다!
+b6.ch9.boss.half.오르티아.1	라카즈엘, 이번 수는 어때? 함정이 전부 멈추면?
+b6.ch9.boss.half.오르티아.2	말뚝 3개를 부수죠. (또 약점을 남겼군요.)
+b6.ch9.boss.half.세라피나.1	기적을…!
+b6.ch9.boss.half.세라피나.2	끊어라! 저걸 끝까지 외우게 두지 마라!
+b6.ch9.boss.phase1	선봉
+b6.ch9.boss.phase2	포위
+b6.ch9.boss.phase3	용사와 성녀
+b6.ch9.win.1	2번 졌군요. 이번엔 변명도 못 하겠습니다.
+b6.ch9.win.2	마왕님. 그 축복은…
+b6.ch9.win.3	됐다! 듣는 건 나중이다!
+b6.ch9.ending.1	마왕성이 보입니다.
+b6.ch9.ending.2	짐이 돌아왔다!
+b6.ch9.ending.3	저주? 나중에 생각하자! 짐은 배가 고프다!
+b6.ch9.ending.4	분부대로, 마왕님. 버섯 수프입니다.
+b6.ch9.ending.5	또 버섯이냐!
+b6.ch10.title	끝없는 침공
+b6.ch10.trouble	끝없는 침공: 갈수록 더 많이, 더 세게 옵니다
+b6.ch10.intro.1	마왕성을 되찾았습니다. 그래도 손님은 끊이지 않겠지요.
+b6.ch10.intro.2	얼마든지 오라지! 짐의 성이다!
+b6.chUnlock.2.1	새 터 2곳
+b6.chUnlock.2.2	대장간·연구실·창고·보물 창고
+b6.chUnlock.2.3	연구: 강화 화살·갈고리
+b6.chUnlock.2.4	고블린 척후·박쥐·임프
+b6.chUnlock.2.5	성직자·궁수가 나타납니다
+b6.chUnlock.3.1	새 터 2곳 · 아랫길
+b6.chUnlock.3.2	주방·식당·함정 공방
+b6.chUnlock.3.3	연구: 화염·냉기·비밀문
+b6.chUnlock.3.4	독 슬라임·거미
+b6.chUnlock.3.5	공병이 나타납니다
+b6.chUnlock.4.1	새 터 3곳 · 동문이 열립니다
+b6.chUnlock.4.2	훈련장·의무실
+b6.chUnlock.4.3	연구: 바람 구멍·미믹·처치실
+b6.chUnlock.4.4	마왕님이 마검으로 싸웁니다
+b6.chUnlock.4.5	마법사가 나타납니다
+b6.chUnlock.5.1	새 터 2곳
+b6.chUnlock.5.2	양조장·망루
+b6.chUnlock.5.3	연구: 세뇌실·보육실·전기 룬·경보 종
+b6.chUnlock.5.4	암살자·연금술사가 나타납니다
+b6.chUnlock.6.1	새 터 2곳
+b6.chUnlock.6.2	방 3단계
+b6.chUnlock.6.3	연구: 진화·낙석·회전 칼날
+b6.chUnlock.6.4	파성추조·음유시인이 나타납니다
+b6.chUnlock.7.1	새 터 3곳 · 북문이 열립니다
+b6.chUnlock.7.2	마왕성 복원
+b6.chUnlock.7.3	연구: 마력 포탑·저주 룬
+b6.chUnlock.7.4	용사 지망생·성기사가 나타납니다
+b6.chUnlock.8.1	새 터 2곳
+b6.chUnlock.8.2	제단
+b6.chUnlock.8.3	연구: 봉인 룬
+b6.chUnlock.8.4	심문관·사냥개 조련사가 나타납니다
+b6.chUnlock.9.1	마지막 터 · 무너진 종탑
+b6.chUnlock.9.2	복원: 종탑·전이의 방
+b6.chUnlock.9.3	왕국군이 나타납니다
+b6.chUnlock.10.1	끝없는 침공
+b6.relic.feather.name	토비의 깃털 모자
+b6.relic.feather.desc	일반 모험가가 떨어뜨리는 골드 +15%
+b6.relic.keyring.name	그레타의 열쇠 꾸러미
+b6.relic.keyring.desc	도적이 함정을 멈추는 시간이 절반입니다. 비밀문이 덜 들킵니다.
+b6.relic.dagger.name	니나의 단검
+b6.relic.dagger.desc	뒤치기 피해 1.5배 → 1.8배
+b6.relic.shield.name	가렛의 방패 조각
+b6.relic.shield.desc	칸막이 체력 2배, 벽꽝 피해 +30%
+b6.relic.monocle.name	헤스터의 외알 안경
+b6.relic.monocle.desc	아침 띠에 오늘 일반 모험가 직업이 보입니다. 소문 수첩의 함정이 하루 일찍 지워집니다.
+b6.relic.contract.name	용병왕의 계약서
+b6.relic.contract.desc	고용 몬스터 월급 −30%
+b6.relic.headband.name	아르토의 머리띠
+b6.relic.headband.desc	몬스터 레벨 상한 +1, 정예·보스에게 주는 피해 +10%
+b6.relic.halo.name	세라피나의 고리
+b6.relic.halo.desc	몬스터 부활 시간이 절반으로 줄어듭니다
+b6.relic.crest.name	되찾은 왕좌의 문장
+b6.relic.crest.desc	떼쓰기 게이지가 50% 빨리 찹니다.
+b6.setpiece.graverobbers.name	도굴단의 날
+b6.setpiece.graverobbers.line	보물만 노리는 도굴꾼이 떼로 옵니다. 쓰러뜨리면 골드 2배, 털리면 잃는 골드도 2배입니다
+b6.setpiece.raiders.name	약탈단
+b6.setpiece.raiders.line	살림 방을 노리는 약탈꾼이 옵니다. 버섯밭·광맥 굴·창고를 주 길에서 떼어 두세요
+b6.setpiece.nightraid.name	야습
+b6.setpiece.nightraid.line	오늘 밤 도적 길드 8명이 몰래 들어옵니다. 경비를 세우고 문을 잠그세요
+b6.setpiece.academy.name	학회 조사단
+b6.setpiece.academy.line	마법사·궁수가 많습니다. 살아 나간 마법사 1명마다 함정 3개가 소문 수첩에 적힙니다
+b6.setpiece.tunnel.name	굴 파기 작전
+b6.setpiece.tunnel.line	윗길은 미끼이며 본대는 아랫길 3곳으로 옵니다. 웨이브 2개는 「???」이며 망루로 확인합니다
+b6.setpiece.siege.name	공성
+b6.setpiece.siege.line	웨이브 7개. 정문 밖 투석기 2대가 20초마다 쏩니다. 집사가 곁에 4초 서면 1대씩 부숩니다
+b6.setpiece.threegates.name	세 문의 날
+b6.setpiece.threegates.line	같은 웨이브가 3개 문에서 함께 옵니다
+b6.setpiece.inquisition.name	이단 심문
+b6.setpiece.inquisition.line	수색 영장: 오늘은 숨긴 함정·허수아비·비밀문이 처음부터 다 드러나 있고, 세뇌된 모험가·타락 기사가 약해집니다
+b6.setpiece.vanguard.name	왕국군 선발대
+b6.setpiece.vanguard.line	웨이브 8개. 보급로가 막혀 오늘과 다음 밤엔 행상인이 오지 않습니다
+b6.adv.porter.name	짐꾼
+b6.adv.porter.tip	싸움을 피해 보물로 갑니다. 쓰러뜨리면 짐이 쏟아집니다(전리품).
+b6.adv.porter.counter	보물 길에 함정을 이으세요. 싸움을 피하니 무리로 길을 막으면 쉽게 쓰러집니다.
+b6.adv.torchbearer.name	횃불잡이
+b6.adv.torchbearer.tip	횃불로 둘레의 끈끈이·거미줄을 태워 없앱니다. 어두운 터의 기습이 듣지 않습니다.
+b6.adv.torchbearer.counter	끈끈이 대신 가시·화살로 막으세요. 횃불에 끈끈이가 탑니다.
+b6.adv.pickpocket.name	소매치기
+b6.adv.pickpocket.tip	집사에게 닿으면 골드를 낚아채 바로 달아납니다. 무리에 붙잡히면 약합니다.
+b6.adv.pickpocket.counter	집사는 멀찍이 두고 무리로 붙잡으세요. 몸이 약합니다.
+b6.adv.forager.name	채집꾼
+b6.adv.forager.tip	버섯밭·광맥 굴 같은 살림 방으로 가서 설비를 뜯습니다.
+b6.adv.forager.counter	살림 방을 주 길에서 떼고, 그 앞에 무리를 세우세요.
+b6.adv.lancer.name	창병
+b6.adv.lancer.tip	긴 창으로 2칸 앞을 찔러 몬스터를 밀칩니다. 우리 함정 위로 밀려날 수 있습니다.
+b6.adv.lancer.counter	함정 앞에 무리를 세우지 마세요. 창에 밀려 우리 함정 위로 갑니다. 뒤치기가 잘 듣습니다.
+b6.adv.cartographer.name	지도꾼
+b6.adv.cartographer.tip	싸움을 피해 방마다 적습니다. 살아 나가면 본 함정이 소문 수첩에 모두 적힙니다 — 먼저 잡으세요.
+b6.adv.cartographer.counter	먼저 쓰러뜨리세요. 살아 나가면 본 함정이 모두 소문 수첩에 적힙니다.
+b6.adv.assassin.name	암살자
+b6.adv.assassin.tip	몬스터 2칸 안에 들기 전까지 보이지 않습니다. 첫 타가 3배입니다. 경보 종·박쥐·망루·횃불로 찾으세요.
+b6.adv.assassin.counter	경보 종·횃불·바닥 함정에 걸리면 은신이 풀립니다.
+b6.adv.alchemist.name	연금술사
+b6.adv.alchemist.tip	6초마다 둘레 동료의 끈끈이·독·불·얼음을 지웁니다. 산으로 장치·칸막이를 녹입니다.
+b6.adv.alchemist.counter	갈고리로 먼저 당기세요. 가시·화살로 직접 때리세요.
+b6.adv.summoner.name	정령술사
+b6.adv.summoner.tip	종이 정령을 앞세워 바닥 함정을 먼저 밟게 합니다.
+b6.adv.summoner.counter	정령이 먼저 밟습니다. 함정을 이어 다음 칸에서 잡으세요.
+b6.adv.ram.name	파성추조
+b6.adv.ram.tip	문을 0.5초에, 칸막이를 한 방에 부숩니다. 잘 안 밀립니다. 용수철 판·구덩이로 떼어 내세요.
+b6.adv.ram.counter	구덩이 낙하 피해 +50%, 뒤치기·올가미. 미는 판 1·2단계는 안 통합니다
+b6.adv.bard.name	음유시인
+b6.adv.bard.tip	행진곡(둘레 3칸 동료 걸음 +20%), 자장가(14초마다 3칸 안 몬스터를 2.5초 재웁니다). 먼저 치세요.
+b6.adv.bard.counter	갈고리로 당기세요. 무리 표적은 2순위입니다.
+b6.adv.berserker.name	광전사
+b6.adv.berserker.tip	기절·속박·얼음이 짧게만 걸리고, 체력이 낮을수록 세집니다.
+b6.adv.berserker.counter	다칠수록 세집니다. 묶기보다 한꺼번에 공격해 쓰러뜨리세요.
+b6.adv.paladin.name	성기사
+b6.adv.paladin.tip	빛으로 은신·어둠을 걷고 언데드에게 +50%. 정면 화살을 막습니다. 한 번은 체력 30%로 스스로 일어납니다.
+b6.adv.paladin.counter	구덩이·연쇄를 쓰세요. 정면 화살·독침을 막고 빛의 방패로 둘레를 지킵니다
+b6.adv.exorcist.name	퇴마사
+b6.adv.exorcist.tip	방울로 세뇌된 모험가를 멈칫하게 하고, 언데드·그림자에게 2배로 강합니다.
+b6.adv.exorcist.counter	세뇌된 모험가·언데드를 앞에 세우지 마세요. 먼저 낚으세요.
+b6.adv.inquisitor.name	심문관
+b6.adv.inquisitor.tip	4칸 안 숨은 바닥 함정·허수아비·비밀문·미믹을 드러내 파티에 알립니다. 타락한 몬스터를 6초 멈춥니다.
+b6.adv.inquisitor.counter	숨은 함정을 드러냅니다. 장치를 보여 주고 몰아넣으세요.
+b6.adv.houndmaster.name	사냥개 조련사
+b6.adv.houndmaster.tip	사냥개 둘을 데리고 옵니다. 개는 함정을 못 알아봅니다. 조련사를 쓰러뜨리면 개가 달아납니다.
+b6.adv.houndmaster.counter	개부터 쓰러뜨리세요(개는 사다리를 못 탑니다). 조련사는 그다음입니다.
+b6.adv.shieldman.name	방패병
+b6.adv.shieldman.tip	옆 방패병과 붙어 서면 옆·뒤 화살도 절반만 받습니다(방패벽). 용수철 판·낙석으로 가르세요.
+b6.adv.shieldman.counter	방패벽은 용수철 판·낙석·전이 문으로 가르세요. 붙어 서면 화살이 덜 듣습니다.
+b6.adv.crossbowman.name	석궁병
+b6.adv.crossbowman.tip	멈춰 서서 멀리 쏩니다(사거리 4.2).
+b6.adv.crossbowman.counter	칸막이로 시야를 막고 뒤를 치세요. 멀리서 쏩니다.
+b6.adv.medic.name	군의관
+b6.adv.medic.tip	치유 20, 3초에 일으킵니다. 맞으면 치유가 끊깁니다.
+b6.adv.medic.counter	먼저 치세요. 맞는 동안은 치유가 끊깁니다.
+b6.adv.bannerman.name	기수
+b6.adv.bannerman.tip	싸우지 않습니다. 살아 있는 동안 둘레 4칸 동료 공격 속도 +15%, 15초 뒤부터 35초마다 그 문으로 방패병 둘이 증원됩니다. 먼저 쓰러뜨리세요.
+b6.adv.bannerman.counter	가장 먼저 쓰러뜨리세요. 살아 있는 동안 방패병이 계속 증원됩니다.
+b6.adv.hound.name	사냥개
+b6.adv.hound.tip	조련사의 개입니다. 함정을 모르며 조련사가 쓰러지면 달아납니다.
+b6.adv.hound.counter	함정을 못 알아봅니다. 조련사를 쓰러뜨리면 달아납니다.
+b6.adv.spirit.name	종이 정령
+b6.adv.spirit.tip	정령술사의 종이 정령입니다. 바닥 함정을 먼저 밟습니다.
+b6.adv.spirit.counter	바닥 함정 하나를 먼저 밟아 터뜨립니다.
+b6.adv.stake.name	봉쇄 말뚝
+b6.adv.stake.tip	오르티아의 말뚝 3개를 20초 안에 부수세요.
+b6.elite.assassin.1.prefix	독 바른
+b6.elite.assassin.1.desc	첫 타에 독을 묻힙니다(초당 6, 5초).
+b6.elite.assassin.2.prefix	이름 없는
+b6.elite.assassin.2.desc	몬스터 1칸 안에 들기 전까지 들키지 않습니다.
+b6.elite.alchemist.1.prefix	미친
+b6.elite.alchemist.1.desc	폭발 플라스크: 2×2칸 피해 22, 장치가 상합니다.
+b6.elite.alchemist.2.prefix	꼼꼼한
+b6.elite.alchemist.2.desc	해독을 3초마다 합니다.
+b6.elite.ram.1.prefix	쇠머리
+b6.elite.ram.1.desc	줄 4칸의 문·칸막이를 뚫고 지나갑니다.
+b6.elite.ram.2.prefix	무쇠 팔
+b6.elite.ram.2.desc	더 안 밀립니다. 용수철 판에 덜 날아갑니다.
+b6.elite.bard.1.prefix	목청 좋은
+b6.elite.bard.1.desc	노래가 5칸까지 닿습니다.
+b6.elite.bard.2.prefix	구슬픈
+b6.elite.bard.2.desc	10초마다 3.5초 자장가를 부릅니다
+b6.elite.paladin.1.prefix	맹세한
+b6.elite.paladin.1.desc	서약으로 2번 일어납니다.
+b6.elite.paladin.2.prefix	눈부신
+b6.elite.paladin.2.desc	빛이 5칸까지 닿아 은신을 걷습니다.
+b6.elite.inquisitor.1.prefix	대(大)
+b6.elite.inquisitor.1.desc	간파가 6칸까지 닿습니다.
+b6.elite.inquisitor.2.prefix	냉혹한
+b6.elite.inquisitor.2.desc	봉인 룬에 걸려도 절반 시간만 묶입니다.
+b6.elite.houndmaster.1.prefix	이리 떼의
+b6.elite.houndmaster.1.desc	사냥개 4마리가 옵니다.
+b6.elite.houndmaster.2.prefix	노련한
+b6.elite.houndmaster.2.desc	개가 함정 칸 하나를 알아보고 피합니다.

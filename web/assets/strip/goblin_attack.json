@@ -1,0 +1,18 @@
+{
+ "name": "goblin_attack",
+ "frames": 40,
+ "fps": 24.0,
+ "loop": false,
+ "cell": [
+  233,
+  169
+ ],
+ "anchor": [
+  121.1,
+  160.8
+ ],
+ "body_h_art": 156.0,
+ "screen_scale": 0.5,
+ "note": "그림 px = 화면의 2배. anchor = 첫 칸 몸 바닥 가운데(발 기준점). 가로 줄 그림, 칸 순서대로 재생 · hit = 타격 칸(게임 접촉 260ms에 맞춤)",
+ "hit": 25
+}

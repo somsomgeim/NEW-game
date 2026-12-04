@@ -1,0 +1,17 @@
+{
+ "name": "thief_idle",
+ "frames": 28,
+ "fps": 24.0,
+ "loop": true,
+ "cell": [
+  113,
+  184
+ ],
+ "anchor": [
+  56.7,
+  180.0
+ ],
+ "body_h_art": 176.0,
+ "screen_scale": 0.5,
+ "note": "그림 px = 화면의 2배. anchor = 첫 칸 몸 바닥 가운데(발 기준점). 가로 줄 그림, 칸 순서대로 재생"
+}

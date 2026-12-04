@@ -1,0 +1,67 @@
+key	new_text	flag	note
+data_events.0006	말리기		
+data_events.0008	{0} 편들기		
+data_events.0009	그냥 두기		뜻·조건을 유지한 명사형·높임말 전환으로 길이 증가
+data_events.0020	넘어가기		
+data_events.0025	받기({0}G)		
+data_events.0028	하루 써 보기({0}G)		
+data_events.0030	돌려보내기		
+data_events.0035	물건 보기		
+data_events.0043	태우기		
+data_events.0045	손으로 솎기		
+data_events.0051	집사가 파기(돌 4)		
+data_events.0054	일꾼끼리 파기		
+data_events.0061	곁에 있기		
+data_events.0066	그람몬에게 맡기기		
+data_events.0071	조용히 내보내기		
+data_events.0074	털기		
+data_events.0076	거짓 길 알려 주기		
+data_events.0079	붙잡기		
+data_events.0085	혼내기		
+data_events.0087	웃어넘기기		
+data_events.0089	요리 당번 맡기기		
+data_events.0093	감정		
+data_events.0099	찾기		
+data_events.0105	맡기기(철광석 5)		
+data_events.0110	함께 쉬게 하기		
+data_events.0112	일 맡기기		
+data_events.0135	품기(마석 1)		
+data_events.0138	팔기		
+data_events.0140	요리		
+data_events.0149	눈감아 주기		
+data_events.0151	자물쇠 달기(30G)		
+data_events.0156	가서 담기		
+data_events.0158	내버려 두기		
+data_events.0162	열기		
+data_events.0167	맡기기		
+data_events.0176	푹 재우기		
+mod_equip.0098	대장간 제작		
+mod_events.0009	확인		
+mod_events.0021	판매 완료		뜻·조건을 유지한 명사형·높임말 전환으로 길이 증가
+mod_facility.0053	쉬고 싶어요	same	
+mod_facility.0101	 — 예쁜 방		
+mod_info_tutor.0121	게임 중에만 가능		
+mod_info_tutor.0124	다시 켜기		
+mod_info_tutor.0130	{0}일째 확인		
+mod_info_tutor.0131	지금 열린 것 보기		
+mod_notify.0026	안 읽은 알림 없음		
+mod_resident_pages.0364	늘리기		
+mod_resident_pages.0365	골드 부족		
+mod_resident_pages.0377	풀어 주기		
+mod_settings.0067	내보낼 저장 없음		
+mod_settings.0077	돌리기		
+mod_settings.0081	지울 저장 없음		
+ui_screens.0026	불러올 저장 없음		
+ui_screens.0028	덮어쓰기		
+ui_screens.0029	불러오기		
+ui_screens.0107	내보내기		
+ui_screens.0113	일으키기		
+ui_screens.0123	전리품 없음		
+ui_screens.0140	바꾸기		
+ui_screens.0159	부착 완료		뜻·조건을 유지한 명사형·높임말 전환으로 길이 증가
+ui_screens.0160	이걸 붙이기		
+ui_screens.0173	하나 팔기		
+ui_screens.0180	다시 부르기		
+ui_screens.0194	아직 안 자기		
+ui_screens.0195	잠들기 — 아침으로		
+ui_screens.0198	잠들기		

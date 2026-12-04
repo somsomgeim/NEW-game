@@ -1,0 +1,43 @@
+text	keys	kinds	status
+골드가 모자란다({0}G)	data_events.0027;mod_resident_pages.0323;sys_resident.0012	event;tooltip_body;toast	R;R;R
+버섯술이 없다(양조장)	data_events.0039;sys_facility.0024	event;toast	R;R
+연다	data_events.0162;mod_route.0015	button;tooltip_body	R;R
+{0}장에 열린다	data_facility.0092;data_lower.0001;state.0057	tooltip_body;other;toast	R;R;R
+마왕님이 납치된다	data_info.0078;mod_tension.0068	tutorial;other	R;R
+아직 열리지 않았다	data_lower.0002;state.0037	other;toast	R;R
+푹 잤다	data_resident.0051;sys_events.0005	other;event	R;R
+친구가 끌려갔다	data_resident.0057;sys_resident.0034	other;log	R;R
+먼저 몬스터를 누른다	main.0086;mod_lower.0009	tooltip_body;toast	R;R
+앞이 막혔다	main.0248;trap_preview.0007	toast;tooltip_body	R;R
+연쇄가 없었다 — 미는 판·갈고리의 도착 칸에 다른 함정을 두자	mod_battle_settle.0033;ui_screens.0209	settle;other	R;R
+{0} 낄 수 없다 — {1}	mod_equip.0030;mod_equip.0134	other;toast	R;R
+비어 있다	mod_equip.0034;mod_facility.0064;mod_resident_pages.0235	tooltip_body;other;tooltip_title	R;R;R
+ (아직 듣지 않는다)	mod_equip.0052;sys_equip.0024	other;toast	R;R
+오늘 밤 한도까지 만들었다	mod_facility.0017;sys_facility.0071	other;toast	R;R
+대기열이 비었다	mod_facility.0021;sys_facility.0055	other;toast	R;R
+오늘은 이미 바쳤다	mod_facility.0035;state.0078	other;toast	R;R
+설계 화면에서 서로 가까이(2칸 반) 둔 몬스터끼리 한 무리다. 선으로 이어 보인다.	mod_info_tutor.0081;ui_screens.0066	tutorial;other	R;R
+오늘 밤은 쉰다	mod_resident_pages.0052;sys_resident.0011	tooltip_body;toast	R;R
+별일 없다	mod_resident_pages.0115;mod_resident_pages.0338	tooltip_title;other	R;R
+바꾼다	mod_resident_pages.0122;ui_screens.0140	tooltip_title;button	R;R
+\n(지금은 할 수 없다: {0})	mod_resident_pages.0132;mod_resident_pages.0232	other;tooltip_title	R;R
+오늘 밤은 이미 쓰다듬었다	mod_resident_pages.0190;sys_resident.0004	other;toast	R;R
+버섯이 없다	mod_resident_pages.0210;sys_resident.0006	tooltip_title;toast	R;R
+요리가 없다 — 주방에서 만든다	mod_resident_pages.0214;mod_resident_pages.0318	tooltip_title;tooltip_body	R;R
+마지막 한 마리는 내보낼 수 없다	mod_resident_pages.0219;ui_screens.0106	tooltip_title;tooltip_body	R;R
+내보낸다	mod_resident_pages.0222;ui_screens.0107	tooltip_title;button	R;R
+직접 해결해야 한다: {0}	mod_resident_pages.0317;sys_resident.0015	tooltip_body;toast	R;R
+골드가 모자란다	mod_resident_pages.0365;state.0012;sys_events.0107;ui_hud.0113	button;toast;event;tooltip_body	R;R;R;R
+보너스를 줬다	mod_resident_ui.0015;sys_resident.0013	other;toast	R;R
+저장하지 못했다	mod_saves.0011;mod_saves_ui.0053	other;toast	R;R
+비어 있는 칸이다	mod_saves.0018;mod_saves_ui.0036	other;toast	R;R
+덮어쓴다	mod_saves_ui.0023;ui_screens.0028	other;button	R;R
+불러온다	mod_saves_ui.0030;ui_screens.0029	other;button	R;R
+내보낼 저장이 없다	mod_saves_ui.0032;mod_settings.0067	toast;button	R;R
+아직 평가가 없다.	mod_tension.0016;mod_tension_pages.0045	tooltip_body;other	R;R
+전리품이 없다	state.0049;ui_screens.0123	toast;button	R;R
+마력이 모자란다	state.0066;ui_screens.0167	toast;tooltip_body	R;R
+정원이 찼다(경비실·연구로 늘린다)	state.0067;sys_events.0019	toast;event	R;R
+가방이 가득 찼다	sys_equip.0038;sys_events.0108	toast;event	R;R
+값이 모자란다	sys_lower.0009;ui_hud.0108	toast;other	R;R
+이전 판의 저장이라 읽을 수 없다	sys_saves.0009;ui_screens.0023	toast;other	R;R

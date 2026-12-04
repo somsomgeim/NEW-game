@@ -1,0 +1,221 @@
+key	new_text	flag	note
+state.0010	이미 바닥입니다		
+state.0011	바닥과 맞닿은 칸부터 파세요		
+state.0012	골드 부족		
+state.0013	메울 바닥이 아닙니다		
+state.0014	위에 놓인 것을 먼저 치우세요		
+state.0015	사다리가 걸린 바닥입니다. 사다리를 먼저 치우세요		
+state.0017	돌 부족		
+state.0018	이웃한 두 터 사이 틈에만 놓을 수 있습니다		
+state.0019	양쪽 터에 방이 있어야 합니다		
+state.0020	이미 다리가 있습니다		
+state.0021	낙석에 막혀 있습니다(곧 무너집니다)		
+state.0022	연구 「비밀문」 필요		
+state.0023	다리 밑 아랫길에 사다리·함정·경비가 있습니다. 먼저 치우세요		
+state.0024	다리 끝이 막혀 있습니다		
+state.0025	돌 3 · 마석 1 필요		
+state.0026	돌 3 필요		
+state.0027	다리가 없습니다		
+state.0028	다리 위에 놓인 것을 먼저 치우세요		
+state.0029	낙석에 막힌 다리입니다		
+state.0030	다리 위의 이정표·문을 먼저 치우세요		
+state.0031	바닥이 아닙니다		
+state.0032	입구 앞은 비워 두세요		
+state.0033	허수아비가 서 있습니다		
+state.0034	장치와 칸막이는 방 안에만 놓을 수 있습니다		
+state.0035	이미 무언가 있습니다		
+state.0036	자리가 차 있습니다		
+state.0037	아직 열리지 않았습니다		
+state.0038	돌 {0}개 필요		
+state.0039	함정은 {0}개까지입니다(장이 오르거나 대장간을 올리면 늘어납니다)		
+state.0040	{0}은 한 쌍({1}개)까지 놓을 수 있습니다		
+state.0041	옥좌 앞은 비워 두세요		
+state.0042	없음		
+state.0043	아랫길 함정은 옮길 수 없습니다. 우클릭으로 치우고 다시 놓으세요		
+state.0046	대장간 필요		
+state.0047	대장간 3단계 필요		
+state.0048	방 안 빈 바닥에만 놓을 수 있습니다		
+state.0049	전리품 없음		
+state.0050	미끼 더미는 {0}개까지입니다(장이 오르면 늘어납니다)		
+state.0052	방 안에만 놓을 수 있습니다		
+state.0054	함정 위에는 놓을 수 없습니다		
+state.0055	설비는 그 방 안에서만 옮길 수 있습니다		
+state.0056	이미 지었습니다		
+state.0057	{0}장에 열립니다		
+state.0058	아직 지을 수 없습니다		
+state.0059	방이 없습니다		
+state.0060	바꿀 수 없습니다		
+state.0063	연구실 필요		
+state.0065	오늘 밤 연구는 이미 걸었습니다		
+state.0066	마력 부족		
+state.0067	정원 가득 참(경비실·연구로 늘리세요)		
+state.0069	연구 「진화」 필요		
+state.0070	연구 「{0}」 필요		
+state.0071	합체로만 가능합니다(같은 종 Lv3 셋)		
+state.0073	마석 {0}개 부족		
+state.0074	시체 2 · 마석 1 필요		
+state.0075	포로 없음		
+state.0076	요리 없음(밤에 주방 화덕 곁에 서세요)		
+state.0077	무리 없음		
+state.0078	오늘은 이미 바쳤습니다		
+state.0079	버섯 부족		
+state.0081	승급전은 {0}일 뒤에 옵니다		
+state.0082	마력 {0} 필요	same	
+state.0083	팔지 않음		
+state.0084	창고 가득 참		
+state.0085	마석 창고 가득 참		
+state.0086	아직 갈 수 없습니다		
+state.0087	이미 원정을 보냈습니다		
+state.0088	성을 비울 수 없습니다		
+state.0089	「{0}, 또 왔다!」	same	벨/주민 대사형 외침이라 말투 유지
+state.0090	지난번 자기를 쓰러뜨린 함정 칸을 한 번 피합니다		
+state.0091	길드가 먼저 움직였습니다! 승급전이 저절로 잡혔습니다		
+sys_equip.0013	몬스터용 장비입니다		
+sys_equip.0015	집사용 장비입니다		
+sys_equip.0016	사수만 낄 수 있습니다		
+sys_equip.0017	방패 역할만 낄 수 있습니다		
+sys_equip.0024	 (아직 효과 없음)		「듣다」=효과 있다는 뜻으로 풀어 씀
+sys_equip.0026	분해할 수 없습니다		
+sys_equip.0029	그 칸에는 낄 수 없습니다		
+sys_equip.0031	낀 것이 없습니다		
+sys_equip.0033	대장간 {0}단계 필요		
+sys_equip.0034	전설·고유 장비는 분해할 수 없습니다		
+sys_equip.0035	잠겨 있습니다		
+sys_equip.0036	끼고 있습니다. 먼저 벗기세요		
+sys_equip.0037	전리품 부족(2개 필요)		
+sys_equip.0038	가방 가득 참		
+sys_equip.0039	이 장에서 나올 장비가 없습니다		
+sys_equip.0041	아직 만들 수 없습니다(설계 단계)		
+sys_equip.0042	필요한 복원이 아직 없습니다		
+sys_equip.0043	{0}장부터 만들 수 있습니다		
+sys_equip.0044	재료 장비 없음({0})		
+sys_equip.0045	지금은 팔지 않습니다		
+sys_facility.0002	{0} 필요		
+sys_facility.0008	{0} 부족({1}개)		
+sys_facility.0009	오늘 밤은 더 만들 수 없습니다		
+sys_facility.0010	무리에게 먹이는 요리가 아닙니다		
+sys_facility.0011	{0} 없음(주방에서 만드세요)		
+sys_facility.0012	{0}에게 {1}을 먹임 — {2}		
+sys_facility.0014	다친 곳이 없습니다		
+sys_facility.0015	약죽 없음(주방에서 만드세요)		
+sys_facility.0016	약죽을 먹고 부상이 나음		
+sys_facility.0017	{0} 약죽을 먹음		
+sys_facility.0018	그런 주민이 없습니다		
+sys_facility.0019	보양식 없음(주방 3단계)		
+sys_facility.0020	보양식을 먹음 — 경험치 +40		
+sys_facility.0021	{0} 보양식을 먹음 — 경험치 +40		
+sys_facility.0022	잔칫상 없음(주방 3단계 + 식당 2단계)		
+sys_facility.0023	잔칫상을 차림 — 모든 주민의 기분이 오르고 서로 가까워졌습니다		
+sys_facility.0024	버섯술 없음(양조장)		
+sys_facility.0025	버섯술을 돌림 — 모두 기분이 좋습니다(피로 +5)		
+sys_facility.0027	약술 없음(양조장 2단계)		
+sys_facility.0028	{0} 약술로 기운을 차림 — 요구가 풀렸습니다		
+sys_facility.0029	제단 필요		
+sys_facility.0031	{0} 없음		
+sys_facility.0033	{0} 바침 — 마력 +{1}		
+sys_facility.0034	아직 빌 수 없습니다		
+sys_facility.0035	오늘 올릴 가호를 다 올렸습니다		
+sys_facility.0037	마력 부족({0})		
+sys_facility.0039	트로피 없음(승급전을 이기면 받습니다)		
+sys_facility.0040	방을 지은 터에만 놓을 수 있습니다		
+sys_facility.0041	이 방은 장식을 {0}칸까지 놓을 수 있습니다(방 단계를 올리면 늘어납니다)		
+sys_facility.0042	빈 바닥 칸에만 놓을 수 있습니다		
+sys_facility.0043	놓을 빈 칸이 없습니다		
+sys_facility.0054	대기열 없음(버섯이 남으면 수프)		
+sys_facility.0055	대기열 없음		
+sys_facility.0056	밤마다 경험치 +{0}	same	
+sys_facility.0059	요리를 함께 먹습니다		
+sys_facility.0060	내일을 내다봅니다		
+sys_facility.0061	버섯 포기마다 익으면 거둡니다		
+sys_facility.0062	광맥을 곡괭이로 캡니다		
+sys_facility.0066	밤에 집사가 방 안에 서서 고칩니다		
+sys_facility.0068	근무표에서 「요리」를 맡기세요		
+sys_facility.0070	대기열에 레시피를 올리세요		
+sys_facility.0071	오늘 밤 한도까지 만들었습니다		
+sys_facility.0072	근무표에서 「{0}」을 맡기세요		
+sys_facility.0073	다친 주민이 없습니다		
+sys_facility.0085	승급전 트로피 획득 — 설계 화면의 「장식」에서 방에 놓으세요		
+sys_facility.0086	약탈꾼이 {0}의 {1}을 부숨		
+sys_facility.0089	훈련장: {0}마리 훈련(경험치 +{1})		
+sys_lower.0001	이미 사다리가 있습니다		
+sys_lower.0002	섬들 사이 틈(아래 바닥)에만 놓을 수 있습니다		
+sys_lower.0003	섬의 앞쪽(오른쪽 아래·왼쪽 아래) 가장자리 바닥과 맞닿은 틈에 놓으세요		
+sys_lower.0004	사다리가 닿을 윗칸이 막혀 있습니다		
+sys_lower.0006	사다리가 없습니다		
+sys_lower.0007	현관 옆 기본 사다리는 치울 수 없습니다		
+sys_lower.0008	아랫길에는 가시·끈끈이·냉기 룬 같은 바닥 함정만 놓을 수 있습니다		
+sys_lower.0009	값 부족		
+sys_lower.0010	몬스터 없음		
+sys_lower.0011	섬들 사이 틈(아래 바닥)에 세우세요		
+sys_lower.0012	아랫길 함정 {0}개를 채우고 고침		
+sys_lower.0013	철광석이 부족해 아랫길 함정 {0}개가 비어 있습니다		
+sys_resident.0004	오늘 밤은 이미 쓰다듬었습니다		
+sys_resident.0005	요리 없음(주방에서 만드세요)		
+sys_resident.0006	버섯 없음		
+sys_resident.0009	요구 없음		
+sys_resident.0010	거절함		
+sys_resident.0011	오늘 밤은 쉽니다		
+sys_resident.0012	골드 부족({0}G 필요)		
+sys_resident.0013	보너스 지급		
+sys_resident.0014	월급 2G 인상(영구)		
+sys_resident.0015	직접 해결하세요: {0}		
+sys_resident.0018	주방 필요		
+sys_resident.0025	수다 중	same	
+sys_resident.0033	{0} 쓰러짐 — {1} 부상({2}일)		조사 「을(를)」를 없애려 문형을 바꿈
+sys_resident.0039	{0} 굶음 — 기분이 나빠지고 낮에 약해집니다		
+sys_resident.0041	{0}의 부상이 나음		
+sys_resident.0042	{0} 지침 — 낮에 약합니다. 쉬게 하세요		
+sys_resident.0044	오늘은 {0}의 생일입니다		
+sys_resident.0045	{0} 태업 — 일을 안 합니다. 면담(보너스·요리·휴가)으로 달래 보세요		
+sys_resident.0046	{0} 짐을 싸는 눈치입니다 — 며칠 더 두면 나갑니다		
+sys_resident.0047	{0} 짐을 싸서 나감		
+sys_resident.0048	{0} 요구를 들어주지 않아 화남({1})		
+sys_route.0001	{0}은 다리 위에만 둘 수 있습니다		
+sys_route.0002	비밀문에는 둘 수 없습니다		
+sys_route.0004	이미 이정표가 있습니다		
+sys_route.0007	이미 문이 있습니다		
+sys_route.0009	방 안 바닥에만 세울 수 있습니다		
+sys_route.0010	허수아비는 터마다 {0}개까지입니다		
+sys_route.0011	방이 있는 터에서만 끌 수 있습니다		
+sys_route.0012	잠긴 문을 부수고 감		
+sys_route.0013	이정표를 믿음		
+sys_route.0014	보물 냄새를 따라감		
+sys_route.0015	몬스터를 찾아감		
+sys_route.0017	위험이 없어 보입니다		
+sys_route.0019	목표 변경		
+sys_route.0020	길 변경		
+sys_route.0021	함정을 알아챔		
+sys_route.0022	문 잠김		
+sys_route.0023	문 열림		
+sys_route.0024	문 부서짐		
+sys_route.0025	밤사이 낙석이 무너져 아래쪽(D) 길이 뚫렸습니다. 길이 둘이 되었고, 파티마다 고르는 길이 다릅니다		
+sys_route.0026	{0}이 열렸습니다 — {1}에서 옥좌까지 다리가 저절로 놓였습니다. 이제 {2}곳에서 옵니다		
+sys_saves.0001	게임 상태가 비어 있습니다		
+sys_saves.0002	{0} 값이 없습니다		
+sys_saves.0003	{0} 목록이 없습니다		
+sys_saves.0004	장 번호가 범위 밖입니다		
+sys_saves.0005	파일이 깨져 읽을 수 없습니다		
+sys_saves.0006	저장 내용이 비어 있습니다		
+sys_saves.0007	판 번호가 없습니다		
+sys_saves.0008	더 새로운 판에서 저장한 칸입니다		
+sys_saves.0009	이전 판의 저장이라 읽을 수 없습니다		
+sys_saves.0010	옛 저장 변환 실패		
+sys_saves.0011	빠진 항목 채우기 실패		
+sys_saves.0013	이 파일은 저장 파일이 아닙니다(JSON이 깨졌습니다)		
+sys_saves.0014	이 파일은 마왕성 키우기의 저장 파일이 아닙니다		
+sys_saves.0015	읽을 수 있는 칸이 없습니다		
+sys_tension.0001	이 장의 가장 높은 등급입니다		
+sys_tension.0002	이 장의 가장 낮은 등급입니다		
+sys_tension.0003	지금은 부를 수 없습니다		
+sys_tension.0004	남은 웨이브가 없습니다		
+sys_tension.0005	앞 무리가 막 들어왔습니다. 조금 기다려 보세요		
+sys_tension.0006	곧 옵니다		
+sys_tension.0007	마왕님 부상 — 위험 등급이 내려갑니다		
+sys_tension.0008	마왕님 부상으로 하락		
+sys_tension.0009	깨끗하게 막음(샌 적 0 · 쓰러진 몬스터 0) — 위험 등급이 오릅니다		
+sys_tension.0010	깨끗하게 막음 — 이미 이 장의 가장 높은 등급입니다		
+sys_tension.0011	깨끗이 막아 상승		
+sys_tension.0013	크게 샘({0}/{1}명) — 위험 등급이 내려갑니다		
+sys_tension.0014	크게 샘({0}/{1}명) — 이미 이 장의 가장 낮은 등급입니다		
+sys_tension.0015	많이 새서 하락		
+view.0004	부서짐 — 안에 서 있으면 고칩니다		

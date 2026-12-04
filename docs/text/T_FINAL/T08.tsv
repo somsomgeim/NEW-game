@@ -1,0 +1,204 @@
+b6.skill.mark.name	표적 지시
+b6.skill.mark.hint	가장 레벨 높은 몬스터에 8초 표식 — 받는 피해 +30%. 표식이 붙은 몬스터는 손으로 빼세요.
+b6.skill.ledger.name	지도 공개
+b6.skill.ledger.hint	둘레 6칸의 숨은 함정이 드러나고 파티가 피해 갑니다. 시전 중에 밀면 끊깁니다.
+b6.skill.callin.name	증원 호출
+b6.skill.callin.hint	15초 뒤 다른 입구로 암살자 3명이 옵니다
+b6.skill.ramcharge.name	파성 돌격
+b6.skill.ramcharge.hint	줄 6칸. 문·칸막이·장치를 부숩니다. 예고 줄에서 비키세요.
+b6.skill.sweep.name	대도끼 휩쓸기
+b6.skill.sweep.hint	둘레 2칸을 휩씁니다. 둘러싼 무리가 같이 맞습니다.
+b6.skill.payday.name	웃돈
+b6.skill.payday.hint	쓰러진 지 12초가 안 된 용병이 체력 40%로 일어납니다. 시전 중에 밀면 끊깁니다.
+b6.skill.advance.name	선금
+b6.skill.advance.hint	6초 동안 둘레 동료의 공격 +30%.
+b6.skill.banner.name	용사의 깃발
+b6.skill.banner.hint	30초 동안 깃발 둘레 4칸 동료의 공격 속도 +20%, 쓰러진 동료가 10초 뒤 일어납니다.
+b6.skill.duel.name	정정당당
+b6.skill.duel.hint	가장 센 몬스터와 6초 결투. 그동안 다른 몬스터가 치면 분노합니다(공격 +30%). 함정은 「남」으로 치지 않습니다.
+b6.skill.unyield.name	불굴
+b6.skill.unyield.hint	한 번은 체력 1로 버티고 3초 무적 뒤 20%를 되찾습니다.
+b6.skill.purify.name	정화
+b6.skill.purify.hint	둘레 3칸의 끈끈이를 걷고 동료의 상태 이상을 풀며, 타락한 몬스터를 6초 멈춥니다.
+b6.skill.judge.name	빛의 심판
+b6.skill.judge.hint	3×3칸에 빛. 언데드·그림자는 2배로 아픕니다.
+b6.skill.grace.name	대축복
+b6.skill.grace.hint	동료 전원에게 보호막(최대 체력의 25%). 시전 중에 밀면 끊깁니다.
+b6.skill.wall.name	방패벽
+b6.skill.wall.hint	6초 동안 가렛과 붙어 선 방패병이 피해를 거의 받지 않습니다. 용수철 판·낙석으로 가르세요.
+b6.skill.lockdown.name	대봉쇄
+b6.skill.lockdown.hint	말뚝 3개가 박힙니다. 20초 안에 못 부수면 모든 함정·장치가 30초 멈춥니다.
+b6.skill.miracle.name	기적
+b6.skill.miracle.hint	쓰러진 이름 있는 동료가 체력 35%로 일어납니다. 시전 중에 밀면 끊깁니다.
+b6.skill.finale.name	최후의 일섬
+b6.skill.finale.hint	체력 25%에서 옥좌 쪽 줄 8칸. 마왕님이 맞으면 바로 쓰러집니다.
+b6.skill.flask.name	폭발 플라스크
+b6.skill.flask.hint	2×2칸 폭발. 장치가 상합니다.
+b6.skill.ramrush.name	쇠머리 돌진
+b6.skill.ramrush.hint	줄 4칸의 문·칸막이를 뚫고 지나갑니다.
+b6.quest.grad.text	「신참 졸업 시험이 그 동굴이라더라」
+b6.quest.grad.cond	수는 많고 약합니다
+b6.quest.bounty.text	「희귀 마물에 현상금이 붙었다더라」
+b6.quest.bounty.cond	몬스터를 노리고 옵니다
+b6.quest.night.text	「밤에는 경비가 잔다더라」
+b6.quest.night.cond	다음 밤 업무 중 도적 4명이 숨어듭니다. 낮엔 엑스트라뿐입니다
+b6.quest.tunnel.text	「동굴 아래 굴이 금맥과 이어진다더라」
+b6.quest.tunnel.cond	아랫길로 와서 사다리를 탑니다
+b6.quest.tavern.text	「그 동굴에서 공짜 술이 솟는다더라」
+b6.quest.tavern.cond	전사 4명이 보물로 직행합니다
+b6.quest.reagent.text	「연금 재료가 널렸다더라」
+b6.quest.reagent.cond	살림 방으로 갑니다. 상태 이상을 지웁니다
+b6.quest.butler.text	「마왕의 집사에게 현상금이 걸렸다더라」
+b6.quest.butler.cond	집사를 먼저 노립니다. 은신해서 옵니다
+b6.quest.merc.text	「용병단이 시험 삼아 턴다더라」
+b6.quest.merc.cond	문과 칸막이가 안 버팁니다
+b6.quest.ballad.text	「음유시인들이 마왕의 노래를 짓는다더라」
+b6.quest.ballad.cond	무리를 재웁니다. 살아 나가면 위험 등급이 오릅니다
+b6.quest.crusade.text	「성기사단이 정화하러 온다더라」
+b6.quest.crusade.cond	어둠과 은신이 안 통합니다
+b6.quest.warrant.text	「이단 심문소가 수색 영장을 냈다더라」
+b6.quest.warrant.cond	숨긴 것이 다 드러납니다
+b6.quest.supply.text	「왕국군 보급대가 지나간다더라」
+b6.quest.supply.cond	방패병이 천천히 옵니다. 쓰러뜨리면 보급품(철광석·버섯)
+b6.mod.festival.name	축제 다음 날
+b6.mod.festival.desc	모험가 수 +20%, 이동 −15%.
+b6.mod.exam.name	길드 승급 심사
+b6.mod.exam.desc	정예가 1명 더 낍니다. 정예 수확 +50%.
+b6.mod.goldrumor.name	금화 소문
+b6.mod.goldrumor.desc	보물을 노린 도적 파티가 2개 더 옵니다.
+b6.mod.newmoon.name	그믐밤
+b6.mod.newmoon.desc	어둡습니다. 도적·암살자가 1칸 가까이 와야 들킵니다.
+b6.mod.rainy.name	우기
+b6.mod.rainy.desc	구덩이에 물이 찹니다: 떨어진 적이 올라오는 데 2배 걸립니다.
+b6.mod.quake.name	지진
+b6.mod.quake.desc	아침에 칸막이 2개가 금 가 있습니다(체력 절반).
+b6.mod.horn.name	행군 나팔
+b6.mod.horn.desc	웨이브 간격이 10초 짧아집니다.
+b6.mod.rumors.name	흉흉한 소문
+b6.mod.rumors.desc	신중한 파티(성직자·마법사)가 1개 더 옵니다.
+b6.mod.fullmoon.name	보름달
+b6.mod.fullmoon.desc	몬스터 기력이 20% 빨리 찹니다.
+b6.mod.holyday.name	성일
+b6.mod.holyday.desc	성직자·성기사·군의관의 치유 +50%.
+b6.whim.smile.text	짐의 부하들이 웃는 얼굴이면 좋겠구나.
+b6.whim.smile.hint	몬스터 평균 기분 60 이상으로 낮을 맞기
+b6.whim.nopass.text	아무도 옥좌 방에 들이지 마라!
+b6.whim.nopass.hint	옥좌 방에 들어온 적 0명
+b6.whim.belkill.text	오늘은 짐이 직접 벤다! 구경하라!
+b6.whim.belkill.hint	마왕님이 3명 쓰러뜨리기
+b6.whim.decor.text	짐의 성이 초라하구나. 꾸며라!
+b6.whim.decor.hint	장식 2개 이상
+b6.whim.fling.text	큰 놈이 날아가는 게 보고 싶다!
+b6.whim.fling.hint	용수철 판으로 셋 날리기
+b6.whim.rakup.text	집사, 오늘은 쓰러지지 마라. 보기 흉하니까!
+b6.whim.rakup.hint	집사 기절 0
+b6.whim.elite2.text	이름 있는 놈의 콧대를 꺾어라!
+b6.whim.elite2.hint	정예를 2연쇄 이상으로 쓰러뜨리기
+b6.whim.callfast.text	빨리 더 불러라! 지루하다!
+b6.whim.callfast.hint	일찍 부르기 2번
+b6.whim.newbie.text	짐의 새 부하를 보여 다오!
+b6.whim.newbie.hint	새 몬스터 1마리 들이기
+b6.whim.chain5.text	5번 이어지는 걸 보여라!
+b6.whim.chain5.hint	5연쇄 1번
+b6.whim.lowkill.text	아래로 떨어진 놈들이 못 올라오게 하라!
+b6.whim.lowkill.hint	아랫길에서 셋 쓰러뜨리기
+b6.whim.feast.text	오늘 밤은 다 같이 먹자꾸나.
+b6.whim.feast.hint	밤에 식탁에서 4명 이상 함께 먹기
+b6.exp.guildstore.name	길드 창고 털이
+b6.exp.guildstore.desc	장비 1개와 골드. 위험합니다. 경계도가 반 눈금 오릅니다.
+b6.exp.oldcastle.name	옛 성 폐허 탐색
+b6.exp.oldcastle.desc	돌과 마석.
+b6.exp.supplyline.name	보급로 습격
+b6.exp.supplyline.desc	철광석과 버섯. 다음 낮 모험가 수 −10%.
+b6.shitennou.shizuka.title	검귀 시즈카의 도전
+b6.shitennou.shizuka.text	빛바랜 남색 하오리를 걸친 검객이 성문 앞에 서 있습니다. 한쪽 뿔이 부러져 있습니다. 칼자루에 손을 얹은 채 말없이 기다립니다.
+b6.shitennou.shizuka.perk	정예·보스에게 주는 피해 +60%. 칼을 뽑으며 크게 한 번 벱니다.
+b6.shitennou.shizuka.meet.1	검귀 시즈카, 도전한다!
+b6.shitennou.shizuka.meet.2	…시즈카? 살아 계셨군요.
+b6.shitennou.shizuka.meet.3	말 대신 칼을 뽑아라!
+b6.shitennou.shizuka.meet.4	짐 앞에서 칼을 뽑겠다고? 무엄하구나!
+b6.shitennou.shizuka.meet.5	…그 목소리. 주군이십니까.
+b6.shitennou.shizuka.join.1	졌습니다. 이 검, 다시 주군께 바칩니다.
+b6.shitennou.shizuka.join.2	흥, 늦었구나! 이제부터 짐의 성을 지켜라!
+b6.shitennou.shizuka.join.3	한 명씩 와라. 주군께는 하나도 닿지 못하게 하겠습니다.
+b6.shitennou.shizuka.bark.skill	한 명씩 와라.
+b6.shitennou.shizuka.bark.down	제 검이… 늦었습니다.
+b6.shitennou.shizuka.bark.near	주군, 뒤로 물러나십시오.
+b6.shitennou.shizuka.mon.name	검귀 시즈카
+b6.shitennou.shizuka.mon.role	사천왕 · 정예·보스를 1:1로 막습니다
+b6.shitennou.shizuka.skill.name	발도 베기
+b6.shitennou.shizuka.skill.desc	칼을 뽑으며 한 번 크게 벱니다(3.2배).
+b6.shitennou.brongar.title	브론가르 소식
+b6.shitennou.brongar.text	「무패의 철갑 브론가르, 동굴 원정 시범 경기!」 투기장 벽보가 성 안까지 날아들었습니다. 그날 밤, 주황 머리의 거한이 바깥벽을 쿵쿵 두드립니다.
+b6.shitennou.brongar.perk	굴착 값이 절반이 됩니다. 낮에는 줄 안의 적을 몸통 박치기로 밀어붙입니다.
+b6.shitennou.brongar.meet.1	대장! 왜 이렇게 작아졌소!
+b6.shitennou.brongar.meet.2	작다니! 짐은 지금도 마왕이다!
+b6.shitennou.brongar.meet.3	브론가르. 투기장의 스타가 여기는 어쩐 일입니까.
+b6.shitennou.brongar.meet.4	구경꾼들 함성은 질렸소. 참모 양반, 어느 벽부터요?
+b6.shitennou.brongar.join.1	대장만 계시면 다시 시작하면 되오.
+b6.shitennou.brongar.join.2	(굴착 값이 반으로 줄겠군요. 벽도 반으로 줄겠지만.)
+b6.shitennou.brongar.join.3	비키시오! 벽째로 밀겠소!
+b6.shitennou.brongar.bark.skill	비키시오! 벽째로 밀겠소!
+b6.shitennou.brongar.bark.down	허억… 제법 묵직하구려!
+b6.shitennou.brongar.bark.near	정면으로 오시오. 내가 받겠소!
+b6.shitennou.brongar.mon.name	철갑의 브론가르
+b6.shitennou.brongar.mon.role	사천왕 · 돌격대장, 굴착 값 절반
+b6.shitennou.brongar.skill.name	몸통 박치기
+b6.shitennou.brongar.skill.desc	줄 4칸의 적 모두에게 1.6배 피해를 주고 2칸 밉니다.
+b6.shitennou.mirage.title	미라주 재회
+b6.shitennou.mirage.text	대신전에서 왔다는 신관 하나가 어느새 성 안에 앉아 있습니다. 문을 열어 준 이는 아무도 없습니다. 신관이 반쪽 가면을 매만지며 웃습니다.
+b6.shitennou.mirage.perk	의뢰서 후보 +1. 합류한 날 경계도가 한 눈금 내려갑니다. 낮에는 가장 약한 적 뒤로 숨어들어 벱니다.
+b6.shitennou.mirage.meet.1	이제야 알아보셨네요?
+b6.shitennou.mirage.meet.2	…미라주. 세라피나 곁의 그 신관이 당신이었습니까.
+b6.shitennou.mirage.meet.3	힌트는 충분히 드렸는데요?
+b6.shitennou.mirage.meet.4	짐의 성에 몰래 들어오다니! …그래도 반갑구나.
+b6.shitennou.mirage.join.1	라카즈엘 님 말씀이라면야.
+b6.shitennou.mirage.join.3	(속을 알 수 없는 건 여전합니다.)
+b6.shitennou.mirage.bark.skill	뒤쪽도 보셔야죠.
+b6.shitennou.mirage.bark.down	후후, 이번엔 들켰네요.
+b6.shitennou.mirage.bark.near	어느 쪽이 저일까요?
+b6.shitennou.mirage.mon.name	환영의 미라주
+b6.shitennou.mirage.mon.role	사천왕 · 그림자 칼날, 의뢰 후보 +1
+b6.shitennou.mirage.skill.name	그림자 칼날
+b6.shitennou.mirage.skill.desc	가장 약한 적 뒤로 숨어들어 뒤치기로 벱니다.
+b6.daynight.1	해질녘
+b6.daynight.2	밤
+b6.daynight.3	동틀 녘
+b6.daynight.4	휴게실 침대가 없습니다 — 낮에는 침대에서만 체력과 피로가 풀립니다
+b6.daynight.5	휴게실 침대가 없습니다
+b6.daynight.6	자러 갑니다
+b6.daynight.7	체력이 낮은 몬스터는 침대가 비면 스스로 자러 갑니다.
+b6.daynight.8	자는 몬스터가 노려지고 있습니다!
+b6.daynight.9	휴게실이 길목에 있습니다. 자는 몬스터를 손으로 집으면 바로 깹니다.
+b6.daynight.10	푹 잤다!
+b6.daynight.11	잠결
+b6.daynight.12	덮쳤다!
+b6.daynight.13	밤엔 몬스터가 손님을 덮칩니다
+b6.daynight.14	경비는 3칸, 일하는 몬스터도 1칸 안이면 덮쳐 붙잡습니다.
+b6.story.1	은신이 풀렸다!
+b6.story.2	자장가…
+b6.story.3	해독
+b6.story.4	끈끈이 태움!
+b6.story.5	서약!
+b6.story.6	소매치기!
+b6.story.7	증원!
+b6.story.8	이단 심판
+b6.story.9	퇴마!
+b6.story.10	표적!
+b6.story.11	지도 공개!
+b6.story.12	증원 호출!
+b6.story.13	웃돈!
+b6.story.14	일어났다!
+b6.story.15	용사의 깃발!
+b6.story.16	정정당당!
+b6.story.17	불굴!
+b6.story.18	대축복!
+b6.story.19	방패벽!
+b6.story.20	대봉쇄!
+b6.story.21	함정 정지!
+b6.story.22	말뚝을 다 부쉈다!
+b6.story.23	기적!
+b6.story.24	최후의 일섬!
+b6.belfry.1	복원: 종탑을 마치면 칠 수 있습니다
+b6.belfry.2	오늘 1번 더 치려면 골드 N·마석 N
+b6.belfry.3	오늘은 더 칠 수 없습니다

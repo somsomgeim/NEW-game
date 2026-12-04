@@ -1,0 +1,62 @@
+key	kind	speaker	text	ids
+data.0474	skill		줄 4칸을 달려들어 몬스터를 치고 0.9초 멈칫하게 한다. 줄에서 비켜 세워라.	src/data.js:443:530
+data.0476	skill		체력을 채운다. 시전 중에 밀거나 내려꽂으면 끊긴다.	src/data.js:444:532
+data.0478	skill		5초 동안 몬스터가 표적을 놓친다. 함정은 그대로 듣는다.	src/data.js:445:534
+data.0480	skill		3칸 안 함정이 12초 멈춘다. 함정을 흩어 놓아라.	src/data.js:446:536
+data.0482	skill		둘레의 몬스터를 4초 묶는다.	src/data.js:447:538
+data.0484	skill		길을 따라 3칸을 뛰어넘는다. 칸막이·함정을 건너뛴다.	src/data.js:448:540
+data.0486	skill		분신 둘. 한 대 맞으면 사라진다. 함정이 분신에게 낭비된다.	src/data.js:449:542
+data.0488	skill		줄 5칸. 칸막이를 부수고 몬스터를 쳐서 멈칫하게 한다.	src/data.js:450:544
+data.0490	skill		3×3칸. 몬스터가 크게 다치고 장치가 부서진다. 예고가 뜨면 손으로 옮겨라.	src/data.js:451:546
+data.0492	skill		둘레를 벤다. 둘러싼 무리가 같이 맞는다.	src/data.js:452:548
+data.0494	skill		3×3칸 치유 지대. 밀어서 밖으로 내보내라.	src/data.js:453:550
+data.0496	skill		뭉친 무리에 광역 마법. 한꺼번에 맞는 수가 많을수록 더 아프다.	src/data.js:454:552
+data.0498	skill		줄 6칸을 벤다. 예고 줄에서 비켜라.	src/data.js:455:554
+data_skill.0012	skill		표적에 뛰어들어 2배 피해를 주고 2.5초 느려지게 한다.	src/data_skill.js:45:61
+data_skill.0014	skill		빠르게 세 번 벤다.	src/data_skill.js:46:63
+data_skill.0016	skill		표적 뒤로 돌아가 한 번 베고, 5초 동안 받는 피해를 25% 늘린다.	src/data_skill.js:47:65
+data_skill.0018	skill		2×2칸에 4초 동안 독 웅덩이를 깐다.	src/data_skill.js:48:67
+data_skill.0020	skill		적을 2.5초 삼켰다가 앞으로 2칸 뱉는다. 연쇄 딱지가 붙는다.	src/data_skill.js:49:69
+data_skill.0022	skill		무리의 공격 속도를 4초간 30% 올리고, 둘레 적을 도발한다.	src/data_skill.js:50:71
+data_skill.0024	skill		둘레를 내려쳐 1.2초 기절시키고 1칸 밀친다. 연쇄 딱지가 붙는다.	src/data_skill.js:51:73
+data_skill.0026	skill		반경 3칸의 은신·연막을 걷고 2초 동안 표적을 놓치게 한다.	src/data_skill.js:53:75
+data_skill.0028	skill		2×2칸에 3초 동안 불(초당 8)을 놓는다. 끈끈이·거미줄에 불이 붙는다.	src/data_skill.js:54:77
+data_skill.0030	skill		줄 3칸에 5초 동안 거미줄(속도 50%)을 친다. 불이 붙으면 탄다.	src/data_skill.js:55:79
+data_skill.0032	skill		4초 동안 정면에서 오는 피해를 60% 줄인다.	src/data_skill.js:56:81
+data_skill.0034	skill		표적을 물어 제 쪽으로 2칸 끈다. 연쇄 딱지가 붙는다.	src/data_skill.js:57:83
+data_skill.0036	skill		가장 먼 원거리 적에게 날아가 2.2배 피해를 주고 1초 기절시킨다.	src/data_skill.js:58:85
+data_skill.0038	skill		둘레의 적 셋까지 3초 삼켰다가 바라보는 쪽 3칸으로 뱉는다. 연쇄 딱지가 붙는다.	src/data_skill.js:59:87
+data_skill.0040	skill		무리가 6초 동안 공격 +25%·이동 +30%. 쓰러진 고블린족 하나를 바로 일으킨다.	src/data_skill.js:60:89
+data_skill.0042	skill		줄 4칸의 적 모두 1.5배 + 2칸 밀침(벽꽝·함정으로 이어진다).	src/data_skill.js:61:91
+data_skill.0044	skill		5초 동안 무리가 받는 피해의 절반을 대신 받고 그 30%를 되돌린다.	src/data_skill.js:62:93
+data_skill.0046	skill		가까이서 쓰러진 모험가 자리에 해골 졸개 둘(체력 60, 15초)을 일으킨다.	src/data_skill.js:63:95
+data_skill.0048	skill		가장 약한 적 뒤로 순간이동해 뒤치기 2배로 벤다.	src/data_skill.js:64:97
+data_skill.0050	skill		3초 동안 자기와 곁의 동료가 받는 피해를 절반으로 줄인다.	src/data_skill.js:69:99
+data_skill.0052	skill		무리에서 가장 다친 동료의 체력을 35% 채운다.	src/data_skill.js:70:101
+data_skill.0053	skill		뭉친 적에게 광역 마법. 많이 맞을수록 더 아프다.	src/data_skill.js:71:103
+data_skill.0055	skill		붙은 적의 급소를 찔러 3배 피해를 준다.	src/data_skill.js:72:105
+data_skill.0057	skill		멀리서 화살 세 발을 잇달아 쏜다.	src/data_skill.js:73:107
+data_skill.0061	skill		맞은 적이 더 오래 느려진다(+50%)	src/data_skill.js:83:113
+data_skill.0069	skill		작은 몬스터가 체력 20%까지 버티다 교대한다	src/data_skill.js:87:124
+data_skill.0079	skill		쓰러져도 6초 뒤 체력 30%로 한 번 일어난다	src/data_skill.js:92:138
+data_skill.0081	skill		무리가 쓰러뜨린 적 자리에 해골 졸개가 일어난다(10초)	src/data_skill.js:93:141
+data_tension.0006	skill		함정 해제가 절반 시간에 끝나고 한 번에 둘을 푼다.	src/data_tension.js:69:6
+data_tension.0008	skill		연막을 쳐 몬스터가 표적을 놓친다.	src/data_tension.js:70:8
+data_tension.0010	skill		방패를 올리면 4초 동안 화살·마법 탄이 거의 안 듣는다.	src/data_tension.js:73:10
+data_tension.0012	skill		체력이 절반 아래면 공격 속도가 40% 빨라진다.	src/data_tension.js:74:12
+data_tension.0014	skill		둘레 2칸을 한꺼번에 치유한다.	src/data_tension.js:77:14
+data_tension.0016	skill		2초에 동료를 일으키고, 스스로 한 번 일어난다.	src/data_tension.js:78:16
+data_tension.0018	skill		줄 5칸을 꿰뚫어 몬스터와 장치를 저격한다.	src/data_tension.js:81:18
+data_tension.0020	skill		줄 4칸으로 연달아 쏜다.	src/data_tension.js:82:20
+data_tension.0022	skill		화약통을 던져 3×3칸 구조물을 부순다.	src/data_tension.js:85:22
+data_tension.0024	skill		바위를 절반 시간에 뚫는다.	src/data_tension.js:86:24
+data_tension.0026	skill		둘레 2칸의 함정을 8초 얼려 멈춘다.	src/data_tension.js:89:26
+data_tension.0028	skill		화염구가 더 아프고 더 자주 온다.	src/data_tension.js:90:28
+data_tension.0032	skill		체력 1로 한 번 버틴다.	src/data_tension.js:94:32
+data_tension.0058	skill		4초 동안 화살·마법 탄이 거의 안 듣는다. 충격파·몬스터로 밀어붙여라.	src/data_tension.js:108:58
+data_tension.0060	skill		둘레 2칸의 동료를 한꺼번에 치유한다. 시전 중에 밀면 끊긴다.	src/data_tension.js:109:60
+data_tension.0062	skill		줄 5칸. 예고 줄 밖으로 비켜라.	src/data_tension.js:110:62
+data_tension.0063	skill		줄 4칸을 쏜다. 예고가 짧다.	src/data_tension.js:111:64
+data_tension.0065	skill		3×3칸 장치·칸막이를 부순다. 예고가 뜨면 손으로 옮겨라.	src/data_tension.js:112:66
+data_tension.0067	skill		둘레 2칸의 함정이 8초 멈춘다. 함정을 흩어 놓아라.	src/data_tension.js:113:68
+data_tension.0069	skill		줄 4칸을 벤다. 예고 줄에서 비켜라.	src/data_tension.js:114:70

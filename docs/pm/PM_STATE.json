@@ -1,0 +1,95 @@
+{
+  "_설명": "PM 작업 상태의 정본(2026-11-26 1막 기준 리셋, 옛 기록은 docs/archive/2026-11-26-pre-act1/PM_STATE.json). 상태: 미통과 → 진행 → PM확인 → 통과. 통과는 criteria를 만족하는 증거(파일·커밋·사용자 말)를 evidence에 적을 때만. 한 번에 진행 3개 이하.",
+  "updated": "2026-12-04",
+  "milestone": "모바일 세로형 「마계 투기장 구단 경영 (마계 에슬라봉)」 회색 상자 1차 (Y-450~Y-461, 4476 /web/arena.html)",
+  "items": [
+    {
+      "id": "arena-core-1-greybox",
+      "what": "모바일 세로형 「마계 투기장 구단 경영 × 오토배틀러」 회색 상자 1차(에슬라봉 원작 30주 구조·5v5/W8~25 8v8/3v3 아카데미/챔피언스 컵/특별대회/드래프트 컵 + 모바일 세로 9:16·마왕 벨/라카즈엘·14중립직업/5최종전직·원석 개조 전직·감독 작전 3버튼·C~S+ 포텐 굴림·s4 SFX 재사용, Y-450~Y-461)",
+      "criteria": "5대 가드 정본 기획서 + Astra 설계 감사 → 3트랙 병렬 구현(Opus+Hydrogen+Sol) → PM ego lite 실플레이 + Astra medium 독립 최종 감사(치명 0) → 4476 HTTP 200 → 사용자 첫 판 직접 플레이 판정",
+      "status": "PM확인",
+      "evidence": "arena/core-1 통합·PM수정·Astra감사/재검증 전량 반영 완료; 단위+회귀 테스트 37/37 통과; 30주×2시즌 4전략 시뮬(C:/ArcaneScratch/arena-core-1/sim-report.txt, 오류 0·SHA-256 16/16 일치); PM ego lite 스샷 9장(C:/ArcaneScratch/arena-core-1/shots/01~09, 오류 0·시설 2,000G·데뷔전 성장 자동 오픈 확인); Astra medium 감사 치명1+높음6 및 재검증 잔여 2건 전량 수정·37/37 재통과; 4476 HTTP 200",
+      "next": "사용자 첫 판 직접 플레이 판정 + 노트북 이관 독립 패키지(로컬 s4 SFX 내장) 포장"
+    },
+    {
+      "id": "colony-core-1-greybox",
+      "what": "「망한 마왕성 콜로니」 회색 상자 1차(정통 콜로니 자유 건설 · 일꾼/포로 노역·세뇌·제물·반란 · 종족 분업 · 3줄 기술트리 · 4방면 외곽 개척 · 사방 왕국군 웨이브 · 실시간/일시정지/배속 · 완전 자동 전투 · 집사/충격파 제거 · 10일 총공격 완주, Y-442·Y-443)",
+      "criteria": "외부 레퍼런스 조사 → 상세 명세 + Astra medium 설계 감사 → 백지 병렬 구현(Astra+Hydrogen+Sol) → PM ego lite 원속도 직접 플레이 + Astra medium 최종 감사(치명 0) → 4475 HTTP 200 → 사용자 첫 판 손맛 판정",
+      "status": "보류",
+      "evidence": "colony/core-1 통합·마감·감사수정 완료(8d36ec15→c3269adb→dd52ac97→감사수정); 단위 테스트 25/25 통과; 10일 4전략 20판 시뮬(C:/ArcaneScratch/colony-core-1/sim-10d.txt: 노역 5/5·세뇌 4/5·제물 5/5·무건설 0/5·결정성 일치); PM ego lite 스샷 8장(C:/ArcaneScratch/colony-core-1/shots/01~08) 깨짐 0·오류 0; Astra medium 최종 독립 감사 지적 3건(말풍선 좌끝 클릭·/save-log 404·?seed 초기값) 전량 수정 및 4지점 클릭·로그 파일 저장 재검증 완료; 4475 HTTP 200",
+      "next": "사용자 첫 판 직접 플레이 판정 → 피드백 FIX_LIST 수집 후 2차 묶음(화염 망루/포로 비중 · 불안도/폭동 감시 부담 튜닝 등) 진행"
+    },
+    {
+      "id": "kings-core-1-greybox",
+      "what": "「마왕님의 영지」 회색 상자 1차(9 Kings 직진 코어: 3×3→5×5 그리드 · 4진영 24카드 · 인접 영구 시너지 · 10초 대규모 오토배틀 · 마왕/집사 본진 조준 · 외교/칙령 · 33년 풀런 · 마왕/집사 외 회색 상자, Y-439)",
+      "criteria": "Astra medium 설계 감사 → 백지 병렬 구현(Astra+Hydrogen+Sol) → PM ego lite 원속도 직접 플레이 + Astra medium 최종 감사(치명 0) → 4474 HTTP 200 → 사용자 첫 판 손맛 판정",
+      "status": "보류",
+      "evidence": "kings/core-1 4e7f4395 완료 및 Astra 감사·PM확인 후 사용자 「재밌지만 9 Kings 아류 차별점 부족」 → 망한 마왕성 콜로니(Y-442)로 전환",
+      "next": "보관(Y-442 콜로니 신작 진행)"
+    },
+    {
+      "id": "island-v2-domino-ch1",
+      "what": "「마왕님의 섬」 V2 혁신 코어(성벽 블록 미로 · 도미노 연쇄 추락 · 충격파 리셋 · 수동 함정 기폭 · Wrath 당겨 부르기 · 연쇄 콤보 분수 · 황혼 구름섬 UI, Y-438)",
+      "criteria": "레퍼런스 수집·설계 Astra 감사 → 병렬 구현(Astra+Hydrogen+Sol) → PM ego lite 원속도 확인 + Astra medium 최종 감사 → 사용자 1-1 첫 손맛 판정 → 후반 경제·1-5 임프·1-4 게으른 손 보강 후 1장 전체 승인",
+      "status": "보류",
+      "evidence": "island/v2-domino e32bae2b 구현·Astra 조건부 통과 후 11:39 사용자 플레이(20261203-113930-seed7.jsonl)에서 첫 화면 기능 잠금·점선 무반응·추락 0 지적(C34) → 안2 백지 신작 전환(Y-439)",
+      "next": "보관(안2 진행)"
+    },
+    {
+      "id": "island-act1-ch1-greybox",
+      "what": "「마왕님의 섬」 회색 상자 1장(1-1~1-5): 오토체스 상점·핸드·전투 중 구매·돌벽 위 배치·충격파·두 부두 위기 겹침·적 12종/일·결속 (Y-419~Y-436)",
+      "criteria": "PM 원속도 플레이 + Astra 독립 감사 통과 → 사용자 1장 첫 판 직접 플레이 판정",
+      "status": "PM확인",
+      "evidence": "⑮ de4afd06(island/greybox-1) Astra 「통과」 thread ...cf50a9ea; verify C:/ArcaneScratch/island-gb1-c7461052+wip-20261202-182232; PM 원속도 C:/ArcaneScratch/island-pm-1202d/lz15_rows.json(게으른 손 1-3 R7 패배); ⑯ 4825585f(island/greybox-1-fix16) 미합침",
+      "next": "사용자 판정 → ⑯ ff 합침 → 피드백 FIX_LIST에 모아 다음 묶음 / 게으른 손 R4 기준·1-1 R2 기다림"
+    },
+    {
+      "id": "core1-first10min",
+      "what": "CORE-1 첫 10분(core1) 회색 상자: 빈 설정에서 0마리 시작·버튼 8개·1줄 3릴 꽝 없는 소환/합체 잭팟·초소 3곳 편성·미로/함정·하루 2~3분×5일 보스·전초지 예고 조립 (Y-414~Y-418)",
+      "criteria": "Fable 5.2 명세 → Opus 5.5 구현 → PM ego lite 첫 10분 직접 플레이 통과(1분 안 첫 소환·줍기·2번째 소환, 5분 안 첫 합체, 0오류) + Astra 6.2 독립 감사(기술+초견 UX/재미 C19) → 4461 반영 + 사용자 첫 10분 직접 플레이 판정(멈춤 선 ①-A)",
+      "status": "보류",
+      "evidence": "Fable 5.2(AUTOPSY_FABLE52.md)·Astra 6.2(AUTOPSY_ASTRA62.md) 독립 부검 완료 → 사용자 5건 확정(Y-414~Y-418). CORE-1-SPEC(Fable 5.2 클로드2) 착수",
+      "next": "섬 개편(Y-419~)으로 보류. 다시 열지는 사용자가 정함"
+    },
+    {
+      "id": "m1-merge",
+      "what": "구현 브랜치 api/impl-1124(d5903479~ad51258a 8커밋: 묶음 U·잔상·도적 해제/무리 멈춤·재장전 고리·걷기 B2 15종) PM 직접 검수 및 사용자 판(m0/overnight-impl) 합치기",
+      "criteria": "PM ego lite·원래 해상도 비교판/GIF 직접 확인 + 걷기 B2 아티팩트 보고(C04) + ff 합침 + art-strips 복사 + 빠른 verify 통과",
+      "status": "PM확인",
+      "evidence": "m0/overnight-impl ad51258a ff 합침 완료 · art-strips 15종 복사 · verify-pack --seg grow 통과(C:/ArcaneScratch/m0-overnight/ad51258a-20261126-141233-682-seg-grow, 시험 238/0·글 225/0·모듈 191/0·지문 11/11) · PM 화면 확인(BOARD_walk_ingame.png·x-pack-crop.png·w-after-crop.png·y-ring-crop.png·live_4461.png)",
+      "next": "걷기 B2 아티팩트 보고는 멈춤 선 ① 통합 보고에 포함(M2-QA 독립 감사로 최종 통과)"
+    },
+    {
+      "id": "m1-feedback",
+      "what": "플레이 피드백 묶음(FIX_LIST M1L-1·3·5·6·7) + 규칙 정리(낮밤 배율·피로 삭제 Y-394, 0장 끄기 Y-395)",
+      "criteria": "구현 + 빠른 verify + PM 직접 화면/플레이 확인 + 사용자 판 반영",
+      "status": "PM확인",
+      "evidence": "api/impl-1124 85d19017 커밋 · m0/overnight-impl(4461) ff 합침 완료 · make-saves · 단위 시험 729/0 · 재생 불변(seed461471 cdb2a34b, seed177143 660459cc) · verify grow/tut 통과 · PM 화면 확인(01~07 + live 4461 pm_4461_monster_open.png 피로·낮밤·쉬기 0 확인)",
+      "next": "M2-QA 독립 감사로 최종 통과"
+    },
+    {
+      "id": "m2-act1-greybox",
+      "what": "M2 1막(1~3장) + 반복 도전(끝없는 침공·조항 새 판 Y-389) + 다국어 i18n 틀(Y-390) 회색 상자 100% 완성",
+      "criteria": "1~3장+반복 도전 PM 직접 완주 + 장마다 시험 G2 화면 증거 + 독립 QA 치명·높음 0 + 멈춤 선 ① 사용자 플레이 판정",
+      "status": "진행",
+      "evidence": "1막 회색 상자 M2-A~M2-R + FUN-1 + FUN-2(4301d618) 구현 완료했으나, 11-29 멈춤 선 ① 사용자 직접 플레이에서 U2-1~5(몬스터 5마리 시작·부대 편성 UI·스핀 조작 불명확·기존 판 덧대기로 인한 코어 재미 붕괴 및 재미 감수 부재) 지적으로 보류",
+      "next": "코어 재미·기획 방향(기존 판 덜어내기 vs 코어 루프 재설계) 및 독립 재미 감수 방식부터 사용자와 합의"
+    },
+    {
+      "id": "act1-polish",
+      "what": "1막 프리미엄 SD 풀마감(직렬 Y-391, 기존 캐릭터 그림·초상 유지, 뒷모습 폐기 Y-396) + 정식 타이틀 후보 10개(Y-397)",
+      "criteria": "명도·빛·UI 한 벌·전 종 4동작·이펙트·사운드·한영일중 번역·Steam 포장·독립 QA 치명·높음 0 + 멈춤 선 ② 사용자 최종 OK",
+      "status": "미통과",
+      "evidence": null,
+      "next": "멈춤 선 ① 통과 후 착수"
+    },
+    {
+      "id": "demo-ea",
+      "what": "시장 검증 — 1장 무료 데모(한·영·일·중) 선행 공개·피드백 패치 → 1막 $9.99 유료 얼리 액세스(Y-386·Y-387·Y-397)",
+      "criteria": "데모 공개·피드백 반영 + 멈춤 선 ③ 사용자 최종 승인(타이틀·가격·AI 공개 문구·Steam 제출)",
+      "status": "미통과",
+      "evidence": null,
+      "next": "멈춤 선 ② 통과 후 착수"
+    }
+  ]
+}

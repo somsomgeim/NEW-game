@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.vite/
+*.log
+.env
+.env.*
+# 캡처·영상·큰 미디어는 저장소 밖(C:\ArcaneScratch\...)에 둔다
+captures/
+*.mp4
+*.webm
+*.mov
+*.h264
+
+# 검색 색인·레인 보고 캐시
+.cache/
+
+# 전체 과거 브랜치 백업 번들 및 로컬 플레이로그
+new-game-lab.bundle
+playlogs/
+

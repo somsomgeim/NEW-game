@@ -1,0 +1,204 @@
+key	kind	speaker	text	ids
+index.0004	other		불러오다 문제가 생겼다. 페이지를 새로 고쳐 주세요.	index.html:30:4
+data.0582	other		성직자가 나타난다	src/data.js:539:638
+data.0586	other		공병이 나타난다	src/data.js:540:643
+data.0587	other		새 터 3곳 · 동문이 열린다	src/data.js:541:644
+data.0589	other		마왕님이 마검으로 싸운다	src/data.js:541:646
+data.0590	other		마법사·궁수가 나타난다	src/data.js:541:647
+data.0593	other		용사가 나타난다	src/data.js:542:651
+data.0655	other		적이 약하고 손이 넉넉하다. 뜯긴 몬스터는 다치기만 한다.	src/data.js:595:713
+data.0659	other		적이 세고 수확이 크다.	src/data.js:597:717
+data_achieve.0006	other		2연쇄를 한 번 만든다	src/data_achieve.js:10:8
+data_achieve.0008	other		이름 붙은 조합 10개를 찾는다	src/data_achieve.js:11:11
+data_achieve.0011	other		이름 붙은 조합을 전부 찾는다	src/data_achieve.js:12:15
+data_achieve.0014	other		6단 연쇄를 만든다	src/data_achieve.js:13:19
+data_achieve.0016	other		한 명도 못 지나간다	src/data_achieve.js:14:22
+data_achieve.0017	other		샌 적 없이 하루를 끝낸다	src/data_achieve.js:14:23
+data_achieve.0019	other		샌 적 없이 닷새를 내리 끝낸다	src/data_achieve.js:15:26
+data_achieve.0021	other		길드가 매기는 위험 등급이 S에 이른다	src/data_achieve.js:16:30
+data_achieve.0024	other		몬스터 정원을 꽉 채운다	src/data_achieve.js:17:34
+data_achieve.0026	other		주민 15마리가 함께 산다	src/data_achieve.js:18:37
+data_achieve.0029	other		친구 사이가 다섯 쌍이 된다	src/data_achieve.js:19:41
+data_achieve.0031	other		앙숙이던 둘이 친구가 된다	src/data_achieve.js:20:44
+data_achieve.0033	other		한 장이 끝날 때까지 부상자가 한 마리도 없다	src/data_achieve.js:21:47
+data_achieve.0035	other		한 주민의 일 숙련을 5까지 올린다	src/data_achieve.js:22:50
+data_achieve.0037	other		킹 슬라임·고블린 대장·리치를 모두 얻는다	src/data_achieve.js:23:53
+data_achieve.0039	other		몬스터 도감 20종을 채운다	src/data_achieve.js:24:57
+data_achieve.0041	other		세뇌된 모험가 다섯을 동료로 만든다	src/data_achieve.js:25:61
+data_achieve.0043	other		장비 30종을 손에 넣는다	src/data_achieve.js:26:64
+data_achieve.0045	other		전설 등급 장비를 하나 얻는다	src/data_achieve.js:27:67
+data_achieve.0047	other		장비 하나를 +5까지 강화한다	src/data_achieve.js:28:70
+data_achieve.0050	other		같은 단골을 세 번 쫓아낸다	src/data_achieve.js:29:74
+data_achieve.0051	other		붕대는 없다	src/data_achieve.js:30:76
+data_achieve.0052	other		토비의 붕대를 끊고 승급전에서 이긴다	src/data_achieve.js:30:77
+data_achieve.0055	other		헤스터의 지도 공개를 두 번 끊는다	src/data_achieve.js:31:81
+data_achieve.0057	other		도르간의 웃돈을 끊고 이긴다	src/data_achieve.js:32:84
+data_achieve.0059	other		아르토의 결투를 우리 몬스터가 이긴다	src/data_achieve.js:33:87
+data_achieve.0061	other		기적은 없다	src/data_achieve.js:34:90
+data_achieve.0062	other		최종전에서 기적을 끊는다	src/data_achieve.js:34:91
+data_achieve.0065	other		승급전 아홉을 모두 첫 도전에 넘는다	src/data_achieve.js:35:95
+data_achieve.0067	other		마왕님의 떼쓰기 한 번에 다섯을 날린다	src/data_achieve.js:36:99
+data_achieve.0070	other		밤의 「야습」을 잃은 것 없이 막는다	src/data_achieve.js:37:103
+data_achieve.0072	other		밤에 못 한 일 없이 열 번을 끝낸다	src/data_achieve.js:38:106
+data_achieve.0074	other		엔딩을 본다	src/data_achieve.js:39:109
+data_facility.0003	other		선물을 받았다	src/data_facility.js:10:3
+data_facility.0004	other		내 편을 들어 주셨다	src/data_facility.js:11:4
+data_facility.0005	other		편을 안 들어 주셨다	src/data_facility.js:12:5
+data_facility.0006	other		혼났다	src/data_facility.js:13:6
+data_facility.0007	other		웃어 넘겨 주셨다	src/data_facility.js:14:7
+data_facility.0009	other		생일을 그냥 넘겼다	src/data_facility.js:16:9
+data_facility.0010	other		식당에서 같이 먹었다	src/data_facility.js:17:10
+data_facility.0011	other		독한 술에 취했다	src/data_facility.js:18:11
+data_lower.0001	other		{0}장에 열린다	src/data_lower.js:7:1;src/data_route.js:72:22;src/ui/hud.js:388:106
+data_lower.0002	other		아직 열리지 않았다	src/data_lower.js:8:2
+data_lower.0003	other		섬들 사이 틈과 바깥 둘레의 아래 바닥이 아랫길이다. 구덩이에 빠진 적은 같은 자리의 아래 바닥에 떨어져 가장 가까운 사다리까지 걸어와 올라온다 — 사다리가 옥좌에서 멀수록 길을 처음부터 다시 걷는다. 도구를 들면 아래 바닥 높이로 칸을 집는다.	src/data_lower.js:10:3
+data_resident.0051	other		푹 잤다	src/data_resident.js:97:65
+data_resident.0052	other		맨바닥에서 잤다	src/data_resident.js:98:66
+data_resident.0054	other		날버섯만 먹었다	src/data_resident.js:100:68
+data_resident.0055	other		굶었다	src/data_resident.js:101:69
+data_resident.0056	other		친구와 같이 싸웠다	src/data_resident.js:102:70
+data_resident.0057	other		친구가 끌려갔다	src/data_resident.js:103:71
+data_resident.0061	other		칭찬받았다	src/data_resident.js:107:75
+data_resident.0063	other		쓰러졌다	src/data_resident.js:109:77;src/mod/resident_pages.js:69:18
+data_resident.0065	other		방이 예쁘다	src/data_resident.js:111:79
+data_resident.0067	other		간식을 받았다	src/data_resident.js:113:81
+data_resident.0069	other		함께 먹었다	src/data_resident.js:115:83
+data_resident.0070	other		수다를 떨었다	src/data_resident.js:116:84
+data_resident.0071	other		친구가 생겼다	src/data_resident.js:117:85
+data_resident.0072	other		다퉜다	src/data_resident.js:118:86
+data_resident.0073	other		화해했다	src/data_resident.js:119:87
+data_resident.0074	other		다쳤다	src/data_resident.js:120:88
+data_resident.0075	other		치료받았다	src/data_resident.js:121:89
+data_resident.0076	other		레벨이 올랐다	src/data_resident.js:122:90
+data_resident.0077	other		진화했다	src/data_resident.js:123:91
+data_resident.0078	other		새 동료가 왔다	src/data_resident.js:124:92
+data_resident.0079	other		동료가 떠났다	src/data_resident.js:125:93
+data_resident.0080	other		한 명도 못 지나갔다	src/data_resident.js:126:94
+data_resident.0081	other		크게 털렸다	src/data_resident.js:127:95
+data_resident.0082	other		마왕님이 다치셨다	src/data_resident.js:128:96
+data_resident.0083	other		마왕님이 즐거워하신다	src/data_resident.js:129:97
+data_resident.0087	other		우리 함정에 뎄다	src/data_resident.js:133:101
+data_resident.0088	other		요구를 들어주셨다	src/data_resident.js:134:102
+data_resident.0089	other		요구를 무시당했다	src/data_resident.js:135:103
+data_resident.0094	other		훈련이 고됐다	src/data_resident.js:140:108
+data_resident.0095	other		북적이는 무리가 불편하다	src/data_resident.js:156:109
+data_resident.0096	other		부서진 설비가 거슬린다	src/data_resident.js:157:110
+data_route.0016	other		{0}장 {1}일째에 열린다	src/data_route.js:72:21
+data_route.0017	other		적 파티는 성향대로 길을 고른다(돌격 = 짧은 길, 신중 = 아는 위험을 피함, 탐욕 = 미끼·보물·어둠, 추적 = 몬스터, 공병 = 뚫는 값까지 넣은 길). 도구를 올리면 바뀔 길이 바로 보인다.	src/data_route.js:76:23
+data_tension.0054	other		이다	src/data_tension.js:97:54
+day_common.0036	other		밀라	src/day_common.js:21:36
+mod_battle.0001	other		끊겼다!	src/mod/battle.js:97:1
+mod_battle_hud.0006	other		{0}쓰러졌다	src/mod/battle_hud.js:136:8
+mod_battle_hud.0030	other		아직 기록이 없다	src/mod/battle_hud.js:302:27;src/mod/info_records.js:144:46;src/mod/info_records.js:179:69
+mod_content_research.0012	other		끝낸 연구 {0} / {1} · 지금 걸 수 있는 것 {2}개 {3}하룻밤에 하나, 다음 아침에 끝난다	src/mod/content_research.js:57:16
+mod_content_research.0019	other		남는 마력을 마석으로. 오늘 밤 거듭할수록 비싸진다	src/mod/content_research.js:77:24;src/ui/screens.js:246:166
+mod_equip.0022	other		{0}의 {1} 칸이 비어 있다	src/mod/equip.js:130:26
+mod_equip.0027	other		{0} 끼고 있다	src/mod/equip.js:161:32
+mod_equip.0029	other		잠겨 있다(분해·자동 장착에서 빠진다)	src/mod/equip.js:164:34
+mod_equip.0030	other		{0} 낄 수 없다 — {1}	src/mod/equip.js:170:35
+mod_equip.0036	other		{0}비어 있다	src/mod/equip.js:218:41
+mod_equip.0049	other		수치가 오르는 장비가 아니다(고유 효과만 있다).	src/mod/equip.js:265:56
+mod_equip.0050	other		장비를 끼지 않았다.	src/mod/equip.js:265:57
+mod_equip.0051	other		(아직 듣지 않는다)	src/mod/equip.js:269:58
+mod_equip.0052	other		 (아직 듣지 않는다)	src/mod/equip.js:279:59;src/mod/equip.js:397:110;src/mod/equip.js:809:174
+mod_equip.0057	other		낀 장비가 없다	src/mod/equip.js:285:63
+mod_equip.0069	other		장비를 누르면 낀다. 고른 장비는 여기서 강화·분해·잠금을 한다.	src/mod/equip.js:320:75
+mod_equip.0070	other		수치 없음 — 고유 효과는 강화로 변하지 않는다	src/mod/equip.js:333:76
+mod_equip.0071	other		최고 강화(+5)에 닿았다	src/mod/equip.js:335:77
+mod_equip.0072	other		분해|철광석 {0}을 얻는다. 강화에 쓴 철광석은 절반 돌려받는다.	src/mod/equip.js:339:78
+mod_equip.0074	other		· {0} 끼고 있다	src/mod/equip.js:341:83
+mod_equip.0087	other		{0} 분해한다.\n철광석 {1}을 얻고 장비는 사라진다.	src/mod/equip.js:354:95
+mod_equip.0090	other		분해한다	src/mod/equip.js:355:99
+mod_equip.0092	other		가방이 가득 찼다. 새로 얻는 장비는 철광석으로 바뀐다 — 분해하거나 창고를 넓히자.	src/mod/equip.js:366:101
+mod_equip.0093	other		가방이 비었다. 정예·승급전에서 얻거나 대장간에서 만든다.	src/mod/equip.js:371:102
+mod_equip.0096	other		이 조건에 맞는 장비가 없다.	src/mod/equip.js:374:105
+mod_equip.0107	other		{0}전리품 두 개를 넘기면 대장장이가 쓸 만한 장비로 골라 낸다. 이 장에서 나올 수 있는 것 가운데 무작위다.{1}장비 1개{2}	src/mod/equip.js:444:117
+mod_equip.0114	other		전리품을 감정하면 여기에 결과가 나온다.	src/mod/equip.js:458:126
+mod_equip.0127	other		캐릭터마다 칸이 정해져 있다	src/mod/equip.js:488:136
+mod_equip.0150	other		장비를 챙기지 못했다	src/mod/equip.js:783:164
+mod_equip.0151	other		{0} 떨군 {1} 챙기지 못했다 — 가방이 가득 차 철광석으로 바뀌었다	src/mod/equip.js:783:165
+mod_equip.0153	other		{0} 떨군 {1} 가방에 넣었다	src/mod/equip.js:785:169
+mod_equip.0157	other		가방이 가득 차 장비 {0}개를 철광석으로 바꿨다.	src/mod/equip.js:812:176
+mod_facility.0001	other		밤에만 할 수 있다	src/mod/facility.js:16:1
+mod_facility.0003	other		시설 방이 아직 없다. 설계 화면(B)에서 빈 터를 눌러 방을 지으면 여기 나타난다.	src/mod/facility.js:47:3
+mod_facility.0009	other		근무표(J)에서 「요리」를 맡은 주민이 주방·양조장에서 대기열대로 만든다. 집사가 화덕·술통 곁에 서서 직접 만들 수도 있다. 시설을 누르면 그 방의 관리 창이 열린다.	src/mod/facility.js:63:11
+mod_facility.0015	other		{0}을 짓거나 고치면 쓸 수 있다.	src/mod/facility.js:88:15
+mod_facility.0017	other		오늘 밤 한도까지 만들었다	src/mod/facility.js:90:17
+mod_facility.0019	other		대기열이 비었다{0}	src/mod/facility.js:90:19
+mod_facility.0020	other		 — 버섯이 남으면 수프를 자동으로 만든다	src/mod/facility.js:90:20
+mod_facility.0021	other		대기열이 비었다	src/mod/facility.js:93:21
+mod_facility.0022	other		맨 앞이다	src/mod/facility.js:100:22
+mod_facility.0025	other		맨 뒤다	src/mod/facility.js:101:24
+mod_facility.0031	other		주방(3장)이나 양조장(5장)을 지으면 만들 요리·술의 순서를 여기서 정한다.	src/mod/facility.js:118:28
+mod_facility.0033	other		{0}이 없다	src/mod/facility.js:144:30
+mod_facility.0035	other		오늘은 이미 바쳤다	src/mod/facility.js:146:32
+mod_facility.0036	other		수프가 없다	src/mod/facility.js:146:33
+mod_facility.0054	other		먹일 대상이 없다	src/mod/facility.js:192:46
+mod_facility.0055	other		아직 만든 요리·술이 없다. 대기열(주방·양조장)에서 만들 것을 올린다.	src/mod/facility.js:200:47
+mod_facility.0056	other		수프는 주민이 배고프면 식탁에서 알아서 먹는다(마왕님 몫 한 그릇은 남긴다). 먹인 요리의 효과는 그날 낮까지 이어진다.	src/mod/facility.js:208:48
+mod_facility.0061	other		장식은 방마다 방 단계 + 2칸까지. 안락함 3 이상이면 그 방을 쓰는 주민이 「방이 예쁘다」(+4), 6 이상이면 +7. 칸을 골라 놓으려면 설계 화면(B)의 「장식」 탭을 쓴다. 약탈꾼이 설비를 부술 때 장식도 하나 부서진다.	src/mod/facility.js:226:53
+mod_facility.0062	other		장식을 놓을 방이 없다.	src/mod/facility.js:228:54
+mod_facility.0064	other		비어 있다	src/mod/facility.js:234:56
+mod_facility.0071	other		제단(8장)을 지으면 시체와 마석을 바쳐 마력을 얻고, 마력으로 가호를 빈다.	src/mod/facility.js:247:63
+mod_facility.0073	other		바친 만큼 마력이 된다	src/mod/facility.js:250:65
+mod_facility.0078	other		올렸다	src/mod/facility.js:266:72
+mod_facility.0090	other		요리·술 쓰기와 대기열 고치기는 밤에만 할 수 있다.	src/mod/facility.js:296:85
+mod_facility.0108	other		치웠다	src/mod/facility.js:504:106
+mod_facility.0109	other		방 안의 빈 바닥 칸에 놓는다	src/mod/facility.js:510:107
+mod_info_records.0022	other		막대를 누르면 그날의 요약이 보인다	src/mod/info_records.js:102:24
+mod_info_records.0030	other		아직 끝낸 낮이 없다. 낮을 하나 끝내면 그날의 기록이 막대로 쌓인다.	src/mod/info_records.js:124:34
+mod_info_records.0049	other		하루 최다 격퇴	src/mod/info_records.js:169:54
+mod_info_records.0060	other		하루 최다 웨이브	src/mod/info_records.js:177:66
+mod_info_records.0064	other		이야기를 따라가면 알게 된다	src/mod/info_records.js:200:74
+mod_info_records.0066	other		게임을 시작하면 기록이 쌓인다	src/mod/info_records.js:210:76
+mod_lower.0005	other		구덩이: 제자리로 기어 올라온다	src/mod/lower.js:233:5
+mod_lower.0006	other		구덩이: 닿는 사다리가 없다 — 제자리로 올라온다	src/mod/lower.js:233:6
+mod_resident.0006	other		수다	src/mod/resident.js:339:7
+mod_resident_pages.0014	other		낮에 나오지 않는다	src/mod/resident_pages.js:64:16
+mod_resident_pages.0017	other		손에 들렸다	src/mod/resident_pages.js:75:20
+mod_resident_pages.0033	other		수다 떠는 중	src/mod/resident_pages.js:102:36
+mod_resident_pages.0036	other		수다 {0}	src/mod/resident_pages.js:136:41
+mod_resident_pages.0095	other		주민이 없다.	src/mod/resident_pages.js:278:105;src/mod/resident_pages.js:309:128
+mod_resident_pages.0117	other		하지 않는다	src/mod/resident_pages.js:304:124
+mod_resident_pages.0123	other		바꾸면 밤 일꾼이 곧 따라 움직인다	src/mod/resident_pages.js:315:132
+mod_resident_pages.0124	other		밤이 되면 이 표대로 움직인다	src/mod/resident_pages.js:315:133
+mod_resident_pages.0132	other		\n(지금은 할 수 없다: {0})	src/mod/resident_pages.js:330:141
+mod_resident_pages.0133	other		큰 숫자{0} 우선순위(3이 먼저, ·은 안 한다){1}작은 숫자·바탕색{2} 그 일의 숙련 0~5{3}흐린 칸: 지금은 할 수 없는 일	src/mod/resident_pages.js:336:142
+mod_resident_pages.0138	other		관계를 맺을 동료가 아직 없다.	src/mod/resident_pages.js:347:147
+mod_resident_pages.0139	other		무리 {0}: {1} ↔ {2} 앙숙이다 — 한 무리에 있는 동안 날마다 기분이 깎인다(설계 화면에서 떼어 놓자)	src/mod/resident_pages.js:369:148
+mod_resident_pages.0144	other		아직 친구도 앙숙도 없다. 같이 싸우고, 같은 일터에서 일하고, 수다를 떨면 가까워진다.	src/mod/resident_pages.js:384:155
+mod_resident_pages.0146	other		아직 친구·앙숙은 아니다	src/mod/resident_pages.js:386:157
+mod_resident_pages.0170	other		바뀐 것이 없다	src/mod/resident_pages.js:564:208
+mod_resident_pages.0174	other		특별한 생각이 없다. 기분은 기본값 {0}이다.	src/mod/resident_pages.js:575:212
+mod_resident_pages.0179	other		요구 {0}일 안에 들어주면 보상, 안 들어주면 화가 난다{1}「{2}」{3}들어주는 법: {4} · 덤: {5}	src/mod/resident_pages.js:591:217
+mod_resident_pages.0186	other		· {0}로 더 빨리 낫는다	src/mod/resident_pages.js:603:223
+mod_resident_pages.0187	other		 · 잠을 자면 하루씩 낫는다(의무실이 있으면 더 빠르다)	src/mod/resident_pages.js:603:224
+mod_resident_pages.0189	other		밤에 곁에서 쓰다듬는다	src/mod/resident_pages.js:620:226;src/mod/resident_pages.js:901:418
+mod_resident_pages.0190	other		오늘 밤은 이미 쓰다듬었다	src/mod/resident_pages.js:620:227;src/mod/resident_pages.js:901:419
+mod_resident_pages.0204	other		능력치 {0}기본 → 지금(올리고 내린 이유는 위에 올리면 보인다){1}	src/mod/resident_pages.js:640:246
+mod_resident_pages.0223	other		일 숙련 {0}하면 오른다 · 숙련 1마다 그 일 +12%	src/mod/resident_pages.js:649:267
+mod_resident_pages.0230	other		근무표 {0}눌러서 바꾼다(오른쪽 클릭은 거꾸로)	src/mod/resident_pages.js:661:274
+mod_resident_pages.0239	other		이 종은 아직 스킬이 없다.	src/mod/resident_pages.js:685:283
+mod_resident_pages.0243	other		아직 가까워진 동료가 없다. 같이 싸우고, 같은 일터에서 일하고, 수다를 떨면 친해진다.	src/mod/resident_pages.js:696:287
+mod_resident_pages.0249	other		아직 적을 일이 없다.	src/mod/resident_pages.js:710:298
+mod_resident_pages.0254	other		낮에는 멈춘 채로 보기만 한다(Y-28)	src/mod/resident_pages.js:727:303;src/mod/resident_pages.js:816:370
+mod_resident_pages.0255	other		밤에는 곁에서 E로 쓰다듬는다	src/mod/resident_pages.js:727:304
+mod_resident_pages.0263	other		기술 {0}낮 조작{1}마법 탄{2}가까운 적에게 저절로 나간다. 연구로 강해지고 장비로 사거리가 는다.{3} 충격파 (Q){4}둘레의 적을 밀친다. 쿨타임 {5}초.{6} 대시 (Shift){7}짧게 달린다. 쿨타임 {8}초.{9} 손{10}몬스터를 집어 다른 곳에 놓는다. 충전 {11}칸.	src/mod/resident_pages.js:743:319
+mod_resident_pages.0267	other		마왕님의 기분 {0}기분이 {1} 아래로 떨어지면 방을 나와 돌아다닌다{2}모험가가 안 쪽에 있는 동안 기분이 떨어진다. 길이 길수록 오래 걸리고 기분도 더 깎인다. 떨어지기 전에 모험가를 막자.{3}오늘의 변덕{4}기술{5} 집어 올리기{6}낮에 마왕님도 손으로 집어 옥좌로 옮길 수 있다.	src/mod/resident_pages.js:771:337
+mod_resident_pages.0269	other		오늘은 별다른 요구가 없다.	src/mod/resident_pages.js:772:339
+mod_resident_pages.0271	other		함정을 들춰 멈추게 만든다. 들춰진 함정은 한 번 더 쓰기 어려우니 장치와 몬스터를 길목에 겹쳐 두자. 미끼·보물로 길을 꺾을 수 있고, 가짜 표지에는 속지 않는다.	src/mod/resident_pages.js:783:342
+mod_resident_pages.0272	other		무거워 덜 밀리고 정면 화살을 막는다. 옆·뒤에서 맞추거나 구덩이·바닥 함정으로 처리하자. 이정표(가짜 표지)에는 속는다.	src/mod/resident_pages.js:784:343
+mod_resident_pages.0273	other		같은 파티의 동료를 치료하고 쓰러진 동료를 일으킨다. 파티를 갈라 따로 막거나, 먼저 성직자부터 쓰러뜨리자.	src/mod/resident_pages.js:785:344
+mod_resident_pages.0274	other		멀리서 보이는 장치를 부수고 뭉친 무리에 광역 마법을 쓴다. 바닥 함정은 못 부수니 바닥 함정 위주로 짜고, 몬스터를 흩어 세우자.	src/mod/resident_pages.js:786:345
+mod_resident_pages.0275	other		칸막이·장치를 부수고 안 판 바위도 뚫어 지름길을 낸다. 고정 배치가 깎이니 몬스터 무리로 길목을 지키자. 잠긴 문도 1초면 연다.	src/mod/resident_pages.js:787:346
+mod_resident_pages.0276	other		멀리서 몬스터를 쏘고 물러난다. 사거리 밖의 함정으로 막거나 빠른 몬스터(척후·그림자)로 붙잡자.	src/mod/resident_pages.js:788:347
+mod_resident_pages.0277	other		휘둘러 여럿을 벤다. 덜 밀리니 몬스터를 흩어 세우고, 연쇄 함정으로 몰아붙이자.	src/mod/resident_pages.js:789:348
+mod_resident_pages.0278	other		걸린 상태가 없다.	src/mod/resident_pages.js:802:354
+mod_resident_pages.0282	other		기술 {0}예고가 뜨면 비켜 서자{1}	src/mod/resident_pages.js:810:359
+mod_resident_pages.0284	other		쓰는 기술이 없다.	src/mod/resident_pages.js:810:361
+mod_resident_pages.0291	other		요리를 먹인다	src/mod/resident_pages.js:843:375
+mod_resident_pages.0292	other		월급을 2G 올려 준다(영구)	src/mod/resident_pages.js:843:376
+mod_resident_pages.0293	other		오늘 밤 휴가를 준다	src/mod/resident_pages.js:843:377;src/mod/resident_pages.js:900:414
+mod_resident_pages.0294	other		돈이면 더 좋고요.	src/mod/resident_pages.js:850:378
+mod_resident_pages.0295	other		…말 안 해도 알겠죠?	src/mod/resident_pages.js:850:379
+mod_resident_pages.0296	other		계속 생각났어요, 정말로!	src/mod/resident_pages.js:850:380

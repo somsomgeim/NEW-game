@@ -1,0 +1,185 @@
+id	file	line	reason	text
+src/core/hooks.js:87:1	src/core/hooks.js	87	개발용(core 훅 메시지)	addPanel(${name}): html 함수가 없다
+src/core/hooks.js:111:2	src/core/hooks.js	111	개발용(core 훅 메시지)	addWidget: id와 html 함수가 있어야 한다
+src/core/hooks.js:225:3	src/core/hooks.js	225	개발용(core 훅 메시지)	addKey: id와 key가 있어야 한다
+src/data_events.js:235:213	src/data_events.js	235	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	박쥐 떼
+src/data_events.js:235:214	src/data_events.js	235	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	박쥐 몬스터와 「터를 어두운 터로 고정」이 없다(몰이 도구의 횃불은 매일 사용자가 켜고 끈다)
+src/data_events.js:236:215	src/data_events.js	236	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	지하수
+src/data_events.js:236:216	src/data_events.js	236	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	낮 시뮬의 터별 끈끈이·불 규칙(지속 2배·불 절반)과 「일꾼 둘의 밤 일」 점유가 연결되지 않았다
+src/data_events.js:237:217	src/data_events.js	237	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	그람몬의 잔소리
+src/data_events.js:237:218	src/data_events.js	237	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	함정 옮기기는 이미 무료라 보상이 없고, 「다음 낮 마왕님 배회 +10%」를 켤 자리가 없다
+src/data_events.js:238:219	src/data_events.js	238	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	정찰병의 지도
+src/data_events.js:238:220	src/data_events.js	238	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	「내일 신중 파티 하나가 반대 길로」를 정할 자리가 몰이 시스템(sys/route.js)에 없다
+src/data_events.js:239:221	src/data_events.js	239	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	포로의 제안
+src/data_events.js:239:222	src/data_events.js	239	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	「사흘 동안 ??? 웨이브가 보인다」를 보여 줄 타임라인 쪽이 아직 없다
+src/data_events.js:240:223	src/data_events.js	240	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	니나의 가게
+src/data_events.js:240:224	src/data_events.js	240	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	7장 이후 내용이고 전설 재료·「왕의 인장」 장비가 없다(왕의 인장은 장비 표에서 꺼져 있다)
+src/data_events.js:241:225	src/data_events.js	241	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	단골 3인조의 길 잃기
+src/data_events.js:241:226	src/data_events.js	241	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	「또 왔다!」 의뢰 수확 +30%를 의뢰 시스템에 꽂을 자리가 없다
+src/data_events.js:242:227	src/data_events.js	242	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	사천왕의 흔적
+src/data_events.js:242:228	src/data_events.js	242	개발 메모(EVENT_DESIGN_ONLY, 화면에 안 나옴)	표에서 선택 설계(결투 방·시즈카·브론가르·미라주)로 정해 둔 사건이다
+src/data_items.js:217:205	src/data_items.js	217	개발자 오류 메시지(throw·console)	장비 표가 55개가 아니다: ${Object.keys(ITEMS).length}
+src/labs.js:24:1	src/labs.js	24	개발용 실험 장면(?lab)	함정
+src/labs.js:43:2	src/labs.js	43	개발용 실험 장면(?lab)	실험 장면: ${type} (${x},${y}) 를 놓지 못했다 — ${S.canPlaceTrap(s, type, x, y, dir || 0, true).why}
+src/labs.js:114:3	src/labs.js	114	개발용 실험 장면(?lab)	배치: ${v}
+src/labs.js:137:4	src/labs.js	137	개발용 실험 장면(?lab)	방향을 거꾸로 둔 판
+src/labs.js:137:5	src/labs.js	137	개발용 실험 장면(?lab)	방향을 맞춘 판
+src/labs.js:152:6	src/labs.js	152	개발용 실험 장면(?lab)	넷을 한 무리로
+src/labs.js:152:7	src/labs.js	152	개발용 실험 장면(?lab)	넷을 네 곳에
+src/labs.js:207:8	src/labs.js	207	개발용 실험 장면(?lab)	${ch + 1}장 침공
+src/labs.js:234:9	src/labs.js	234	개발용 실험 장면(?lab)	스킬 끔(평타만)
+src/labs.js:234:10	src/labs.js	234	개발용 실험 장면(?lab)	스킬 켬
+src/labs.js:254:11	src/labs.js	254	개발용 실험 장면(?lab)	같은 여섯을 방에 흩어 놓음(시너지 안 섬)
+src/labs.js:254:12	src/labs.js	254	개발용 실험 장면(?lab)	한 덩어리, 시너지 끔
+src/labs.js:254:13	src/labs.js	254	개발용 실험 장면(?lab)	한 덩어리, 시너지 섬
+src/labs.js:265:14	src/labs.js	265	개발용 실험 장면(?lab)	실험 장면 배치 문제: 
+src/labs_k1.js:40:1	src/labs_k1.js	40	개발용 실험 장면(?lab)	실험 장면: ${type} (${x},${y}) 를 놓지 못했다 — ${S.canPlaceTrap(s, type, x, y, dir || 0, true).why}
+src/labs_k1.js:61:2	src/labs_k1.js	61	개발용 실험 장면(?lab)	용수철 판 → 구덩이(덩크)
+src/labs_k1.js:62:3	src/labs_k1.js	62	개발용 실험 장면(?lab)	올가미 → 화살(매달아 쏘기)
+src/labs_k1.js:63:4	src/labs_k1.js	63	개발용 실험 장면(?lab)	독침 발사대(방패 무시·치유 절반)
+src/labs_k1.js:64:5	src/labs_k1.js	64	개발용 실험 장면(?lab)	끈끈이 → 전기 룬(찌릿 끈끈이)
+src/labs_k1.js:65:6	src/labs_k1.js	65	개발용 실험 장면(?lab)	레버 창살(집사가 E로 당긴다)
+src/labs_k1.js:66:7	src/labs_k1.js	66	개발용 실험 장면(?lab)	경보 종(무리를 부른다)
+src/labs_k1.js:67:8	src/labs_k1.js	67	개발용 실험 장면(?lab)	낙석(돌무더기가 길을 막는다)
+src/labs_k1.js:68:9	src/labs_k1.js	68	개발용 실험 장면(?lab)	회전 칼날 + 미는 판(갈아 넣기)
+src/labs_k1.js:69:10	src/labs_k1.js	69	개발용 실험 장면(?lab)	마력 포탑(마력 1/발)
+src/labs_k1.js:70:11	src/labs_k1.js	70	개발용 실험 장면(?lab)	저주 룬 → 화염(저주 화형)
+src/labs_k1.js:71:12	src/labs_k1.js	71	개발용 실험 장면(?lab)	봉인 룬(성직자·도적을 막는다)
+src/labs_k1.js:72:13	src/labs_k1.js	72	개발용 실험 장면(?lab)	전이 문 → 구덩이(택배)
+src/labs_lower.js:24:1	src/labs_lower.js	24	개발용 실험 장면(?lab)	함정
+src/labs_lower.js:38:2	src/labs_lower.js	38	개발용 실험 장면(?lab)	실험 장면: ${type} (${x},${y}) 를 놓지 못했다 — ${S.canPlaceTrap(s, type, x, y, dir || 0, true).why}
+src/labs_lower.js:72:3	src/labs_lower.js	72	개발용 실험 장면(?lab)	실험 장면: 옥좌 곁 사다리를 놓지 못했다 — 
+src/labs_lower.js:87:4	src/labs_lower.js	87	개발용 실험 장면(?lab)	실험 장면: 아랫길 경비를 세우지 못했다
+src/labs_lower.js:91:5	src/labs_lower.js	91	개발용 실험 장면(?lab)	실험 장면: 아랫길 ${t} (${x},${y}) 를 놓지 못했다 — ${L.canPlaceLowTrap(s, t, x, y).why}
+src/labs_lower.js:96:6	src/labs_lower.js	96	개발용 실험 장면(?lab)	사다리는 현관 옆 하나
+src/labs_lower.js:96:7	src/labs_lower.js	96	개발용 실험 장면(?lab)	옥좌 곁에 사다리를 더 둠
+src/labs_lower.js:96:8	src/labs_lower.js	96	개발용 실험 장면(?lab)	구덩이만(제자리로 올라옴)
+src/labs_lower.js:96:9	src/labs_lower.js	96	개발용 실험 장면(?lab)	현관 옆 아랫길에 경비·함정
+src/labs_route.js:22:1	src/labs_route.js	22	개발용 실험 장면(?lab)	함정
+src/labs_route.js:39:2	src/labs_route.js	39	개발용 실험 장면(?lab)	실험 장면: ${type} (${x},${y}) 를 놓지 못했다 — ${S.canPlaceTrap(s, type, x, y, dir || 0, true).why}
+src/labs_route.js:156:3	src/labs_route.js	156	개발용 실험 장면(?lab)	한 줄
+src/labs_route.js:156:4	src/labs_route.js	156	개발용 실험 장면(?lab)	갈림
+src/labs_route.js:156:5	src/labs_route.js	156	개발용 실험 장면(?lab)	순환
+src/labs_route.js:156:6	src/labs_route.js	156	개발용 실험 장면(?lab)	방패 파티
+src/labs_route.js:156:7	src/labs_route.js	156	개발용 실험 장면(?lab)	도적 러시
+src/labs_route.js:156:8	src/labs_route.js	156	개발용 실험 장면(?lab)	과밀
+src/labs_route.js:196:9	src/labs_route.js	196	개발용 실험 장면(?lab)	몰이: ${t}
+src/labs_route.js:225:10	src/labs_route.js	225	개발용 실험 장면(?lab)	입구 둘: ${v === 'line' ? '정문 쪽 한 줄' : '순환(가운데 무리)'}
+src/labs_route.js:225:11	src/labs_route.js	225	개발용 실험 장면(?lab)	정문 쪽 한 줄
+src/labs_route.js:225:12	src/labs_route.js	225	개발용 실험 장면(?lab)	순환(가운데 무리)
+src/main.js:3152:333	src/main.js	3152	개발용(__perf 측정·?dev 진입)	복원
+src/sys/equip.js:296:32	src/sys/equip.js	296	개발자 오류 메시지(throw·console)	addItem: 없는 장비 — ${baseId}
+src/sys/registry.js:18:1	src/sys/registry.js	18	개발용 훅 설명(sys/registry.js)	state.js newGame — 시작 방·몬스터를 다 놓은 뒤, 첫 rollNight 직전. (s)
+src/sys/registry.js:19:2	src/sys/registry.js	19	개발용 훅 설명(sys/registry.js)	sys/saves.js unpackRecord — 저장을 읽어 버전 변환을 마친 직후. (s)
+src/sys/registry.js:20:3	src/sys/registry.js	20	개발용 훅 설명(sys/registry.js)	state.js addMonster 끝 — 부른 쪽이 lv·hired·cls를 고치기 전이다. (s, m)
+src/sys/registry.js:21:4	src/sys/registry.js	21	개발용 훅 설명(sys/registry.js)	state.js monStats — 돌려주기 직전, st = {hp, dmg, speed, tired}를 고친다. (s, m, st)
+src/sys/registry.js:22:5	src/sys/registry.js	22	개발용 훅 설명(sys/registry.js)	state.js rollNight 끝. (s)
+src/sys/registry.js:23:6	src/sys/registry.js	23	개발용 훅 설명(sys/registry.js)	flow.js makeWaves — 돌려주기 직전, out = {waves, info}를 고친다(시각순 정렬은 뒤에 다시 한다). (s, out)
+src/sys/registry.js:24:7	src/sys/registry.js	24	개발용 훅 설명(sys/registry.js)	flow.js settleDay — 날짜를 넘긴 뒤 rollNight 직전. (s, sim, info, out)
+src/sys/registry.js:25:8	src/sys/registry.js	25	개발용 훅 설명(sys/registry.js)	flow.js sleep 끝 — news에 {kind, text}를 넣으면 아침 화면에 뜬다. (s, night, news)
+src/sys/registry.js:26:9	src/sys/registry.js	26	개발용 훅 설명(sys/registry.js)	day.js DaySim 생성자 끝(유닛·무리가 다 선 뒤). (sim)
+src/sys/registry.js:27:10	src/sys/registry.js	27	개발용 훅 설명(sys/registry.js)	day.js add 끝 — side·kind·mtype·cls·hp만 정해진 때다. (sim, u)
+src/sys/registry.js:28:11	src/sys/registry.js	28	개발용 훅 설명(sys/registry.js)	day.js spawn 끝 — 모험가의 목표·레벨·기술이 다 정해진 뒤, 'spawn' 사건 직전. (sim, u, w)
+src/sys/registry.js:29:12	src/sys/registry.js	29	개발용 훅 설명(sys/registry.js)	day.js tick — 유닛 갱신 뒤, 함정 갱신 전. (sim)
+src/sys/registry.js:30:13	src/sys/registry.js	30	개발용 훅 설명(sys/registry.js)	day.js finish — 낮 결과를 s에 되쓴 뒤. (sim, result)
+src/sys/registry.js:31:14	src/sys/registry.js	31	개발용 훅 설명(sys/registry.js)	day.js defeat 끝 — 축복으로 되살아났으면 u.hp > 0이다. (sim, u, src)
+src/sys/registry.js:32:15	src/sys/registry.js	32	개발용 훅 설명(sys/registry.js)	day.js damage — 최종 피해를 정하기 직전, 배율을 돌려준다(reduce). (mul, sim, u, info, amount)
+src/sys/registry.js:33:16	src/sys/registry.js	33	개발용 훅 설명(sys/registry.js)	day.js damage — 체력이 깎인 직후, 쓰러짐 처리 전(amt = 실제로 깎은 값). (sim, u, amt, info)
+src/sys/registry.js:34:17	src/sys/registry.js	34	개발용 훅 설명(sys/registry.js)	day.js updateAtk — 공격 한 번의 주기(초)를 정하는 자리, 값을 돌려준다(reduce). (cd, sim, u)
+src/sys/registry.js:35:18	src/sys/registry.js	35	개발용 훅 설명(sys/registry.js)	day.js updateAtk — 몬스터 평타가 모험가에게 맞은 직후(느려짐·독을 건 뒤). (sim, u, t, dmg)
+src/sys/registry.js:36:19	src/sys/registry.js	36	개발용 훅 설명(sys/registry.js)	night.js NightSim 생성자 끝. (night)
+src/sys/registry.js:37:20	src/sys/registry.js	37	개발용 훅 설명(sys/registry.js)	night.js tick(dt = 1/60)과 finish의 빨리 감기(dt = 0.25, fast = true). (night, dt, fast)
+src/sys/registry.js:38:21	src/sys/registry.js	38	개발용 훅 설명(sys/registry.js)	night.js finish 끝 — 등짐을 창고에 넣은 뒤. (night)
+src/sys/registry.js:48:22	src/sys/registry.js	48	개발용 훅 설명(sys/registry.js)	addSystem: id가 없다
+src/sys/registry.js:51:23	src/sys/registry.js	51	개발용 훅 설명(sys/registry.js)	addSystem: 같은 id가 이미 있다 — ${def.id}
+src/sys/registry.js:55:24	src/sys/registry.js	55	개발용 훅 설명(sys/registry.js)	addSystem(${def.id}): 모르는 훅 이름 — ${k}
+src/sys/registry.js:70:25	src/sys/registry.js	70	개발용 훅 설명(sys/registry.js)	시스템 표가 준비되지 않았다(${hook}) — 진입점에서 src/sys/index.js를 import 해야 한다
+src/sys/registry.js:75:26	src/sys/registry.js	75	개발용 훅 설명(sys/registry.js)	모르는 훅 이름 — ${hook}
+src/ui/demo.html:5:1	src/ui/demo.html	5	demo.html(UI 부품 견본, 게임 화면 아님)	UI 틀 견본 — 마왕성 키우기
+src/ui/demo.html:28:2	src/ui/demo.html	28	demo.html(UI 부품 견본, 게임 화면 아님)	자원
+src/ui/demo.html:29:3	src/ui/demo.html	29	demo.html(UI 부품 견본, 게임 화면 아님)	일
+src/ui/demo.html:30:4	src/ui/demo.html	30	demo.html(UI 부품 견본, 게임 화면 아님)	상태
+src/ui/demo.html:31:5	src/ui/demo.html	31	demo.html(UI 부품 견본, 게임 화면 아님)	모험가 직업
+src/ui/demo.html:32:6	src/ui/demo.html	32	demo.html(UI 부품 견본, 게임 화면 아님)	목적·성향
+src/ui/demo.html:33:7	src/ui/demo.html	33	demo.html(UI 부품 견본, 게임 화면 아님)	함정·장치
+src/ui/demo.html:34:8	src/ui/demo.html	34	demo.html(UI 부품 견본, 게임 화면 아님)	몰이 도구
+src/ui/demo.html:35:9	src/ui/demo.html	35	demo.html(UI 부품 견본, 게임 화면 아님)	방
+src/ui/demo.html:36:10	src/ui/demo.html	36	demo.html(UI 부품 견본, 게임 화면 아님)	장비 칸
+src/ui/demo.html:52:11	src/ui/demo.html	52	demo.html(UI 부품 견본, 게임 화면 아님)	<h3>UI 글리프·별칭 ${rest.length}</h3>
+src/ui/demo.html:56:12	src/ui/demo.html	56	demo.html(UI 부품 견본, 게임 화면 아님)	</div><p class="dim">전부 ${K.ICON_NAMES.length}개</p>
+src/ui/demo.html:58:13	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	주 버튼
+src/ui/demo.html:58:14	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	보조
+src/ui/demo.html:58:15	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	위험
+src/ui/demo.html:58:16	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	정말 지울까요?\n되돌릴 수 없습니다.
+src/ui/demo.html:58:17	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	유령
+src/ui/demo.html:58:18	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	켜짐
+src/ui/demo.html:58:19	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	못 누름
+src/ui/demo.html:58:20	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	고용|몬스터를 데려온다
+src/ui/demo.html:58:21	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	골드가 모자란다
+src/ui/demo.html:58:22	src/ui/demo.html	58	demo.html(UI 부품 견본, 게임 화면 아님)	알림
+src/ui/demo.html:59:23	src/ui/demo.html	59	demo.html(UI 부품 견본, 게임 화면 아님)	작게
+src/ui/demo.html:59:24	src/ui/demo.html	59	demo.html(UI 부품 견본, 게임 화면 아님)	작은 주 버튼
+src/ui/demo.html:59:25	src/ui/demo.html	59	demo.html(UI 부품 견본, 게임 화면 아님)	보통
+src/ui/demo.html:59:26	src/ui/demo.html	59	demo.html(UI 부품 견본, 게임 화면 아님)	크게
+src/ui/demo.html:60:27	src/ui/demo.html	60	demo.html(UI 부품 견본, 게임 화면 아님)	위험
+src/ui/demo.html:61:28	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	<div class="flow">${K.badge('기본')}${K.badge('좋음', 'good', 'check')}${K.badge('주의', 'warn', 'warn')}${K.badge('나쁨', 'bad')}${K.badge('정보', 'info')}${K.badge('강조', 'acc')}${K.badge('일반', 'rk1')}${K.badge('고급', 'rk2')}${K.badge('희귀', 'rk3')}${K.badge('전설', 'rk4')}</div>\n    <div class="flow" style="ma
+src/ui/demo.html:61:29	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	기본
+src/ui/demo.html:61:30	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	좋음
+src/ui/demo.html:61:31	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	주의
+src/ui/demo.html:61:32	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	나쁨
+src/ui/demo.html:61:33	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	정보
+src/ui/demo.html:61:34	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	강조
+src/ui/demo.html:61:35	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	일반
+src/ui/demo.html:61:36	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	고급
+src/ui/demo.html:61:37	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	희귀
+src/ui/demo.html:61:38	src/ui/demo.html	61	demo.html(UI 부품 견본, 게임 화면 아님)	전설
+src/ui/demo.html:64:39	src/ui/demo.html	64	demo.html(UI 부품 견본, 게임 화면 아님)	<table class="tbl"><thead><tr><th>이름</th><th>종</th><th class="num asc">레벨</th><th>일</th><th class="num">피로</th></tr></thead><tbody>\n    <tr data-act="x"><td>${K.icon('monster', 20)} 깨비</td><td>슬라임</td><td class="num">3</td><td>${K.badge('지키기', 'info', 'job-guard')}</td><td class="num">12</td></tr>\
+src/ui/demo.html:65:40	src/ui/demo.html	65	demo.html(UI 부품 견본, 게임 화면 아님)	지키기
+src/ui/demo.html:66:41	src/ui/demo.html	66	demo.html(UI 부품 견본, 게임 화면 아님)	캐기
+src/ui/demo.html:67:42	src/ui/demo.html	67	demo.html(UI 부품 견본, 게임 화면 아님)	쉬기
+src/ui/demo.html:68:43	src/ui/demo.html	68	demo.html(UI 부품 견본, 게임 화면 아님)	<div class="cards">\n    <div class="card"><div class="head">${K.tile('trap-spike')}<div class="grow"><h4>가시 바닥 ${K.badge('Lv2', 'acc')}</h4><small>바닥 함정 · 하루 8번</small></div></div>밟으면 솟는다. 밀려 들어오면 2배.<div class="foot">${K.cost({ ore: 5 }, { ore: 9 })}${K.btn('강화', 'x', null, { kind: 'pri', size: 's
+src/ui/demo.html:69:44	src/ui/demo.html	69	demo.html(UI 부품 견본, 게임 화면 아님)	강화
+src/ui/demo.html:70:45	src/ui/demo.html	70	demo.html(UI 부품 견본, 게임 화면 아님)	완료
+src/ui/demo.html:72:46	src/ui/demo.html	72	demo.html(UI 부품 견본, 게임 화면 아님)	<div class="flow"><input type="range" min="0" max="100" value="60"><label class="chk"><input type="checkbox" checked><i></i>화면 흔들림</label><label class="chk"><input type="checkbox"><i></i>자동 멈춤</label><select><option>보통</option><option>어려움</option></select></div>
+src/ui/demo.html:74:47	src/ui/demo.html	74	demo.html(UI 부품 견본, 게임 화면 아님)	부품 견본
+src/ui/demo.html:74:48	src/ui/demo.html	74	demo.html(UI 부품 견본, 게임 화면 아님)	창 · 탭 · 버튼 · 막대 · 배지
+src/ui/demo.html:76:49	src/ui/demo.html	76	demo.html(UI 부품 견본, 게임 화면 아님)	탭 하나
+src/ui/demo.html:76:50	src/ui/demo.html	76	demo.html(UI 부품 견본, 게임 화면 아님)	탭 둘
+src/ui/demo.html:76:51	src/ui/demo.html	76	demo.html(UI 부품 견본, 게임 화면 아님)	탭 셋
+src/ui/demo.html:77:52	src/ui/demo.html	77	demo.html(UI 부품 견본, 게임 화면 아님)	버튼
+src/ui/demo.html:77:53	src/ui/demo.html	77	demo.html(UI 부품 견본, 게임 화면 아님)	주 버튼은 한 화면에 하나
+src/ui/demo.html:77:54	src/ui/demo.html	77	demo.html(UI 부품 견본, 게임 화면 아님)	배지·자원·딱지
+src/ui/demo.html:77:55	src/ui/demo.html	77	demo.html(UI 부품 견본, 게임 화면 아님)	입력
+src/ui/demo.html:77:56	src/ui/demo.html	77	demo.html(UI 부품 견본, 게임 화면 아님)	카드
+src/ui/demo.html:78:57	src/ui/demo.html	78	demo.html(UI 부품 견본, 게임 화면 아님)	아래 줄 왼쪽에는 한 줄 안내를 둔다.
+src/ui/demo.html:79:58	src/ui/demo.html	79	demo.html(UI 부품 견본, 게임 화면 아님)	뒤로
+src/ui/demo.html:79:59	src/ui/demo.html	79	demo.html(UI 부품 견본, 게임 화면 아님)	확인
+src/ui/demo.html:82:60	src/ui/demo.html	82	demo.html(UI 부품 견본, 게임 화면 아님)	표와 수치
+src/ui/demo.html:83:61	src/ui/demo.html	83	demo.html(UI 부품 견본, 게임 화면 아님)	막대
+src/ui/demo.html:83:62	src/ui/demo.html	83	demo.html(UI 부품 견본, 게임 화면 아님)	큰 숫자 칸
+src/ui/demo.html:83:63	src/ui/demo.html	83	demo.html(UI 부품 견본, 게임 화면 아님)	쓰러뜨림
+src/ui/demo.html:83:64	src/ui/demo.html	83	demo.html(UI 부품 견본, 게임 화면 아님)	최고 연쇄
+src/ui/demo.html:83:65	src/ui/demo.html	83	demo.html(UI 부품 견본, 게임 화면 아님)	단
+src/ui/demo.html:83:66	src/ui/demo.html	83	demo.html(UI 부품 견본, 게임 화면 아님)	수확
+src/ui/demo.html:84:67	src/ui/demo.html	84	demo.html(UI 부품 견본, 게임 화면 아님)	능력치 줄
+src/ui/demo.html:84:68	src/ui/demo.html	84	demo.html(UI 부품 견본, 게임 화면 아님)	체력
+src/ui/demo.html:84:69	src/ui/demo.html	84	demo.html(UI 부품 견본, 게임 화면 아님)	공격
+src/ui/demo.html:84:70	src/ui/demo.html	84	demo.html(UI 부품 견본, 게임 화면 아님)	속도
+src/ui/demo.html:84:71	src/ui/demo.html	84	demo.html(UI 부품 견본, 게임 화면 아님)	포로가 없다. 세뇌실 바닥 위에서 쓰러뜨리면 잡힌다.
+src/ui/demo.html:84:72	src/ui/demo.html	84	demo.html(UI 부품 견본, 게임 화면 아님)	표
+src/ui/demo.html:84:73	src/ui/demo.html	84	demo.html(UI 부품 견본, 게임 화면 아님)	머리 고정 · 줄 무늬 · 고른 줄
+src/ui/demo.html:87:74	src/ui/demo.html	87	demo.html(UI 부품 견본, 게임 화면 아님)	<div class="tip-t">${K.icon('trap-spike', 18)}등록한 툴팁</div><div class="tip-b">키: ${K.esc(key)}</div>
+src/mod/info_tutor.js:453:80	src/mod/info_tutor.js	453	템플릿 행(src/mod/info_tutor.js:453:81) 안의 조각	장치
+src/mod/info_tutor.js:454:82	src/mod/info_tutor.js	454	템플릿 행(src/mod/info_tutor.js:454:83) 안의 조각	구덩이
+src/mod/resident_pages.js:1007:478	src/mod/resident_pages.js	1007	템플릿 행(src/mod/resident_pages.js:1007:476) 안의 조각	탄생
+src/mod/settings.js:122:15	src/mod/settings.js	122	템플릿 행(src/mod/settings.js:122:14) 안의 조각	취소
+src/mod/settings.js:139:39	src/mod/settings.js	139	템플릿 행(src/mod/settings.js:139:38) 안의 조각	화면
+src/mod/tension.js:133:13	src/mod/tension.js	133	템플릿 행(src/mod/tension.js:133:12) 안의 조각	다음 무리 일찍 부르기|지금 부르면 그 무리의 수확이 +${pct}%(남은 ${Math.ceil(secs)}초 × 1%, 최대 +30%). 대신 숨 돌릴 틈이 줄어든다.
+src/mod/tension_pages.js:103:18	src/mod/tension_pages.js	103	템플릿 행(src/mod/tension_pages.js:103:17) 안의 조각	${gateName(g.gate)}에서 오는 길|${g.why}
+src/ui/screens.js:269:183	src/ui/screens.js	269	템플릿 행(src/ui/screens.js:268:182) 안의 조각	하루 월급
+src/ui/screens.js:269:184	src/ui/screens.js	269	템플릿 행(src/ui/screens.js:268:182) 안의 조각	월급을 받지 않는다
+src/ui/screens.js:272:190	src/ui/screens.js	272	템플릿 행(src/ui/screens.js:268:182) 안의 조각	버릇: ${QUIRKS[m.quirk].name}|${QUIRKS[m.quirk].desc}
+src/ui/screens.js:344:231	src/ui/screens.js	344	템플릿 행(src/ui/screens.js:344:230) 안의 조각	탄생
+src/ui/screens.js:349:234	src/ui/screens.js	349	템플릿 행(src/ui/screens.js:349:232) 안의 조각	탄생
+src/ui/screens.js:499:309	src/ui/screens.js	499	템플릿 행(src/ui/screens.js:492:302) 안의 조각	산다
+src/ui/screens.js:685:404	src/ui/screens.js	685	템플릿 행(src/ui/screens.js:683:398) 안의 조각	단

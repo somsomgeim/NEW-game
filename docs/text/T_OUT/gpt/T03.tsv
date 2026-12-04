@@ -1,0 +1,431 @@
+b.mon.imp.grabbed.1	불씨는 끄고 탈게!
+b.mon.imp.grabbed.2	뿔 잡으면 간지러워!
+b.mon.imp.grabbed.3	키히, 위가 더 잘 보여!
+b.mon.imp.grabbed.4	손바닥에 불 안 붙일게!
+b.mon.imp.grabbed.5	어디로 날 던질 거야?
+b.mon.imp.drop_work.1	아궁이부터 볼까?
+b.mon.imp.drop_work.2	불 조절은 내게 맡겨!
+b.mon.imp.drop_work.3	요리할 땐 얌전히 할게
+b.mon.imp.drop_fight.1	저 발밑에 붙일게!
+b.mon.imp.drop_fight.2	불 피울 자리가 딱이네!
+b.mon.imp.drop_fight.3	키히, 이쪽으로 와 봐!
+b.mon.imp.drop_fight.4	멀리서도 데워 줄게!
+b.mon.imp.knocked.1	불씨가 튀잖아!
+b.mon.imp.knocked.2	으앗, 뒤로 날았네!
+b.mon.imp.knocked.3	밀면 조준이 틀어져!
+b.mon.imp.idle.1	불꽃 모양 구경할래?
+b.mon.imp.idle.2	아궁이는 잘 타나?
+b.mon.imp.idle.3	손끝이 근질근질해!
+b.mon.imp.idle.4	키히, 놀아 줄 사람?
+b.mon.imp.hungry.1	요리는 했는데 배고파!
+b.mon.imp.hungry.2	한입 먹고 불 볼게!
+b.mon.imp.hungry.3	속에서 꼬르륵 타네!
+b.mon.imp.tired.1	눈에 불꽃이 아른거려
+b.mon.imp.tired.2	뿔까지 축 처졌어
+b.mon.imp.tired.3	손 좀 쉬게 해 줘
+b.mon.imp.levelup.1	불 조절이 더 잘돼!
+b.mon.imp.levelup.2	손끝에 힘이 붙었네!
+b.mon.imp.down.1	불씨부터 꺼 줘…
+b.mon.imp.down.2	으아, 내가 넘어졌네…
+b.mon.imp.down.3	더는 못 쏘겠어…
+b.mon.imp.revive.1	키히, 또 불 켤게!
+b.mon.imp.revive.2	뿔 세우고 일어났다!
+b.mon.imp.win.1	다들 불을 못 피했네!
+b.mon.imp.win.2	길을 따끈하게 막았지!
+b.mon.imp.win.3	이제 아궁이로 돌아갈까?
+b.mon.imp.nightfall.1	밤엔 불도 잘 보이네!
+b.mon.imp.nightfall.2	해 졌으니 더 잘 쏠게!
+b.mon.imp.dawn.1	햇빛에 손이 느려져
+b.mon.imp.dawn.2	낮엔 불 조절이 어렵네
+b.mon.spider.spot.1	저… 적이 보여요
+b.mon.spider.spot.2	연장은 내려놓을게요
+b.mon.spider.spot.3	일하다가 놀랐어요
+b.mon.spider.spot.4	거미줄을 준비할까요?
+b.mon.spider.grabbed.1	다리는 살짝 잡아 주세요
+b.mon.spider.grabbed.2	위에서도 매듭이 보여요
+b.mon.spider.grabbed.3	저, 내려놓을 곳은요?
+b.mon.spider.grabbed.4	손가락에 줄이 걸렸어요
+b.mon.spider.grabbed.5	몸을 작게 접고 있을게요
+b.mon.spider.drop_work.1	매듭부터 살필게요
+b.mon.spider.drop_work.2	장치를 꼼꼼히 볼게요
+b.mon.spider.drop_work.3	손이 닿는 데부터 할게요
+b.mon.spider.drop_fight.1	발목 쪽에 줄을 칠게요
+b.mon.spider.drop_fight.2	저 길을 좁혀 볼게요
+b.mon.spider.drop_fight.3	벽을 타고 돌아갈게요
+b.mon.spider.drop_fight.4	느리게 오도록 묶을게요
+b.mon.spider.knocked.1	줄이 팽팽해졌어요!
+b.mon.spider.knocked.2	다리가 뒤로 밀려요!
+b.mon.spider.knocked.3	앗, 발을 헛디뎠어요!
+b.mon.spider.idle.1	매듭을 세어 볼까요?
+b.mon.spider.idle.2	줄 끝이 삐져나왔네요
+b.mon.spider.idle.3	저… 손볼 데 없나요?
+b.mon.spider.idle.4	벽에서 기다려도 될까요?
+b.mon.spider.hungry.1	먹고 나서 묶을게요
+b.mon.spider.hungry.2	빈속이라 손이 떨려요
+b.mon.spider.hungry.3	식사 시간이 됐나요?
+b.mon.spider.tired.1	다리 좀 접고 쉴게요
+b.mon.spider.tired.2	눈이 자꾸 침침해요
+b.mon.spider.tired.3	매듭이 흐릿하게 보여요
+b.mon.spider.levelup.1	줄을 더 단단히 묶겠어요
+b.mon.spider.levelup.2	손끝이 더 빨라졌어요
+b.mon.spider.down.1	줄을 놓쳐 버렸어요…
+b.mon.spider.down.2	다리가 안 펴져요…
+b.mon.spider.down.3	벽에 못 붙겠어요…
+b.mon.spider.revive.1	다시 줄을 잡았어요
+b.mon.spider.revive.2	발을 제대로 딛었어요
+b.mon.spider.win.1	아무도 줄을 못 넘었어요
+b.mon.spider.win.2	묶어 둔 덕분이겠죠?
+b.mon.spider.win.3	매듭이 잘 버텨 줬어요
+b.mon.spider.nightfall.1	밤에는 손이 잘 움직여요
+b.mon.spider.nightfall.2	해가 지니 다리가 가벼워요
+b.mon.spider.dawn.1	낮에는 줄을 천천히 칠게요
+b.mon.spider.dawn.2	햇빛이 다리를 누르네요
+b.mon.skel.spot.1	전투 근무로 바꿉니다!
+b.mon.skel.spot.2	연장 대신 방패 듭니다!
+b.mon.skel.spot.3	적이 오는 중입니다!
+b.mon.skel.spot.4	작업을 잠시 멈춥니다!
+b.mon.skel.grabbed.1	뼈가 손에 끼었습니다!
+b.mon.skel.grabbed.2	방패도 함께 옮겨 주세요!
+b.mon.skel.grabbed.3	달그락, 발이 떴습니다!
+b.mon.skel.grabbed.4	빠진 뼈는 없습니까?
+b.mon.skel.grabbed.5	공중에서도 대기합니다!
+b.mon.skel.drop_work.1	작업 근무를 받았습니다!
+b.mon.skel.drop_work.2	쉬지 않고 나르겠습니다!
+b.mon.skel.drop_work.3	연장 준비됐습니다!
+b.mon.skel.drop_fight.1	정면을 지키겠습니다!
+b.mon.skel.drop_fight.2	방패 뒤에 붙으십시오!
+b.mon.skel.drop_fight.3	뼈로라도 막겠습니다!
+b.mon.skel.drop_fight.4	앞줄 근무에 들어갑니다!
+b.mon.skel.knocked.1	뼈가 흔들렸습니다!
+b.mon.skel.knocked.2	방패째 밀렸습니다!
+b.mon.skel.knocked.3	발뼈를 다시 딛겠습니다!
+b.mon.skel.idle.1	쉬지 않아도 괜찮습니다!
+b.mon.skel.idle.2	남는 근무 없습니까?
+b.mon.skel.idle.3	방패를 닦고 있겠습니다!
+b.mon.skel.idle.4	뼈 개수를 세고 있습니다!
+b.mon.skel.levelup.1	뼈가 더 튼튼해졌습니다!
+b.mon.skel.levelup.2	방패를 더 오래 들겠습니다!
+b.mon.skel.down.1	뼈가 사방으로 튀었습니다…
+b.mon.skel.down.2	방패를 놓쳤습니다…
+b.mon.skel.down.3	턱뼈가 빠지려 합니다…
+b.mon.skel.revive.1	뼈를 다시 맞췄습니다!
+b.mon.skel.revive.2	방패 근무에 복귀합니다!
+b.mon.skel.win.1	정면 통로 이상 없습니다!
+b.mon.skel.win.2	끝까지 방패를 들었습니다!
+b.mon.skel.win.3	적을 모두 막았습니다!
+b.mon.skel.nightfall.1	밤 근무는 발이 빠릅니다!
+b.mon.skel.nightfall.2	뼈가 가볍게 움직입니다!
+b.mon.skel.dawn.1	낮 근무는 더 조심하겠습니다
+b.mon.skel.dawn.2	해가 뜨니 뼈가 무겁습니다
+b.mon.swolf.spot.1	킁킁, 모험가 냄새!
+b.mon.swolf.spot.2	연장 놓고 쫓는다!
+b.mon.swolf.spot.3	저 발소리 잡으러 간다!
+b.mon.swolf.spot.4	적이 우리 쪽으로 온다!
+b.mon.swolf.grabbed.1	앞발은 놓아 줘!
+b.mon.swolf.grabbed.2	킁, 손 냄새가 짙네!
+b.mon.swolf.grabbed.3	발버둥 치진 않을게!
+b.mon.swolf.grabbed.4	내려놓으면 바로 뛸게!
+b.mon.swolf.grabbed.5	등을 살살 잡아 줘!
+b.mon.swolf.drop_work.1	짐 냄새부터 맡을게
+b.mon.swolf.drop_work.2	여기서 일하면 되지?
+b.mon.swolf.drop_work.3	앞발부터 움직일게
+b.mon.swolf.drop_fight.1	도망가는 놈은 내 몫!
+b.mon.swolf.drop_fight.2	옷자락부터 물어 주마!
+b.mon.swolf.drop_fight.3	짐 진 놈을 쫓는다!
+b.mon.swolf.drop_fight.4	마왕님께 못 가게 한다!
+b.mon.swolf.knocked.1	발톱이 밀렸어!
+b.mon.swolf.knocked.2	그르릉, 길 비켜!
+b.mon.swolf.knocked.3	뒤로 가도 다시 쫓아!
+b.mon.swolf.idle.1	킁킁, 다들 여기 있네
+b.mon.swolf.idle.2	코를 쉬게 둘 수 없지
+b.mon.swolf.idle.3	발소리가 멎었네
+b.mon.swolf.idle.4	마왕님 곁을 살필까?
+b.mon.swolf.hungry.1	배고파서 코가 벌렁여
+b.mon.swolf.hungry.2	먹고 나서 쫓을게
+b.mon.swolf.hungry.3	빈속엔 멀리 못 뛰어
+b.mon.swolf.tired.1	앞발이 무거워
+b.mon.swolf.tired.2	코를 바닥에 댈게
+b.mon.swolf.tired.3	잠깐 웅크려 쉬자
+b.mon.swolf.levelup.1	더 빨리 따라잡겠어!
+b.mon.swolf.levelup.2	물면 쉽게 안 놓친다!
+b.mon.swolf.down.1	발이 안 따라와…
+b.mon.swolf.down.2	그르릉… 못 쫓겠어
+b.mon.swolf.down.3	코만 들고 있을게…
+b.mon.swolf.revive.1	다시 냄새를 쫓는다!
+b.mon.swolf.revive.2	앞발에 힘이 돌아왔어!
+b.mon.swolf.win.1	출구로 못 달아났지!
+b.mon.swolf.win.2	물고 늘어진 보람 있네!
+b.mon.swolf.win.3	마왕님께 못 갔어!
+b.mon.swolf.nightfall.1	밤공기에 코가 트여!
+b.mon.swolf.nightfall.2	발이 가벼우니 더 쫓는다!
+b.mon.swolf.dawn.1	햇빛에 발이 무겁네
+b.mon.swolf.dawn.2	낮에도 냄새는 놓치지 마
+b.mon.gargoyle.spot.1	적 접근 확인
+b.mon.gargoyle.spot.2	연장 내려놓음
+b.mon.gargoyle.spot.3	뒤쪽 사수 발견
+b.mon.gargoyle.spot.4	작업 중단, 적 주시
+b.mon.gargoyle.grabbed.1	돌날개는 접겠어
+b.mon.gargoyle.grabbed.2	몸에 금 안 가게
+b.mon.gargoyle.grabbed.3	손이 무겁겠군
+b.mon.gargoyle.grabbed.4	지면에서 멀어짐
+b.mon.gargoyle.grabbed.5	놓을 곳을 보겠어
+b.mon.gargoyle.drop_work.1	작업 위치 확인
+b.mon.gargoyle.drop_work.2	묵묵히 옮기겠어
+b.mon.gargoyle.drop_work.3	연장을 잡겠어
+b.mon.gargoyle.drop_fight.1	사수 쪽을 노리겠어
+b.mon.gargoyle.drop_fight.2	위에서 기다리겠어
+b.mon.gargoyle.drop_fight.3	석상처럼 서 있을게
+b.mon.gargoyle.drop_fight.4	멀리 있는 적부터
+b.mon.gargoyle.knocked.1	돌몸이 밀렸군
+b.mon.gargoyle.knocked.2	발밑이 미끄러워
+b.mon.gargoyle.knocked.3	날개가 흔들리는군
+b.mon.gargoyle.idle.1	석상처럼 대기
+b.mon.gargoyle.idle.2	주변을 살피는 중
+b.mon.gargoyle.idle.3	움직임 없이 기다림
+b.mon.gargoyle.idle.4	뒤쪽도 보고 있어
+b.mon.gargoyle.hungry.1	먹을 돌이 필요해
+b.mon.gargoyle.hungry.2	오늘 몫의 돌은?
+b.mon.gargoyle.hungry.3	돌을 받고 움직이겠어
+b.mon.gargoyle.tired.1	돌날개가 무겁군
+b.mon.gargoyle.tired.2	잠깐 멈춰 있겠어
+b.mon.gargoyle.tired.3	몸을 기대겠어
+b.mon.gargoyle.levelup.1	돌몸이 단단해졌군
+b.mon.gargoyle.levelup.2	내려치는 속도가 붙었어
+b.mon.gargoyle.down.1	돌이 부서졌군…
+b.mon.gargoyle.down.2	날개를 못 펴겠어…
+b.mon.gargoyle.down.3	다리에 균열이…
+b.mon.gargoyle.revive.1	다시 몸을 세우겠어
+b.mon.gargoyle.revive.2	돌날개를 펼치겠어
+b.mon.gargoyle.win.1	사수까지 막았어
+b.mon.gargoyle.win.2	뒤로 간 적은 없어
+b.mon.gargoyle.win.3	돌몸이 버텨 줬군
+b.mon.gargoyle.nightfall.1	밤에는 움직이기 좋군
+b.mon.gargoyle.nightfall.2	돌날개가 가벼워졌어
+b.mon.gargoyle.dawn.1	햇빛에 돌몸이 무거워
+b.mon.gargoyle.dawn.2	낮에는 천천히 움직여
+b.mon.kingslime.spot.1	에헴, 대왕이 보았느니라!
+b.mon.kingslime.spot.2	연장을 거두어라!
+b.mon.kingslime.spot.3	작은 적들이 오는구나!
+b.mon.kingslime.spot.4	이 몸이 길을 막으리라!
+b.mon.kingslime.grabbed.1	대왕을 들어 올리느냐!
+b.mon.kingslime.grabbed.2	손바닥이 좁구나!
+b.mon.kingslime.grabbed.3	봉우리는 누르지 말거라!
+b.mon.kingslime.grabbed.4	으응, 흘러내리겠구나!
+b.mon.kingslime.grabbed.5	높이 들어도 점잖게 있겠다!
+b.mon.kingslime.drop_work.1	대왕도 일을 하느니라!
+b.mon.kingslime.drop_work.2	짐들을 이쪽으로 주거라!
+b.mon.kingslime.drop_work.3	몸소 나르러 왔느니라!
+b.mon.kingslime.drop_fight.1	한꺼번에 들어오거라!
+b.mon.kingslime.drop_fight.2	대왕이 앞을 막아 주마!
+b.mon.kingslime.drop_fight.3	너희는 내 뒤에 있거라!
+b.mon.kingslime.drop_fight.4	이 몸을 넘볼 셈이냐!
+b.mon.kingslime.knocked.1	대왕이 뒤로 갔구나!
+b.mon.kingslime.knocked.2	봉우리가 출렁이지 않느냐!
+b.mon.kingslime.knocked.3	으에, 너무 밀지 말거라!
+b.mon.kingslime.idle.1	점잖게 앉아 있겠느니라
+b.mon.kingslime.idle.2	대왕에게 할 말 없느냐?
+b.mon.kingslime.idle.3	봉우리가 비뚤어졌느냐?
+b.mon.kingslime.idle.4	작은 친구들은 어디 있느냐?
+b.mon.kingslime.hungry.1	대왕도 배는 고프니라!
+b.mon.kingslime.hungry.2	먹을 것을 나누어 주거라!
+b.mon.kingslime.hungry.3	점잖게 기다릴 테니라!
+b.mon.kingslime.tired.1	이 몸도 쉬어야겠구나
+b.mon.kingslime.tired.2	봉우리가 자꾸 처지는구나
+b.mon.kingslime.tired.3	잠시 넓게 누워도 되느냐?
+b.mon.kingslime.levelup.1	더 든든해졌느니라!
+b.mon.kingslime.levelup.2	대왕의 몸을 보거라!
+b.mon.kingslime.down.1	위엄 있게 누울 테니라…
+b.mon.kingslime.down.2	봉우리를 못 세우겠구나…
+b.mon.kingslime.down.3	으에엥, 다 풀렸느니라…
+b.mon.kingslime.revive.1	대왕이 다시 섰느니라!
+b.mon.kingslime.revive.2	봉우리가 솟았느니라!
+b.mon.kingslime.win.1	모두 이 몸 뒤에 무사하냐?
+b.mon.kingslime.win.2	대왕이 길을 지켰느니라!
+b.mon.kingslime.win.3	이제 다들 나오거라!
+b.mon.kingslime.nightfall.1	밤엔 더 크게 버티느니라!
+b.mon.kingslime.nightfall.2	달 아래 몸이 가볍구나!
+b.mon.kingslime.dawn.1	해가 대왕을 누르는구나
+b.mon.kingslime.dawn.2	낮에는 조심히 오거라
+b.mon.gobcap.spot.1	일손 멈추고 모여!
+b.mon.gobcap.spot.2	적이 온다, 나팔 준비!
+b.mon.gobcap.spot.3	연장은 한쪽에 둬라!
+b.mon.gobcap.spot.4	고블린들, 앞을 봐라!
+b.mon.gobcap.grabbed.1	나팔은 내가 잡는다!
+b.mon.gobcap.grabbed.2	대장을 어디로 옮기나?
+b.mon.gobcap.grabbed.3	내려놓으면 줄 세울게!
+b.mon.gobcap.grabbed.4	발이 떴어도 당황 마라!
+b.mon.gobcap.grabbed.5	집사, 천천히 가자!
+b.mon.gobcap.drop_work.1	일도 순서대로 해라!
+b.mon.gobcap.drop_work.2	각자 연장을 챙겨라!
+b.mon.gobcap.drop_work.3	내가 먼저 나르겠다!
+b.mon.gobcap.drop_fight.1	나팔 따라 들어가라!
+b.mon.gobcap.drop_fight.2	앞에서 함께 밀어라!
+b.mon.gobcap.drop_fight.3	쓰러진 동료도 챙겨라!
+b.mon.gobcap.drop_fight.4	대장 옆으로 붙어라!
+b.mon.gobcap.knocked.1	대열에서 밀렸군!
+b.mon.gobcap.knocked.2	발을 다시 맞춰라!
+b.mon.gobcap.knocked.3	으윽, 나팔 놓칠 뻔!
+b.mon.gobcap.idle.1	흩어지지 말고 쉬어라
+b.mon.gobcap.idle.2	나팔 닦고 기다린다
+b.mon.gobcap.idle.3	고블린들, 다 있지?
+b.mon.gobcap.idle.4	대장도 주변 좀 본다
+b.mon.gobcap.hungry.1	동료들은 다 먹었나?
+b.mon.gobcap.hungry.2	빈속으론 나팔 못 분다
+b.mon.gobcap.hungry.3	내 몫도 남겨 놨지?
+b.mon.gobcap.tired.1	목부터 쉬게 해라
+b.mon.gobcap.tired.2	다리가 좀 무겁군
+b.mon.gobcap.tired.3	앉아서 대열을 보겠다
+b.mon.gobcap.levelup.1	나팔 소리가 더 커졌다!
+b.mon.gobcap.levelup.2	앞줄을 더 오래 지킨다!
+b.mon.gobcap.down.1	나팔을 받아라…
+b.mon.gobcap.down.2	동료들부터 빼라…
+b.mon.gobcap.down.3	대열을 놓쳤구나…
+b.mon.gobcap.revive.1	대장이 다시 지휘한다!
+b.mon.gobcap.revive.2	일어났으니 다시 모여라!
+b.mon.gobcap.win.1	고블린들, 잘 버텼다!
+b.mon.gobcap.win.2	나팔 따라 잘 막았군!
+b.mon.gobcap.win.3	남은 동료부터 세어라!
+b.mon.gobcap.nightfall.1	밤이다, 발맞춰 움직여!
+b.mon.gobcap.nightfall.2	목청이 다시 돌아왔군!
+b.mon.gobcap.dawn.1	낮엔 무리하지 마라
+b.mon.gobcap.dawn.2	햇빛에 다리가 굳는군
+b.mon.mino.spot.1	음머, 달려오는 적이네
+b.mon.mino.spot.2	연장 내려놓고 들이받자
+b.mon.mino.spot.3	앞길에 누가 들어왔군
+b.mon.mino.spot.4	저놈들을 밀어내겠어
+b.mon.mino.grabbed.1	뿔은 잡지 마라!
+b.mon.mino.grabbed.2	큰 몸을 들어 버리네!
+b.mon.mino.grabbed.3	발이 안 닿으면 못 뛰어!
+b.mon.mino.grabbed.4	집사, 손이 버티겠나?
+b.mon.mino.grabbed.5	내려놓을 길은 넓나?
+b.mon.mino.drop_work.1	일도 우직하게 하지
+b.mon.mino.drop_work.2	무거운 짐을 내놔
+b.mon.mino.drop_work.3	연장을 쥐고 시작하자
+b.mon.mino.drop_fight.1	앞길을 쭉 비켜라!
+b.mon.mino.drop_fight.2	함정 쪽으로 보내 주마!
+b.mon.mino.drop_fight.3	한 번에 다 밀어내지!
+b.mon.mino.drop_fight.4	고개 숙이고 달린다!
+b.mon.mino.knocked.1	이 몸이 밀렸다고?
+b.mon.mino.knocked.2	뿔끝이 흔들렸군!
+b.mon.mino.knocked.3	발굽이 미끄러졌어!
+b.mon.mino.idle.1	쭉 뻗은 길이 좋군
+b.mon.mino.idle.2	달릴 때만 불러라
+b.mon.mino.idle.3	뿔을 벽에 대고 쉴까
+b.mon.mino.idle.4	투기장 길이 떠오르네
+b.mon.mino.hungry.1	뛰려면 많이 먹어야지
+b.mon.mino.hungry.2	배를 채우고 들이받자
+b.mon.mino.hungry.3	음머, 먹을 게 필요해
+b.mon.mino.tired.1	발굽 좀 쉬게 하자
+b.mon.mino.tired.2	고개가 무거워졌군
+b.mon.mino.tired.3	잠깐 멈춰 서 있자
+b.mon.mino.levelup.1	더 세게 들이받겠어!
+b.mon.mino.levelup.2	발굽에 힘이 붙었군!
+b.mon.mino.down.1	뿔이 바닥에 닿네…
+b.mon.mino.down.2	발굽을 못 들겠어…
+b.mon.mino.down.3	돌진이 끊겼군…
+b.mon.mino.revive.1	몸을 일으켜 다시 간다!
+b.mon.mino.revive.2	뿔을 다시 겨누겠어!
+b.mon.mino.win.1	쭉 밀어 막았군!
+b.mon.mino.win.2	함정으로 잘 들어갔네!
+b.mon.mino.win.3	내 앞길은 다시 비었어!
+b.mon.mino.nightfall.1	밤엔 발굽이 가볍군!
+b.mon.mino.nightfall.2	해가 지니 더 달리겠어!
+b.mon.mino.dawn.1	낮엔 돌진도 무겁군
+b.mon.mino.dawn.2	햇빛에 고개가 처져
+b.mon.fallen.spot.1	동료들, 연장을 내려라
+b.mon.fallen.spot.2	적은 내가 먼저 받겠다
+b.mon.fallen.spot.3	작업을 멈추고 붙어라
+b.mon.fallen.spot.4	저쪽을 막으러 간다
+b.mon.fallen.grabbed.1	갑옷을 잡으면 된다
+b.mon.fallen.grabbed.2	동료 곁에 내려다오
+b.mon.fallen.grabbed.3	손은 움직이지 않겠다
+b.mon.fallen.grabbed.4	칼은 내가 붙들겠다
+b.mon.fallen.grabbed.5	멀리 옮기진 말아다오
+b.mon.fallen.drop_work.1	함께 일하겠다
+b.mon.fallen.drop_work.2	이 짐도 내게 맡겨라
+b.mon.fallen.drop_work.3	연장을 놓지 않겠다
+b.mon.fallen.drop_fight.1	동료 대신 맞아 주마
+b.mon.fallen.drop_fight.2	내 쪽으로 칼을 돌려라
+b.mon.fallen.drop_fight.3	그 공격을 받아 내겠다
+b.mon.fallen.drop_fight.4	뒤에 있는 자는 건들지 마
+b.mon.fallen.knocked.1	갑옷째 밀렸군
+b.mon.fallen.knocked.2	동료 곁으로 돌아간다
+b.mon.fallen.knocked.3	발을 다시 딛겠다
+b.mon.fallen.idle.1	주변을 보고 있겠다
+b.mon.fallen.idle.2	동료가 쉬는지 살피겠다
+b.mon.fallen.idle.3	갑옷을 여미고 기다린다
+b.mon.fallen.idle.4	칼을 쥔 채 쉬겠다
+b.mon.fallen.hungry.1	식사 뒤에 돌아오겠다
+b.mon.fallen.hungry.2	빈속이라 몸이 떨리는군
+b.mon.fallen.hungry.3	동료 몫은 남겨 두어라
+b.mon.fallen.tired.1	어깨가 처지는군
+b.mon.fallen.tired.2	잠시 갑옷을 기대겠다
+b.mon.fallen.tired.3	몸이 굳기 전에 쉬겠다
+b.mon.fallen.levelup.1	더 오래 감싸 주겠다
+b.mon.fallen.levelup.2	갑옷 안의 몸이 단단하군
+b.mon.fallen.down.1	더는 대신 못 받겠군…
+b.mon.fallen.down.2	동료들을 먼저 보내라…
+b.mon.fallen.down.3	칼을 쥘 수 없군…
+b.mon.fallen.revive.1	다시 앞에 서겠다
+b.mon.fallen.revive.2	동료 곁으로 복귀한다
+b.mon.fallen.win.1	동료들을 지켰군
+b.mon.fallen.win.2	우리 뒤로는 못 갔다
+b.mon.fallen.win.3	받아 낸 보람이 있군
+b.mon.fallen.nightfall.1	밤이니 더 버티겠다
+b.mon.fallen.nightfall.2	팔에 힘이 돌아오는군
+b.mon.fallen.dawn.1	낮에는 몸이 무겁군
+b.mon.fallen.dawn.2	햇빛 아래서도 지키겠다
+b.mon.lich.spot.1	흠, 작업을 끊는군
+b.mon.lich.spot.2	저 걸음부터 살펴보지
+b.mon.lich.spot.3	연장을 둘 시간이군
+b.mon.lich.spot.4	다가온 적을 보게나
+b.mon.lich.grabbed.1	뼈를 조심히 잡게
+b.mon.lich.grabbed.2	높이에선 잘 보이는군
+b.mon.lich.grabbed.3	손 떨림을 줄여 주게
+b.mon.lich.grabbed.4	내려놓을 곳은 정했나?
+b.mon.lich.grabbed.5	발이 뜨니 낯설군
+b.mon.lich.drop_work.1	작업 순서를 살펴보지
+b.mon.lich.drop_work.2	연장을 제대로 쓰겠네
+b.mon.lich.drop_work.3	짐부터 정리해 보세
+b.mon.lich.drop_fight.1	졸개를 부를 자리로군
+b.mon.lich.drop_fight.2	쓰러진 적 쪽을 보게
+b.mon.lich.drop_fight.3	저 빈 곳을 채워 보지
+b.mon.lich.drop_fight.4	멀리서 상대해 주겠네
+b.mon.lich.knocked.1	흠, 발을 헛디뎠군
+b.mon.lich.knocked.2	뒤로 밀릴 줄이야
+b.mon.lich.knocked.3	조준이 틀어졌잖나
+b.mon.lich.idle.1	졸개들 움직임을 보세
+b.mon.lich.idle.2	방패를 제대로 들었나?
+b.mon.lich.idle.3	가만히 보니 더 보이는군
+b.mon.lich.idle.4	뼈를 맞추는 법을 익히게
+b.mon.lich.hungry.1	먹는 시간을 확인했나?
+b.mon.lich.hungry.2	식사가 필요한 참이군
+b.mon.lich.hungry.3	빈속으로 오래 버텼구먼
+b.mon.lich.tired.1	관찰도 쉬면서 해야겠군
+b.mon.lich.tired.2	흠, 시야가 흐려지네
+b.mon.lich.tired.3	자세부터 고쳐 앉겠네
+b.mon.lich.levelup.1	마법이 더 잘 나가는군
+b.mon.lich.levelup.2	전보다 손이 빨라졌네
+b.mon.lich.down.1	계산과 다르게 넘어졌군…
+b.mon.lich.down.2	졸개들, 나부터 세우게…
+b.mon.lich.down.3	흠, 손이 굳어 버렸네…
+b.mon.lich.revive.1	다시 관찰할 수 있겠군
+b.mon.lich.revive.2	뼈가 제자리를 찾았네
+b.mon.lich.win.1	졸개들이 잘 막았군
+b.mon.lich.win.2	예상한 자리에 쓰러졌네
+b.mon.lich.win.3	다음엔 더 잘 막겠구먼
+b.mon.lich.nightfall.1	밤에는 주문이 잘 나가네
+b.mon.lich.nightfall.2	몸이 한결 가벼워졌군
+b.mon.lich.dawn.1	해 뜨니 손이 느려지는군
+b.mon.lich.dawn.2	낮에는 더 신중히 쏘겠네
+b.mon.mimic.lure.1	열어 보고 싶지 않아?
+b.mon.mimic.lure.2	가만히 기다릴게…
+b.mon.mimic.lure.3	반짝이는 쪽으로 와…
+b.mon.mimic.bite.1	뚜껑 안으로 어서 와!
+b.mon.mimic.bite.2	입에 딱 걸렸네!
+b.mon.mimic.bite.3	덥석, 놓치지 않을래!
+b.mon.mimic.down.1	뚜껑이 삐걱거려…
+b.mon.mimic.down.2	입이 안 닫혀…
+b.mon.mimic.idle.1	상자는 움직이면 안 돼
+b.mon.mimic.idle.2	조용히 입을 다물자
+b.mon.mimic.idle.3	누가 열어 줄 때까지…

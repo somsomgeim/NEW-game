@@ -1,0 +1,74 @@
+key	new_text	flag	note
+data.0501	짐은 마왕이다! 꿇어라!		
+data.0502	…지금은 소녀십니다, 마왕님.		
+data.0503	시끄럽다! 집사, 짐의 성을 지켜라!		
+data.0506	오늘은 꼭 턴다! 가자, 얘들아!		
+data.0507	또 오셨군요. 세 번째죠.		
+data.0509	보았느냐, 짐의 위엄을!		
+data.0510	(함정이 다 했습니다만.)	same	
+data.0513	봉인된 지 5년입니다. 세상이 달라졌죠.		
+data.0514	흥. 다시 바꾸면 되지.		
+data.0515	연구실과 대장간을 지을 수 있죠. 성직자가 늘었으니 먼저 치세요.		
+data.0518	마왕이 살아 있다고? 내가 확인하지.		
+data.0519	함정을 멈추며 옵니다. 무리로 막으세요!		
+data.0521	쳇… 진짜였군. 길드에 알려야겠어.		
+data.0522	알려라! 짐이 돌아왔다고!	same	
+data.0523	(알리면 곤란한데요.)	same	
+data.0526	새 터가 열렸죠. 길을 둘로 갈라도 됩니다.		
+data.0527	길이 둘이면 구경도 두 배로구나!		
+data.0528	…부디 옥좌에 계십시오.		
+data.0531	어머, 귀여워라. 왕관은 내가 가질게.		
+data.0532	저건 짐의 마검?! 내놓아라!		
+data.0534	아야… 알았어, 칼 돌려줄게!		
+data.0535	그람몬! 짐의 마검!	same	
+data.0536	(직접 싸우시면 더 돌아다니시겠군요.)		
+data.0539	짐의 마검이다! 이제 직접 베겠다!		
+data.0540	(기쁘면서도 걱정이군요.)		
+data.0541	처치실과 세뇌실 연구가 가능하죠. 대신 길드가 주시할 겁니다.		
+data.0544	니나가 당했나? 우리 차례군.		
+data.0545	방패는 안 밀리고 마법사는 함정을 부숩니다. 뒷줄부터!		
+data.0548	…물러난다. 궁정에 알려야겠군.		
+data.0549	가서 전하라! 마왕 녹스벨리온이 돌아왔다!	same	
+data.0552	길드와 궁정이 움직이죠. 다음은 용사일 겁니다.		
+data.0553	오라지! 짐은 준비됐다!	same	
+data.0554	옛 마왕성을 복원할 수 있죠. (저는 아직 준비가 안 됐습니다만.)		
+data.0557	마왕… 정말 소녀군요. 그래도 베겠습니다.		뜻·조건을 유지한 명사형·높임말 전환으로 길이 증가
+data.0558	흥! 5년 전 빚을 갚아 주마!		
+data.0561	…졌습니다. 축복이 저주였나요.		
+data.0562	짐의 성으로 간다! 앞장서라, 집사!		
+data.0563	분부대로, 마왕님.	same	
+data.0566	마왕성이 보입니다.	same	
+data.0567	짐이 돌아왔다!	same	
+data_resident.0099	침대가 필요해요	same	
+data_resident.0103	제대로 된 밥	same	
+data_resident.0107	쉬고 싶어요	same	
+data_resident.0111	친구와 같은 무리로	same	
+data_resident.0115	저 녀석과 떼어 주세요	same	
+data_resident.0119	장비를 주세요	same	
+data_resident.0123	월급을 올려 주세요	same	
+data_resident.0127	방을 꾸며 주세요	same	
+data_resident.0131	강해지고 싶어요	same	
+data_resident.0135	다른 일을 하고 싶어요	same	
+data_resident.0149	배고파	same	
+data_resident.0150	굶주림	same	
+data_resident.0151	졸려	same	
+data_resident.0152	자는 중	same	
+data_resident.0153	신남	same	
+data_resident.0154	시무룩	same	
+data_resident.0155	태업	same	
+data_resident.0156	수다	same	
+data_resident.0157	냠냠	same	
+data_resident.0158	숙련 오름	same	
+data_resident.0159	다툼	same	
+data_resident.0160	친구	same	
+mod_resident_pages.0298	「{0}이젠 일할 기분 아니에요.」		
+mod_resident_pages.0299	「{0}조금 기운이 없어요.」	same	
+mod_resident_pages.0300	「집사님, 무슨 일이세요?」		
+mod_resident_pages.0301	「돈이 최고죠! 열심히 할게요!」		
+mod_resident_pages.0302	「제, 제게요…? 열심히 할게요!」		
+mod_resident_pages.0303	「맛있어…! 힘이 나요.」		
+mod_resident_pages.0304	「정말요? 푹 쉬고 올게요!」	same	
+mod_resident_pages.0305	「들어주셨네요… 고마워요!」		
+mod_resident_pages.0306	「…알겠어요. 그럴 줄 알았어요.」	same	
+mod_resident_pages.0307	「흥… 나쁘진 않네요.」	same	
+mod_resident_pages.0308	「헤헤…」	same	

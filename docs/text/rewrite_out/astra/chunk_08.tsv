@@ -1,0 +1,8 @@
+key	new_text	flag	note
+sys_resident.0001	{0}와(과) 친구가 됐습니다		뜻·조건을 유지한 명사형·높임말 전환으로 길이 증가
+sys_resident.0002	{0}와(과) 앙숙이 됐습니다		뜻·조건을 유지한 명사형·높임말 전환으로 길이 증가
+sys_resident.0007	요구 수락: {0}		
+sys_resident.0008	요구 무시: {0}		
+sys_resident.0034	친구가 끌려갔다	same	
+sys_resident.0040	{0} 부상 회복		
+sys_resident.0043	{0}(으)로 진화		

@@ -1,0 +1,17 @@
+{
+ "name": "bat_idle",
+ "frames": 8,
+ "fps": 24.0,
+ "loop": true,
+ "cell": [
+  166,
+  121
+ ],
+ "anchor": [
+  83.0,
+  113.4
+ ],
+ "body_h_art": 108.0,
+ "screen_scale": 0.5,
+ "note": "그림 px = 화면의 2배. anchor = 첫 칸 몸 바닥 가운데(발 기준점). 가로 줄 그림, 칸 순서대로 재생"
+}

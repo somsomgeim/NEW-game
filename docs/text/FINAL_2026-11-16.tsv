@@ -1,0 +1,2076 @@
+key	final_text	source	note
+data_events.0006	말리기	claude	
+data_events.0008	{0} 편들기	claude	
+data_events.0009	그냥 두기	claude	
+data_events.0020	넘어가기	claude	
+data_events.0025	받기({0}G)	claude	
+data_events.0028	하루 써 보기({0}G)	claude	
+data_events.0030	돌려보내기	claude	
+data_events.0035	물건 보기	claude	
+data_events.0043	태우기	claude	
+data_events.0045	손으로 솎기	claude	
+data_events.0051	집사가 파기(돌 4)	claude	
+data_events.0054	일꾼끼리 파기	claude	
+data_events.0061	곁에 있기	claude	
+data_events.0066	그람몬에게 맡기기	claude	
+data_events.0071	조용히 내보내기	claude	
+data_events.0074	털기	claude	
+data_events.0076	거짓 길 알려 주기	claude	
+data_events.0079	붙잡기	claude	
+data_events.0085	혼내기	claude	
+data_events.0087	웃어넘기기	claude	
+data_events.0089	요리 당번 시키기	claude	
+data_events.0093	감정하기	claude	
+data_events.0099	찾기	claude	
+data_events.0105	맡기기(철광석 5)	claude	
+data_events.0110	같이 쉬게 하기	gemini	C안 「같이 쉬기」는 시키는 뜻이 빠져 버림
+data_events.0112	일 시키기	claude	
+data_events.0135	품기(마석 1)	claude	
+data_events.0138	팔기	claude	
+data_events.0140	요리하기	claude	
+data_events.0149	눈감아 주기	claude	
+data_events.0151	자물쇠 달기(30G)	claude	
+data_events.0156	가서 담기	claude	
+data_events.0158	내버려 두기	claude	
+data_events.0162	열기	claude	
+data_events.0167	맡기기	claude	
+data_events.0176	푹 재우기	claude	
+mod_equip.0098	대장간에서 만들기	claude	
+mod_events.0009	확인	claude	
+mod_events.0021	판매 완료	gemini	
+mod_facility.0053	쉬고 싶어요	claude	
+mod_facility.0101	 — 방이 예쁘다	orig	주민 「생각」 라벨 「방이 예쁘다」와 같게 원문 유지
+mod_info_tutor.0121	게임 중에만 가능	claude	
+mod_info_tutor.0124	다시 켜기	claude	
+mod_info_tutor.0130	{0}일째에 봄	claude	
+mod_info_tutor.0131	지금 열린 것 보기	claude	
+mod_notify.0026	읽지 않은 알림 없음	claude	
+mod_resident_pages.0364	늘리기	claude	
+mod_resident_pages.0365	골드 부족	claude	
+mod_resident_pages.0377	풀어 주기	claude	
+mod_settings.0067	내보낼 저장 없음	claude	
+mod_settings.0077	되돌리기	gemini	[어려움] 코드: 설정·키 기본값 확인 창의 「예」 버튼(confirmYes). 「되돌리기」로 통일
+mod_settings.0081	지울 저장 없음	claude	
+ui_screens.0026	불러올 저장 없음	claude	
+ui_screens.0028	덮어쓰기	claude	
+ui_screens.0029	불러오기	claude	
+ui_screens.0107	내보내기	claude	
+ui_screens.0113	일으키기	claude	
+ui_screens.0123	전리품 없음	claude	
+ui_screens.0140	바꾸기	claude	
+ui_screens.0159	붙임	claude	
+ui_screens.0160	이걸 붙이기	claude	
+ui_screens.0173	하나 팔기	claude	
+ui_screens.0180	다시 부르기	claude	
+ui_screens.0194	아직 안 자기	claude	
+ui_screens.0195	잠들기 — 아침으로	claude	
+ui_screens.0198	잠들기	claude	
+mod_battle_settle.0047	다시 하기	claude	
+mod_info_codex.0082	아직 만나지 못함 — 	claude	
+mod_resident_pages.0092	밤이 아니라 값이 멈춰 있음	gemini	
+mod_resident_pages.0094	밤에 움직임	claude	
+mod_resident_pages.0115	별일 없음	claude	
+mod_resident_pages.0122	바꾸기	claude	
+mod_resident_pages.0125	\n(지금은 할 수 없음: 	claude	
+mod_resident_pages.0210	버섯 없음	claude	
+mod_resident_pages.0214	요리 없음 — 주방에서 만드세요	claude	
+mod_resident_pages.0219	마지막 한 마리는 내보낼 수 없음	claude	
+mod_resident_pages.0222	내보내기	claude	
+mod_resident_pages.0232	\n(지금은 할 수 없음: {0})	claude	
+mod_resident_pages.0235	비어 있음	claude	
+mod_resident_pages.0280	알 수 없음	claude	
+mod_settings.0008	키 중복	gemini	
+data.0340	체력 50%에서 일찍 물러납니다. 대신 빨리 낫습니다	claude	
+data.0344	쉴 때 피로가 2배로 풀립니다	claude	
+data.0353	새 장치: 줄 안의 적을 바로 앞 칸으로 끌어옵니다.	claude	
+data.0355	새 장치: 불. 끈끈이와 이어집니다.	claude	
+data.0357	새 함정: 얼림. 가시·미는 판과 이어집니다.	claude	
+data.0359	새 장치: 줄에 선 적을 모두 밉니다.	claude	
+data.0363	연쇄 배율 단계마다 +0.25.	edit	원문 끝 마침표 유지
+data.0365	우리 편만 지나는 다리를 놓습니다. 무리가 뒤로 돌아 칩니다.	claude	
+data.0370	마법 탄이 한 명을 더 꿰뚫습니다.	claude	
+data.0382	집사 등짐 16 → 24칸. 화면 위로 쌓입니다.	claude	
+data.0393	Lv3 몬스터를 마석 1개로 진화시킵니다. 같은 종 셋을 합칠 수도 있습니다.	claude	
+data.0396	버섯 한 포기에서 2개가 나옵니다.	claude	
+data.0398	광맥에서 가끔 마석이 나옵니다.	claude	
+data.0400	멈춘 함정이 낮에 절반의 시간에 풀리고, 부서진 장치는 20초 뒤 저절로 고쳐집니다.	claude	
+data.0402	마왕님 기분이 30% 느리게 떨어집니다.	claude	
+data.0404	새 방: 처치실. 쓰러진 모험가를 끝장내면 마력과 시체를 얻지만 경계도가 오릅니다(보육실은 「알 품기」로 엽니다).	edit	G안에서 「끝장내어」→「끝장내면」, 괄호 앞 공백 제거(원문 모양)
+data.0406	새 방: 세뇌실. 쓰러진 모험가를 동료로 만듭니다.	claude	
+data.0409	옛 마왕성의 무기고를 되살립니다. 함정 한도 +3.	claude	
+data.0415	새 함정: 밟은 적을 3칸 너머로 날려 보냅니다. 구덩이·가시와 이어집니다.	edit	잇습니다/이으세요 대신 이웃 행(0355·0357)과 같은 「이어집니다」
+data.0421	새 함정: 적을 매답니다. 방패·치유가 끊기고 더 아프게 맞습니다.	claude	
+data.0425	새 장치: 줄에 독침. 방패를 무시하고, 독에 걸린 적은 치유를 절반만 받습니다.	claude	
+data.0427	처치실에서 시체 1 + 마력 30으로 해골 병사를 일으킵니다.	claude	
+data.0433	새 함정: 전기가 곁의 적에게 튑니다. 끈끈이·쇠 갑옷에 강합니다.	claude	
+data.0435	새 장치: 집사가 E로 당겨 길을 막고 파티를 가릅니다.	claude	
+data.0437	새 장치: 울려서 무리를 부르고 은신을 걷어 냅니다.	claude	
+data.0439	새 방: 보육실(처치실과 따로 열립니다).	claude	
+data.0445	새 장치: 천장이 무너져 3×3칸을 치고 돌무더기를 남깁니다.	claude	
+data.0447	새 장치: 둘레 8칸을 계속 벱니다. 밀려 오면 갈립니다.	claude	
+data.0449	킹 슬라임·고블린 대장·그림자로 진화합니다.	claude	
+data.0453	정비 숙련 3 이상 주민이 레버 당번을 섭니다(적 셋이 창살 앞에 모이면 당깁니다).	claude	
+data.0455	옛 화로를 되살려 전설 장비를 만듭니다.	claude	
+data.0457	새 장치: 마력을 먹고 가장 깊은 적을 쏩니다.	claude	
+data.0459	새 함정: 치유·부활·축복을 막고 더 아프게 맞습니다.	claude	
+data.0462	마법 탄이 둘레 한 명에게 튑니다.	claude	
+data.0464	새 함정: 직업 능력과 기술 시전을 막습니다.	claude	
+data.0468	리치가 태어나고, 해골 병사 셋이 리치로 합쳐집니다.	claude	
+data_events.0007	60초 안에 곁에 가면 둘 사이 +10. 못 가면 그냥 둔 것과 같습니다	mix	C안 앞부분 + A안 합쇼체 끝
+data_events.0010	둘 다 「다퉜다」 −6, 30% 확률로 한 명이 팔을 다칩니다	edit	C안 「다침」을 합쇼체로(툴팁 본문은 동사 문장)
+data_events.0026	구인 값의 절반을 내고 정식으로 들입니다	astra	
+data_events.0029	월급 하루치만 내고 하루 일을 시켜 봅니다. 내일 아침에 떠납니다	astra	
+data_events.0036	장비·재료·별난 물건을 사고, 남는 요리·술을 팝니다	claude	
+data_events.0038	값이 20% 내립니다	astra	
+data_events.0044	오늘 밤 수확이 없습니다. 번지지 않습니다	astra	
+data_events.0046	20초 안에 버섯밭 안에서 솎으면 오늘 수확 −30%. 못 하면 사흘간 −50%	claude	
+data_events.0052	15초 동안 굴 안에 서서 파면 철광석 +10, 마석 +1	claude	
+data_events.0055	마석 +1. 40% 확률로 일꾼 하나가 다리를 다칩니다	edit	C안 「다침」을 합쇼체로
+data_events.0062	20초 동안 옥좌 곁에 서 있으면 마왕님 기분 +20	claude	
+data_events.0072	소문 수첩에서 하나가 지워집니다	astra	
+data_events.0086	−6, 다시는 안 합니다	astra	
+data_events.0088	+4, 사흘 뒤 절반 확률로 또 합니다	astra	
+data_events.0100	단서 세 곳에 차례로 가 보면(120초) 기분 +15, 숨겨 둔 골드 20~50	claude	
+data_events.0101	아침에 스스로 나옵니다	astra	
+data_events.0111	둘 다 오늘 밤 일을 쉬고, 친구가 됩니다(+6)	astra	
+data_events.0120	요리를 먹여 달랩니다	astra	
+data_events.0122	오늘 밤 쉼 +12	claude	
+data_events.0136	무작위 탄생 종 하나가 태어납니다	astra	
+data_events.0141	모두 +6, 마왕님 「짐은 반대다!」 기분 −10	claude	
+data_events.0152	다시 안 일어납니다	astra	
+data_events.0157	15초 동안 그곳에 서 있으면 마력 +{0}	claude	
+data_events.0163	평범~좋은 장비 하나. 10%는 미믹이라 집사가 3초 기절합니다	astra	
+data_events.0168	잔해가 전부 돌로 들어옵니다 · 본인 피로 +20	astra	
+data_facility.0088	방 안의 빈 바닥 칸을 눌러 놓습니다. 방마다 장식은 방 단계 + 2칸까지입니다. 안락함 3 이상이면 그 방을 쓰는 주민이 「방이 예쁘다」(+4), 6 이상이면 +7입니다. 우클릭으로 치우면 값의 절반이 돌아옵니다.	claude	
+data_facility.0092	{0}장에 열립니다	gemini	
+data_facility.0093	트로피가 없습니다	astra	
+data_resident.0002	광맥에서 철광석·돌·마석을 캡니다.	claude	
+data_resident.0004	익은 버섯을 거둡니다.	claude	
+data_resident.0006	주방 화덕에서 버섯 3개로 요리를 만듭니다.	claude	
+data_resident.0008	빈 함정을 채우고 부서진 설비를 고칩니다.	claude	
+data_resident.0010	굴착 잔해(돌)를 주워 수레로 나릅니다.	claude	
+data_resident.0012	훈련장에서 전투 숙련을 쌓습니다(피로).	claude	
+data_resident.0014	휴게실 침대에서 쉽니다.	claude	
+data_resident.0016	낮에는 자기 자리를 지킵니다. 밤에는 쉬거나 수다를 떱니다.	claude	
+data_resident.0019	모두 쉽니다. 「쉬는 날」 생각이 생깁니다.	claude	
+data_resident.0021	잘하는 살림 일(채굴·농사·정비)을 맡고, 남는 힘으로 운반을 합니다.	claude	
+data_resident.0023	정비를 맡고, 짬이 나면 운반·농사를 합니다.	claude	
+data_resident.0027	체력 50%에서 일찍 물러납니다. 대신 빨리 낫습니다(회복 +50%)	claude	
+data_resident.0028	쉴 때 피로가 2배로 풀립니다. 맨바닥에서 자면 −8이 −12	claude	
+data_resident.0029	협공 피해 +15%. 관계가 1.5배 빨리 틀어집니다	astra	
+data_resident.0033	정비 +20%. 잔해·부서진 설비가 있는 방에서 기분 −4, 「방이 예쁘다」가 +4에서 +8	claude	
+data_resident.0036	관계가 1.5배 빨리 오릅니다. 혼자 일하면 일 −10%	astra	
+data_resident.0042	정비·요리 숙련이 2배 빨리 오릅니다. 재장전 시간 −25%	astra	
+data_resident.0044	체력 +15%, 등짐 +2. 배고픔이 1.5배 빨리 오릅니다	astra	
+data_resident.0048	가출하지 않습니다. 마왕님이 맞거나 울면 8초 동안 공격 속도 +25%. 승급전 승리 +12가 +18	mix	G안에서 끝 마침표만 뺌(원문 모양)
+data_resident.0100	사흘 내리 맨바닥에서 잤습니다	astra	
+data_resident.0101	휴게실 침대를 늘리세요	astra	
+data_resident.0104	사흘 내리 날버섯만 먹었습니다	astra	
+data_resident.0105	요리 한 접시를 먹이세요	astra	
+data_resident.0109	하루 휴식을 배정하세요	astra	
+data_resident.0112	친구가 다른 무리에 있습니다	astra	
+data_resident.0113	무리를 옮기세요	astra	
+data_resident.0114	협공 +5%p가 바로 붙습니다	astra	
+data_resident.0117	무리나 일터를 나누세요	astra	
+data_resident.0120	Lv3 이상인데 장비 칸이 비었습니다	astra	
+data_resident.0130	「방이 예쁘다」	claude	
+data_resident.0132	이틀 내리 쓰러졌습니다	astra	
+data_resident.0137	근무표 우선순위를 바꾸세요	astra	
+data_resident.0144	스킬 사용 불가, 경험치 0	astra	
+data_resident.0148	정예·보스가 4칸 안에 오면 물러납니다(승급전을 이기면 바로 풀림)	astra	
+data_tension.0002	「이 동굴에 큰 보물이 있다더라」 — 내일 등급이 한 칸 올라 더 센 적과 더 큰 수확이 옵니다.	claude	
+data_tension.0004	「별것 없는 동굴이더라」 — 내일 등급이 한 칸 내려 숨 돌릴 틈이 생깁니다.	claude	
+main.0086	먼저 몬스터를 누르세요	claude	
+main.0089	이 터는 {0}장에 열립니다	astra	
+main.0255	누르면 여기로 옮깁니다 · R 돌리기 · 우클릭 취소	astra	
+main.0257	방금 판 칸 — 값을 돌려받습니다	astra	
+main.0259	메울 수 없습니다: {0}	gemini	
+main.0261	우클릭: 다리 떼기(돌을 돌려받습니다)	astra	
+main.0262	{0} 놓기 — 길이 바뀌면 바로 보입니다	astra	
+main.0264	미끼 더미 — 보물 사냥꾼이 상자보다 가까우면 이쪽으로 옵니다	edit	G안에서 끝 마침표만 뺌(원문 모양)
+main.0266	순찰 지점 {0}/2 — 갈 곳을 누르세요 · 우클릭: 이대로 끝(0곳이면 순찰 풀기)	claude	
+main.0267	순찰을 줄 무리의 몬스터를 누르세요	claude	
+main.0270	보물상자 — 보물 사냥꾼이 여기로 옵니다. 누르면 옮깁니다	astra	
+main.0271	집사가 낮을 시작하는 자리 — 누르면 옮깁니다	astra	
+main.0272	설비 — 누르면 이 방 안에서 옮깁니다	astra	
+main.0273	미끼 더미 — 누르면 옮깁니다 · 우클릭 치우기	astra	
+main.0274	{0} ({1} Lv{2}) · {3} · 누르면 옮깁니다	astra	
+main.0276	혼자 — 다른 몬스터 곁에 두면 무리가 됩니다	astra	
+main.0277	{0} — 누르면 옮깁니다 · 우클릭 치우기{1}	astra	
+main.0282	비밀문(우리 편만 지나갑니다)	astra	
+mod_battle_hud.0010	싸움이 가장 큰 곳을 따라갑니다. X로 끄고, W A S D를 누르면 집사 따라가기로 돌아갑니다.	claude	
+mod_battle_hud.0013	살아 있는 유닛의 체력 × 공격 가중의 합입니다. 푸른 쪽이 수비, 붉은 쪽이 침입 전력입니다.	claude	
+mod_battle_hud.0015	가장 깊이 들어온 적이 옥좌까지 가는 길의 진행도입니다. 70%부터 주황, 90%부터 빨강입니다.	gemini	
+mod_battle_hud.0034	Tab으로도 닫습니다	astra	
+mod_battle_settle.0023	피해·쓰러뜨림·치유·버틴 양과 스킬을 점수로 묶어 가장 큰 몫을 한 쪽을 고릅니다.	gemini	
+mod_battle_settle.0045	이 하루를 물리고 어젯밤 설계부터 다시 합니다.	claude	
+mod_battle_settle.0046	이 하루를 물리고 어젯밤 설계부터 다시 합니다.\n오늘 낮에 얻은 것은 사라집니다.	claude	
+mod_equip.0034	비어 있음	claude	
+mod_equip.0037	비어 있습니다. 오른쪽 가방에서 장비를 누르면 낍니다.	gemini	
+mod_equip.0055	가방에서 이 캐릭터에게 가장 센 장비를 칸마다 낍니다. 잠근 장비를 낀 칸은 건드리지 않습니다.	claude	
+mod_equip.0066	누를 때마다 등급·세기·최근·종류·이름 순으로 바뀝니다.	claude	
+mod_equip.0068	고른 캐릭터가 낄 수 있는 장비만 봅니다(종족·역할 제한).	claude	
+mod_equip.0079	수치가 8%씩 오릅니다(고유 효과는 그대로). 대장간이 있어야 하고, +3부터는 대장간 단계가 필요합니다.	claude	
+mod_equip.0085	잠근 장비는 분해되지 않고, 자동 장착도 그 칸을 바꾸지 않습니다.	claude	
+mod_equip.0097	남는 장비가 없습니다. 정예·승급전에서 얻거나 {0}	claude	
+mod_equip.0119	캐릭터에게 장비를 끼고 가방을 정리합니다.	claude	
+mod_equip.0122	철광석·마석으로 장비를 만듭니다. 숫자는 지금 만들 수 있는 개수입니다.	gemini	
+mod_equip.0125	전리품 2개로 무작위 장비를 얻습니다.	claude	
+mod_equip.0128	가방의 장비를 누르면 고른 캐릭터에게 낍니다. 낀 칸을 누르면 벗습니다.	claude	
+mod_equip.0129	재료는 광맥·분해·전리품 녹이기에서 모읍니다.	claude	
+mod_equip.0130	감정한 장비는 바로 가방에 들어갑니다.	claude	
+mod_equip.0133	집사 먼저, 몬스터는 레벨이 높은 순으로 가방의 가장 센 장비를 낍니다.	claude	
+mod_equip.0146	캐릭터에게 장비를 끼고, 만들고, 강화합니다.	claude	
+mod_events.0040	누르면 그곳을 봅니다	claude	
+mod_facility.0004	{0}이 와 있습니다 — 오늘 밤 안에 거래하세요. {1}	claude	
+mod_facility.0007	누르면 이 방의 관리 창(올리기·바꾸기)을 엽니다.	claude	
+mod_facility.0011	대기열 맨 뒤에 올립니다.	claude	
+mod_facility.0013	대기열 맨 뒤에 세 번 올립니다.	claude	
+mod_facility.0024	순서를 한 칸 올립니다.	claude	
+mod_facility.0027	순서를 한 칸 내립니다.	claude	
+mod_facility.0029	대기열에서 뺍니다.	claude	
+mod_facility.0038	수프 한 그릇을 바칩니다. 마왕님 기분 +70.	claude	
+mod_facility.0045	설계 화면의 몰이 도구에서 술통 미끼로 씁니다.	claude	
+mod_facility.0048	밤에 행상인이 오면 120G에 팔 수 있습니다.	claude	
+mod_facility.0063	누르면 치웁니다(값의 절반이 돌아옵니다).	claude	
+mod_facility.0093	방마다 일손·재료·산출을 보고, 요리·양조 대기열과 장식을 다룹니다.	claude	
+mod_facility.0103	대기열{0}만들 요리·술의 순서를 정합니다{1}	claude	
+mod_info.0003	만난 몬스터·모험가·함정·조합·방·장비·사건·유물을 모아 봅니다.	claude	
+mod_info_records.0069	막대를 누르면 그날의 요약이 오른쪽에 뜹니다. 최근 120일을 남깁니다.	claude	
+mod_info_records.0070	달성하면 보상이 바로 들어옵니다.	claude	
+mod_info_tutor.0003	목표 상자를 줄이거나 펼칩니다.	claude	
+mod_info_tutor.0051	설계 열기·닫기 — 시간이 멈춥니다	gemini	
+mod_info_tutor.0109	직업{0}하는 일{1}성향{2}쓰러진 자리가 {3}처치실{4}이면 마력 2배와 시체를 얻고(경계도↑), {5}세뇌실{6}이면 포로가 됩니다. 그 밖에서는 쫓겨나며 며칠 뒤 「단골」로 다시 옵니다. 직업별 막는 법은 {7}도감(K){8}에 있습니다.	gemini	처치 대신 결과로 풀어 쓴 안
+mod_info_tutor.0118	지금 할 일 단계와, 처음 보는 것이 나오면 뜨는 설명 카드입니다. 켜면 단계 안내가 처음부터 다시 시작됩니다.	claude	
+mod_info_tutor.0123	단계 안내를 처음부터 다시 켭니다.\n이미 해 본 단계는 건너뜁니다.	claude	
+mod_lower.0011	{0}를 이 틈에 세웁니다	claude	
+mod_lower.0012	사다리 — 떨어진 적이 여기로 올라옵니다	claude	
+mod_notify.0008	{0}\n지난 경고와 소식을 다시 확인하세요. 키: M	edit	「다시 본다」→「확인하세요」(낱말 통일)
+mod_notify.0015	그 자리로 카메라를 옮깁니다.	claude	
+mod_notify.0016	관련 화면을 엽니다.	claude	
+mod_resident_pages.0040	밤 일도 낮 싸움도 하지 않습니다	astra	
+mod_resident_pages.0045	기분이 20 아래라 일을 안 합니다. 면담으로 달래세요	astra	
+mod_resident_pages.0047	{0}일 안에 달래지 못하면 짐을 싸서 나갑니다	astra	
+mod_resident_pages.0050	들어주는 법: {0}\n{1}일 안에 안 들어주면 화가 납니다	astra	
+mod_resident_pages.0052	오늘 밤은 쉽니다	gemini	
+mod_resident_pages.0054	배고픔이 80 이상이라 일이 느리고 낮에 약합니다. 버섯·요리를 먹여 보세요	claude	
+mod_resident_pages.0056	{0} 이상이면 식탁으로 먹으러 갑니다	astra	
+mod_resident_pages.0058	피로 70 이상: 일이 느려지고 낮에 약합니다. 침대에서 쉬어야 합니다	astra	
+mod_resident_pages.0060	생각 「월급 밀림」이 기분을 깎습니다	astra	
+mod_resident_pages.0071	정원은 경비실·연구·숙소 늘리기로 늘립니다	astra	
+mod_resident_pages.0078	기분이 20 아래라 일을 안 합니다	astra	
+mod_resident_pages.0080	근무표에 일이 배정된 주민. 근무표 탭에서 바꿉니다	astra	
+mod_resident_pages.0090	고용한 주민에게 날마다 나가는 골드(잠들 때)	claude	
+mod_resident_pages.0091	밤이 흐르는 동안 값이 계속 바뀝니다	astra	
+mod_resident_pages.0096	누르면 {0} 순으로 정렬합니다	astra	
+mod_resident_pages.0106	\n지금 하는 일이 아니라 1순위 일의 값입니다	astra	
+mod_resident_pages.0107	눌러서 상세창을 엽니다	astra	
+mod_resident_pages.0110	생각의 합. 상세창에서 이유를 확인하세요	edit	「본다」→「확인하세요」(낱말 통일)
+mod_resident_pages.0112	{1} 이상이면 먹으러 갑니다	astra	
+mod_resident_pages.0114	70 이상이면 지쳐서 침대로 갑니다	astra	
+mod_resident_pages.0116	창을 닫고 이 주민이 있는 곳으로 화면을 옮깁니다	claude	
+mod_resident_pages.0120	{1}\n모든 주민의 근무표를 덮어씁니다	claude	
+mod_resident_pages.0121	{0}: 모든 주민의 근무표를 비우고 쉬게 합니다.	claude	
+mod_resident_pages.0127	모든 주민의 {1} 우선순위를 한 칸 올립니다	claude	
+mod_resident_pages.0129	모든 주민의 {1} 우선순위를 한 칸 내립니다	claude	
+mod_resident_pages.0150	누가 무슨 일을 먼저 할지 정합니다	claude	
+mod_resident_pages.0155	머리글을 누르면 정렬 · 줄을 누르면 상세창 · 눈 모양은 그 주민에게 화면을 옮깁니다	astra	
+mod_resident_pages.0156	칸을 누르면 우선순위가 돕니다(오른쪽 클릭은 거꾸로). 3이 가장 먼저 합니다	astra	
+mod_resident_pages.0157	앙숙이 한 무리에 있으면 기분이 깎입니다	claude	
+mod_resident_pages.0176	특성 때문에 지금 이어지는 기분(조건이 사라지면 없어집니다)	claude	
+mod_resident_pages.0182	요구를 들어주거나 보너스·요리·휴가로 달래세요	claude	
+mod_resident_pages.0188	특성 {0}일·싸움·기분·관계에 조금씩 작용합니다{1}	gemini	
+mod_resident_pages.0199	이 주민의 이름을 바꿉니다	claude	
+mod_resident_pages.0208	밤에 하루 한 번, 기분 +6(심술은 절반). 곁에서 E로도 됩니다	astra	
+mod_resident_pages.0217	보너스·요리·휴가로 달래세요	claude	
+mod_resident_pages.0220	{0} 내보냅니다.\n다시 데려올 수 없습니다.	claude	
+mod_resident_pages.0234	{1}\n눌러서 장비 화면을 엽니다	astra	
+mod_resident_pages.0240	지금 무리에서 켜진 시너지가 없습니다.	claude	
+mod_resident_pages.0290	그 대상이 사라졌습니다.	claude	
+mod_resident_pages.0310	그 주민이 이제 없습니다.	claude	
+mod_resident_pages.0315	요구를 들어줍니다 — {0}	astra	
+mod_resident_pages.0317	직접 해결하세요: {0}	claude	
+mod_resident_pages.0318	요리 없음 — 주방에서 만드세요	claude	
+mod_resident_pages.0323	골드 부족({0}G 필요)	claude	
+mod_resident_pages.0329	요구를 거절합니다	astra	
+mod_resident_pages.0332	이 요구는 사라지지만 「요구를 무시당했다」 생각이 남습니다	claude	
+mod_resident_pages.0343	마석 1개로 {0} 됩니다.	claude	
+mod_resident_pages.0346	같은 종 Lv3 이상이 셋 있어야 합니다	claude	
+mod_resident_pages.0355	{0}밤 일 배정은 근무표에서 합니다	claude	
+mod_resident_pages.0363	숙소 늘리기{0}정원 +1 · 지금 {1}마리{2}살수록 비싸집니다.{3}	claude	
+mod_resident_pages.0379	{0} 풀어 줍니다.\n세뇌할 기회는 사라집니다.	claude	
+mod_resident_pages.0383	{0}탄생{1} — 시체 2구와 마석 1개로 상위 몬스터(동굴 오우거·그림자) 하나. 월급이 없습니다.{2}	gemini	
+mod_resident_pages.0391	자리·무리는 설계 화면(B)에서 몬스터를 눌러 옮기세요. 지친 몬스터(피로 70 이상)는 낮에 약하니 근무표에서 쉬게 하세요.	claude	
+mod_route.0015	열기	claude	
+mod_route.0016	잠그기	claude	
+mod_route.0018	(길드가 가짜로 적었습니다)	gemini	
+mod_route.0019	허수아비 함정 — 신중한 파티만 속습니다 · 우클릭 치우기	claude	
+mod_route.0020	소문 수첩에 적힌 함정 — 신중한 파티가 피해 갑니다(옮기면 지워집니다)	claude	
+mod_route.0024	누르면 횃불을 다시 켭니다	claude	
+mod_route.0025	누르면 횃불을 끕니다 — 신중한 파티는 꺼리고 도적은 끌립니다. 어두운 터의 첫 공격은 기습입니다	claude	
+mod_route.0026	{0} — 바뀔 길이 보입니다	claude	
+mod_saves_ui.0025	지금 게임을 이 칸에 담습니다. 키: {1}	claude	
+mod_saves_ui.0034	이 칸을 .json 파일로 내려받습니다. 다른 곳에서 가져오기로 불러올 수 있습니다.	claude	
+mod_saves_ui.0038	이 칸을 비웁니다.	claude	
+mod_saves_ui.0048	내보낸 .json 저장 파일을 빈 수동 칸에 넣습니다.	claude	
+mod_settings.0009	{0}와(과) 같은 키입니다. 같은 때에 둘이 함께 동작할 수 있습니다.	claude	
+mod_settings.0010	새 키를 누르세요 · Esc 취소	claude	
+mod_settings.0013	누른 뒤 새로 쓸 키를 누르세요.	claude	
+mod_settings.0034	브라우저 창을 가득 채웁니다. 다시 누르면 돌아옵니다. (키: F11)	claude	
+mod_settings.0065	모든 저장 칸을 .json 파일 하나로 내려받습니다.	claude	
+mod_settings.0069	내보낸 .json 파일을 빈 수동 칸에 넣습니다.	claude	
+mod_settings.0073	소리·화면·게임 설정을 처음 값으로 되돌립니다. 저장과 키 설정은 그대로입니다.	claude	
+mod_settings.0075	소리·화면·게임 설정을 처음 값으로 되돌립니다.\n저장 파일과 바꾼 키는 그대로입니다.	claude	
+mod_settings.0079	수동·자동·빠른 저장 칸을 모두 비웁니다. 되돌릴 수 없습니다.	claude	
+mod_settings.0082	저장 {0}칸을 모두 지우려 합니다.\n지우기 전에 파일로 내보내 두면 나중에 되살릴 수 있습니다.	claude	
+mod_settings.0090	바꾼 키를 모두 처음으로 되돌립니다.	claude	
+mod_settings.0093	키 이름 옆 「바꾸기」를 누르고 새 키를 누르세요. 겹치는 키는 붉게 표시됩니다.	claude	
+mod_settings.0094	바꾸는 즉시 적용되고 저장됩니다.	claude	
+mod_shell.0011	칸을 골라 저장합니다. F5는 빠른 저장입니다.	claude	
+mod_shell.0032	지난 경고와 소식을 다시 확인하세요.	edit	「다시 본다」→「확인하세요」(낱말 통일)
+mod_shell.0033	칸을 골라 저장합니다. 낮 전투 중에는 저장할 수 없습니다.	claude	
+mod_shell.0037	모든 단축키를 확인하세요.	edit	「본다」→「확인하세요」(낱말 통일)
+mod_tension.0003	이 무리에 정예 {0}명이 낍니다.	gemini	
+mod_tension.0008	끝났습니다.	gemini	
+mod_tension.0009	지금 {0}명이 성 안에 있습니다.	claude	
+mod_tension.0010	{0}초 뒤에 옵니다. {1}로 일찍 부를 수 있습니다.	claude	
+mod_tension.0011	앞 무리가 줄거나 시간이 지나면 옵니다.	claude	
+mod_tension.0015	길드가 이 동굴에 매긴 등급입니다. 잘 막으면 오르고(더 센 적, 더 큰 수확) 많이 새면 내려갑니다. 이 장의 범위는 {1}~{2}입니다.\n{3}	claude	
+mod_tension.0016	아직 평가가 없습니다.	claude	
+mod_tension.0017	\n경계도가 등급을 {0}칸 밀어 올리고 있습니다.	gemini	
+mod_tension.0024	집사 둘레의 적을 밀어냅니다. 구덩이·벽 쪽으로 몰아 보세요.	claude	
+mod_tension.0027	짧게 내달립니다. 그동안 무적입니다.	claude	
+mod_tension.0031	연쇄·쓰러뜨림으로 찹니다. 가득 차면 {0}초 동안 마법 탄이 {1}배 빨라지고 모두 꿰뚫으며, 충격파 쿨타임이 사라집니다.	mix	처치→쓰러뜨림(G안) + 「빨라지고」(C안)
+mod_tension.0034	옥좌 방에 적이 있거나 마왕님·몬스터가 맞을수록 찹니다. 터뜨리면 {0}칸 안의 적이 {1}칸 밀려나 {2}초 기절하고, 업힌 마왕님과 금화 자루를 떨어뜨립니다.	claude	
+mod_tension.0037	왼쪽 클릭으로 몬스터·마왕님을 집어 옮깁니다. 쓴 칸은 {0}초에 하나씩 찹니다.	claude	
+mod_tension_pages.0010	길드가 이 동굴에 매긴 등급입니다. 잘 막으면 오르고(더 센 적, 더 큰 수확), 많이 새면 내려갑니다.	claude	
+mod_tension_pages.0012	밝게 보이는 칸이 이 장에서 오르내릴 수 있는 범위입니다.	claude	
+mod_tension_pages.0041	 (한 번 더 누르면 거둡니다)	claude	
+mod_tension_pages.0069	이 배치 그대로 낮만 다시 합니다.	claude	
+mod_tension_pages.0072	어젯밤 설계부터 다시 합니다.	claude	
+mod_undo.0002	되돌릴 설계 없음	claude	
+mod_undo.0004	마지막 설계를 되돌립니다. 쓴 값도 돌려받습니다.\n되돌릴 수 있는 설계 {0}개(최대 {1})	claude	
+mod_undo.0006	다시 할 설계 없음	claude	
+mod_undo.0008	방금 되돌린 설계를 다시 합니다.	claude	
+mod_undo.0010	바꾼 설계 없음	claude	
+mod_undo.0012	설계 화면을 연 때의 상태로 돌립니다. 이것도 되돌리기로 취소할 수 있습니다.	claude	
+mod_undo.0013	{0}번 되돌릴 수 있습니다	astra	
+trap_preview.0007	앞이 막힘	claude	
+trap_preview.0012	짝 문을 하나 더 놓습니다	astra	
+trap_preview.0013	짝 문 — 옥좌에서 먼 쪽으로만 보냅니다	claude	
+ui.0007	파면 돌이 나옵니다	claude	
+ui.0008	좌클릭으로 팝니다(돌이 나옵니다). 우클릭으로 메웁니다.	claude	
+ui.0009	두 터 사이를 잇습니다	astra	
+ui.0010	이웃한 두 터 사이 틈에 놓습니다. 우클릭으로 뗍니다.	claude	
+ui.0012	우리 편만 지나는 다리입니다. 도적이 찾아내면 모험가도 씁니다.	claude	
+ui.0015	방을 누르면 올리거나 다른 방으로 바꿉니다.	claude	
+ui.0017	보물 사냥꾼을 끌어들입니다	astra	
+ui.0018	전리품을 놓아 보물 사냥꾼의 길을 꺾습니다. 가져가면 사라집니다.	claude	
+ui.0021	몬스터를 누른 뒤 갈 곳을 두 곳까지 정합니다. 무리가 그 사이를 돕니다.	claude	
+ui.0024	함정 배치를 저장하고 불러옵니다.	claude	
+ui_hud.0012	\n상한 {0} — 창고를 지으면 늘어납니다.	claude	
+ui_hud.0016	끝장내거나 세뇌하면 오릅니다. 높아지면 토벌대가 옵니다.	edit	「처치·세뇌를 하면」→ 처치 대신 풀어 씀(경계도는 처치실에서 끝장낼 때 오름)
+ui_hud.0026	집사 둘레의 적을 밀어냅니다.	claude	
+ui_hud.0029	모든 무리를 옥좌 앞으로 부릅니다. 다시 누르면 제자리로 돌아갑니다.	claude	
+ui_hud.0032	시간을 멈추고 살핍니다.	claude	
+ui_hud.0034	낮의 빠르기를 ×1 → ×1.5 → ×2로 바꿉니다. 1·2·3 키로 바로 고릅니다.	mix	C안 「바꿉니다」 + G안 「고릅니다」(늘 되는 일)
+ui_hud.0037	지금 모험가들이 가려는 길을 잠깐 보여 줍니다.	claude	
+ui_hud.0044	길·함정·무리를 짭니다. 시간이 멈춥니다.	claude	
+ui_hud.0049	마력으로 새 함정·능력을 엽니다.	claude	
+ui_hud.0052	함정을 강화하고 전리품을 녹입니다.	claude	
+ui_hud.0057	게시판에서 내일 올 파티를 고릅니다. 고르면 아침이 됩니다.	claude	
+ui_hud.0086	마력 {0} 걸면 {1}일 뒤 낮에 승급전이 열립니다. 이기면 다음 장으로 넘어갑니다.	gemini	
+ui_hud.0104	놓은 함정 / 놓을 수 있는 수. 칸막이는 세지 않습니다.	claude	
+ui_hud.0113	골드 부족	claude	
+ui_hud.0115	놓을 수 있는 함정 수를 하나 늘립니다. 살수록 비싸집니다.	gemini	
+ui_hud.0118	지금 놓인 함정 배치를 이 틀에 담습니다.	claude	
+ui_hud.0120	저장한 배치 없음	claude	
+ui_hud.0122	담아 둔 배치대로 함정을 놓습니다(값이 듭니다).	claude	
+ui_hud.0128	놓인 것을 누르면 집어서 옮깁니다.\n치웠다 다시 놓아도 쓴 횟수는 그대로입니다.\n바뀐 길은 바로 보입니다.	claude	
+ui_screens.0034	화면 위의 「할 일」 줄을 더 보여 주지 않습니다.	claude	
+ui_screens.0081	직업{0}하는 일{1}쓰러진 자리가 {2}처치실{3}이면 마력 2배와 시체를 얻고(경계도↑), {4}세뇌실{5}이면 포로가 됩니다. 그 밖에서는 쫓겨나며 며칠 뒤 「단골」로 다시 옵니다.	gemini	처치 대신 결과로 풀어 쓴 안
+ui_screens.0092	승급전에서 이기면 얻습니다.	claude	
+ui_screens.0094	그 일을 할 방이 없음	claude	
+ui_screens.0095	원정 중	claude	
+ui_screens.0096	다쳐서 쉬어야 함	claude	
+ui_screens.0106	마지막 한 마리는 내보낼 수 없음	gemini	
+ui_screens.0108	{0}숙소 늘리기{1}정원 +1 · 지금 {2}마리{3}살수록 비싸집니다.{4}	claude	
+ui_screens.0110	{0} 풀어 줍니다. 세뇌할 기회는 사라집니다.	claude	
+ui_screens.0115	자리·무리는 설계 화면(B)에서 몬스터를 눌러 옮기세요. 가까이 붙여 두면 한 무리가 됩니다. 지친 몬스터(피로 70 이상)는 낮에 약하니 「쉬기」를 누르세요.	claude	
+ui_screens.0118	{0}함정 한도 +1{1}지금 {2}/{3}살수록 비싸집니다.{4}	claude	
+ui_screens.0124	함정 강화는 그 종류 전체에 적용됩니다	claude	
+ui_screens.0125	장비 제작·강화·분해·감정은 장비 화면에서 합니다.	claude	
+ui_screens.0126	장비를 끼고, 만들고, 강화하고, 감정합니다.	claude	
+ui_screens.0138	{0} 헐고 {1} 바꿉니다.\n올린 단계는 사라지고, 지은 값의 절반만 돌려받습니다.	claude	
+ui_screens.0162	안 붙입니다 — 쉬는 날(월급 절반)	gemini	
+ui_screens.0163	안 붙입니다(쉬는 날)	gemini	
+ui_screens.0165	의뢰서를 안 붙이면 메인 파티가 오지 않습니다. 그날 월급은 절반입니다.	claude	
+ui_screens.0167	마력 부족	claude	
+ui_screens.0169	마력 {0} 들여 의뢰서 석 장을 새로 뽑습니다.	claude	
+ui_screens.0179	{0} 떠남{1}마리 · 내일 밤 귀환{2}	claude	
+ui_screens.0196	이대로 잘까요?	claude	
+ui_screens.0197	{0}\n\n이대로 자면 내일 낮을 그대로 맞습니다.	claude	
+data_info.0019	집사 움직이기	claude	
+data_info.0020	밤에는 집사 라카즈엘이 일합니다. 걸어 다니며 동굴을 둘러보세요.	claude	
+data_info.0021	버섯 거두기	claude	
+data_info.0022	옥좌 방 오른쪽 아래 문으로 나가 버섯밭에 가 보세요. 가까이 가면 저절로 거둡니다.	claude	
+data_info.0023	수레에 내려놓기	claude	
+data_info.0024	옥좌 옆 수레로 돌아가면 짐을 내립니다. 몬스터는 매일 버섯을 먹습니다.	astra	
+data_info.0025	설계 화면 열기	claude	
+data_info.0026	시간이 멈추고, 모험가가 올 길이 노란·빨간 줄로 보입니다.	claude	
+data_info.0027	칸막이로 길 꺾기	claude	
+data_info.0028	입구 옆 빈 방의 길 위에 칸막이를 놓아 보세요. 길이 꺾입니다.	claude	
+data_info.0029	구덩이 놓기	claude	
+data_info.0030	바닥 함정 탭에서 구덩이를 골라 길 옆 칸에 놓아 보세요.	claude	
+data_info.0031	미는 판으로 밀어 넣기	claude	
+data_info.0032	미는 판을 길 위에 놓고 구덩이 쪽으로 돌려 보세요. 「구덩이로!」가 뜨면 성공입니다.	claude	
+data_info.0033	몬스터를 길목에 놓기	claude	
+data_info.0034	몬스터 넷은 한 무리입니다(초록 선). 하나를 눌러 길목에 놓아 보세요. 가까이 두면 같이 싸웁니다.	claude	
+data_info.0036	설계 끝내고 잠들기	claude	
+data_info.0037	준비가 되면 설계를 닫고 잠들어 보세요. 내일 올 파티는 게시판에서 고릅니다.	claude	
+data_info.0038	집사를 길목에 세우기	claude	
+data_info.0039	모험가가 옵니다! 집사를 길목에 세워 보세요. 마법이 저절로 나갑니다.	claude	
+data_info.0040	충격파로 밀어내기	claude	
+data_info.0041	모험가를 구덩이·벽 쪽으로 미세요. 위험하면 대시로 빠지세요.	astra	
+data_info.0042	눌러서 집어 옮기기	gemini	
+data_info.0043	마왕님과 몬스터를 눌러 집어 옮기세요. 모험가 위에 놓으면 내려꽂습니다.	astra	
+data_info.0044	비어 가는 함정 채우기	claude	
+data_info.0045	쓴 함정은 비어 갑니다. 밤에 그 곁을 지나가면 철광석으로 채워집니다. 장부(오른쪽 위)에서 확인하세요.	claude	
+data_info.0046	광맥 굴 짓기	claude	
+data_info.0047	설계에서 빈 터를 눌러 광맥 굴을 지어 보세요. 철광석과 돌이 나옵니다.	claude	
+data_info.0048	승급전 준비하기	claude	
+data_info.0049	마력이 모이면 승급전을 걸 수 있습니다(3일 뒤 이름 있는 적). 잠들 때 게시판에서 내일 올 파티를 고르세요.	claude	
+data_info.0050	함정 연쇄!	claude	
+data_info.0051	한 모험가가 서로 다른 함정에 연달아 걸리면 연쇄입니다.	claude	
+data_info.0052	단계마다 피해와 수확이 늘어납니다.	claude	
+data_info.0053	함정은 이어서 놓는 쪽이 더 셉니다.	claude	
+data_info.0054	몬스터 부상	claude	
+data_info.0055	쓰러진 몬스터는 며칠 동안 다친 채 힘이 약해집니다.	gemini	
+data_info.0056	쉬게 하면 빨리 낫습니다. 다친 몬스터는 낮에 나서지 못합니다.	claude	
+data_info.0057	근무 현황(J)에서 누가 다쳤는지 확인하세요.	edit	주민 현황→근무 현황(PM 낱말 통일)
+data_info.0058	주민 요구	gemini	
+data_info.0059	불만이 쌓이면 주민이 원하는 것을 말합니다.	claude	
+data_info.0060	들어주면 기분이 오르고 작은 보상을 받습니다.	claude	
+data_info.0061	내버려 두면 태업하고, 더 쌓이면 가출합니다.	claude	
+data_info.0062	주민 태업	claude	
+data_info.0063	기분이 많이 나빠지면 태업합니다. 낮에도 힘이 빠집니다.	claude	
+data_info.0064	먹이·잠자리·월급을 살펴보고, 면담으로 달래 보세요.	claude	
+data_info.0065	근무 현황(J)에서 기분의 이유(생각)를 확인하세요.	edit	주민 현황→근무 현황
+data_info.0066	기력 가득 참	gemini	
+data_info.0067	몬스터는 때리고 맞으면 기력이 찹니다.	claude	
+data_info.0068	가득 차면 종마다 다른 스킬을 씁니다.	claude	
+data_info.0069	같은 무리끼리 어울리면 시너지가 켜집니다.	claude	
+data_info.0070	이름 붙은 조합 발견!	claude	
+data_info.0071	함정을 정해진 순서로 이으면 조합이 됩니다.	claude	
+data_info.0072	처음 만들 때마다 마력을 얻습니다.	claude	
+data_info.0073	찾은 조합은 도감(K)의 「조합」 탭에 남습니다.	claude	
+data_info.0074	장비 획득!	claude	
+data_info.0075	정예·승급전 대장·메인 파티가 장비를 떨어뜨립니다.	claude	
+data_info.0076	장비 화면(I)에서 집사와 몬스터에게 끼워 보세요.	claude	
+data_info.0077	대장간이 있으면 강화하고 새로 만들 수 있습니다.	claude	
+data_info.0078	마왕님 납치!	claude	
+data_info.0079	도둑이 마왕님을 업고 출구로 달아납니다.	claude	
+data_info.0080	출구에 닿으면 그날 낮은 패배입니다.	claude	
+data_info.0081	납치범을 쓰러뜨리거나 함정·충격파로 흔들어 보세요.	claude	
+data_info.0082	이름 있는 적	claude	
+data_info.0083	승급전의 대장은 이름과 기술이 있습니다.	claude	
+data_info.0084	기술을 쓰기 전에 예고(빨간 칸)가 뜹니다.	claude	
+data_info.0085	예고를 보고 몬스터를 비켜 세우거나 기술을 끊어 보세요.	claude	
+data_info.0086	먹이 부족	claude	
+data_info.0087	몬스터는 밤마다 버섯을 먹습니다.	claude	
+data_info.0088	버섯이 모자라면 굶어서 기분과 힘이 떨어집니다.	claude	
+data_info.0089	버섯밭에 들러 거두세요. 밭을 넓히면 더 자랍니다.	claude	
+data_info.0090	마왕님 기분 하락	claude	
+data_info.0091	마왕님은 기분이 나쁘면 낮에 돌아다니며 떼를 씁니다.	claude	
+data_info.0092	변덕을 들어주거나 공물을 바치면 기분이 오릅니다.	claude	
+data_info.0093	푹신한 옥좌 같은 연구도 도움이 됩니다.	claude	
+data_info.0094	단골 등장!	claude	
+data_info.0095	쫓겨난 메인 파티원은 며칠 뒤 더 세져서 돌아옵니다.	claude	
+data_info.0096	쫓아낸 함정 자리를 기억해 그 곁을 피합니다.	claude	
+data_info.0097	게시판에 「또 왔다!」 의뢰로 올라옵니다.	claude	
+data_info.0098	포로 획득!	claude	
+data_info.0099	세뇌실에서 쓰러진 모험가는 포로가 됩니다.	claude	
+data_info.0100	밤에 마력을 써서 동료로 만들 수 있습니다.	claude	
+data_info.0101	대신 길드 경계도가 오릅니다.	claude	
+data_info.0102	새 입구 열림	claude	
+data_info.0103	모험가가 오는 입구가 늘었습니다.	claude	
+data_info.0104	입구마다 다른 길로 들어와 옥좌를 노립니다.	claude	
+data_info.0105	모든 입구에서 옥좌까지 길이 하나는 있어야 합니다.	claude	
+data_info.0106	승급전 가능	gemini	[어려움] 승급전 가능 vs 걸기 용어 불일치 고민
+data_info.0107	마력이 충분히 모였습니다. 걸면 3일 뒤 이름 있는 적이 옵니다.	claude	
+data_info.0108	이기면 마왕의 힘이 오르고 새 장이 열립니다.	claude	
+data_info.0109	준비가 끝났다 싶을 때 마력 창에서 거세요.	claude	
+main.0218	{0} 로 집사를 움직여 보세요	claude	
+main.0219	옥좌 방 {0}오른쪽 아래 문{1}으로 나가 {2}버섯밭{3}에 가 보세요 — 가까이 가면 저절로 거둡니다	gemini	
+main.0220	옥좌 옆 {0}수레{1}로 돌아가면 짐이 내려집니다 (몬스터는 매일 버섯을 먹습니다)	claude	
+main.0221	{0} 를 눌러 {1}설계 화면{2}을 열어 보세요 — 시간이 멈춥니다. 노란·빨간 줄이 모험가가 올 길입니다	mix	C 문장에 원문의 줄표 모양 유지
+main.0222	칸막이{0}({1})를 골라 입구 옆 {2}빈 방의 길 위{3}에 놓아 보세요 — 길이 꺾입니다	gemini	
+main.0223	{0} 로 {1}바닥 함정{2} 탭 → {3}구덩이{4}({5})를 길 {6}옆 칸{7}에 놓아 보세요	claude	
+main.0224	미는 판{0}({1})을 길 위에 놓고 {2} 로 구덩이 쪽으로 돌려 보세요 — {3}「구덩이로!」{4}가 뜨면 성공입니다	mix	C 문장에 줄표 유지
+main.0225	몬스터 넷은 {0}한 무리{1}입니다(초록 선). 하나를 눌러 {2}길목{3}에 놓아 보세요 — 가까이 두면 같이 싸웁니다	mix	C 문장에 줄표 유지
+main.0227	모험가가 옵니다! {0} 로 집사를 길목에 세워 보세요. 마법이 저절로 나갑니다 · {1} 길 보기 · {2} 전체 보기	claude	
+main.0229	마왕님·몬스터를 {0}눌러서 집어{1} 옮겨 보세요(무리는 통째로 따라옵니다). 모험가 위에 놓으면 내려꽂습니다	claude	
+main.0230	쓴 함정은 {0}비어 갑니다{1}. 밤에 그 곁을 지나가면 {2}철광석{3}으로 채워집니다. 장부(오른쪽 위)를 확인하세요	claude	
+main.0231	설계({0})에서 {1}빈 터{2}를 눌러 {3}광맥 굴{4}을 지어 보세요 — 철광석과 돌이 나옵니다	gemini	
+main.0232	마력이 모이면 {0}승급전 걸기{1}(3일 뒤 이름 있는 적). 잠들 때 {2}게시판{3}에서 내일 올 파티를 고르세요	claude	
+main.0234	승급전:{0} — 예고(빨간 칸)가 뜨면 비켜 세우세요	claude	
+main.0237	먹이 부족{0} ({1}/{2}) — 버섯밭에 들러 보세요	claude	
+main.0238	부서진 것{0}이 있습니다 — 곁에 서 있으면 고칩니다(돌·철광석)	claude	
+main.0239	빈 함정 {0}개{1} — 곁을 지나가면 채웁니다(철광석 {2})	claude	
+mod_info_tutor.0010	단골 귀환	claude	
+mod_info_tutor.0012	의뢰: 잠들 때 게시판에서 고르세요	claude	
+mod_info_tutor.0016	{0} 등장	astra	
+mod_info_tutor.0019	도감(K)에서 다시 볼 수 있습니다.	claude	
+mod_info_tutor.0020	새 방 건설 가능	claude	
+mod_info_tutor.0021	새 함정 사용 가능	claude	
+mod_info_tutor.0025	보여 줄 안내 없음	claude	
+mod_info_tutor.0026	설정에서 「튜토리얼 안내」를 끌 수 있습니다. 도움말에서 다시 볼 수 있습니다.	claude	
+mod_info_tutor.0036	충격파 — 주변을 밉니다(낮)	claude	
+mod_info_tutor.0042	멈춤(보기만 함)	claude	
+mod_info_tutor.0057	{0}작은 지도를 누르면 그곳을 봅니다.	claude	
+mod_info_tutor.0067	밤 {0}초 동안 걸어 다니며 {1}함정 재장전{2}(철광석), {3}수리{4}, {5}버섯{6}, {7}광맥{8}, {9}잔해(돌){10}, {11}요리{12}를 합니다. 다 할 수는 없으니 골라서 하세요. 설계 화면은 시간이 멈춥니다. 모든 키의 목록은 {13}F1{14}에서 볼 수 있습니다.	claude	
+mod_info_tutor.0068	{0}함정과 조합의 전체 목록은 {1}도감(K){2}에서 볼 수 있습니다.	claude	
+mod_info_tutor.0070	모험가는 {0}값이 싼 길{1}로 옵니다. 방을 넓히고 칸막이로 꺾어 길을 길게 만들면 함정 앞을 더 오래 지납니다. 길을 완전히 막을 수는 없습니다.	claude	
+mod_info_tutor.0072	파티는 대장의 직업에 따라 길을 고릅니다. {0}돌격{1}은 가장 짧은 길, {2}신중{3}은 아는 위험을 피하는 길, {4}탐욕{5}은 보물 쪽, {6}추적{7}은 몬스터 쪽으로 갑니다. 미끼와 이정표로 고르는 길을 바꿔 보세요.	claude	
+mod_info_tutor.0074	한 모험가가 {0}초 안에 걸린 {1}서로 다른 것{2}의 수가 단계입니다. 단계마다 받는 피해 +{3}%, 쓰러질 때 수확은 2단 ×1.5 · 3단 ×2 · 4단 ×2.5 · 5단 ×3. 함정은 흩어 놓기보다 {4}이어 놓는 쪽{5}이 셉니다.	claude	
+mod_info_tutor.0075	칸을 차지하는 {0}장치{1}는 줄 안에 적이 머무는 동안 계속 작동합니다. 칸막이로 길을 꺾어 줄을 따라 오래 걷게 하면 여러 번 맞습니다.	claude	
+mod_info_tutor.0076	죽지 않고 기어 올라옵니다. 한 번 본 구덩이는 피해 가지만, 밀려 들어가면 무조건 빠지고 더 아픕니다. {0}미는 판{1}과 이으면 강합니다.	claude	
+mod_info_tutor.0078	쓴 함정은 비어 갑니다. 밤에 그 곁을 지나가면 {0}철광석{1}으로 채워지고, 부서진 것은 돌·철광석으로 고칩니다. 장부(오른쪽 위)에서 확인하세요.	claude	
+mod_info_tutor.0081	설계 화면에서 서로 가까이(2칸 반) 둔 몬스터끼리 한 무리입니다. 선으로 이어 보입니다.	claude	
+mod_info_tutor.0083	한 마리가 적을 보거나 맞으면 무리 전체가 달려듭니다.	claude	
+mod_info_tutor.0087	체력이 35% 아래로 내려가면 뒤로 빠지고 성한 동료가 나섭니다.	claude	
+mod_info_tutor.0090	때리고 맞으면 차고, 가득 차면 종마다 다른 스킬을 씁니다.	claude	
+mod_info_tutor.0092	같은 무리의 종족·역할이 맞으면 켜집니다. 편성을 바꾸면 결과가 달라집니다.	claude	
+mod_info_tutor.0094	마법사의 화염구는 한꺼번에 맞는 수가 많을수록 아픕니다. 한 곳에 모으지 마세요.	claude	
+mod_info_tutor.0097	기분은 「생각」 목록으로 정해집니다. 잠자리·먹이·월급·친구가 영향을 줍니다.	claude	
+mod_info_tutor.0099	누가 무슨 일을 할지 우선순위로 정하세요(J). 밤에 일터로 걸어가 일합니다.	claude	
+mod_info_tutor.0101	불만이 쌓이면 요구합니다. 들어주면 보상, 안 들어주면 태업·가출.	claude	
+mod_info_tutor.0104	주민은 배고프면 식탁에서 버섯을 먹습니다.	claude	
+mod_info_tutor.0106	고용한 몬스터는 월급을 받습니다. 밀리면 기분이 나빠집니다.	claude	
+mod_info_tutor.0108	쓰러지면 다칠 수 있고, 며칠 약해집니다. 쉬게 하면 빨리 낫습니다.	claude	
+mod_info_tutor.0113	모두 완료	claude	
+mod_info_tutor.0115	게임을 시작하면 단계가 진행됩니다	claude	
+mod_info_tutor.0126	새 방 열림	claude	
+mod_info_tutor.0127	새 함정 열림	claude	
+mod_info_tutor.0128	처음 보는 것이 나오면 한 번만 뜨는 설명입니다. 본 카드는 여기서 다시 볼 수 있습니다.	claude	
+mod_info_tutor.0129	아직 본 안내 카드가 없습니다. 처음 보는 것이 나오면 이곳에 쌓입니다.	claude	
+mod_info_tutor.0133	앞으로 볼 안내 카드는 {0}장 남았습니다.	claude	
+mod_settings.0059	창이 가려지면 멈춤|다른 창을 보거나 탭을 옮기면 낮·밤을 멈추고 메뉴를 엽니다.	claude	
+mod_settings.0061	튜토리얼 안내|처음 사흘의 「할 일」 줄과 처음 보는 것의 안내. 켜면 처음부터 다시 알려 줍니다.	gemini	
+content.0001	연구 「되살리기」 필요	claude	
+content.0002	처치실 필요	claude	
+content.0003	정원 가득 참	claude	
+content.0004	시체 1 · 마력 30 필요	claude	
+content.0006	보육실 필요	claude	
+content.0008	연구 「망자의 서」 필요	claude	
+content.0009	재료 부족	claude	
+content.0011	세뇌실 3단계 필요	claude	
+content.0013	마력 {0} 필요	claude	
+data_items.0201	모든 무리의 손이 빨라집니다.	claude	
+flow.0001	집사가 숨겨 둔 비상금 +80G (「…못 본 걸로 해 주십시오.」)	claude	
+flow.0002	월급 부족({0}/{1}G) — 이번에는 넘어갑니다	claude	
+flow.0004	{0} 월급 밀림 ({1}일째) — 기분이 나빠집니다	claude	
+flow.0008	빈 함정 {0}개 · 부서진 것 {1}개를 그대로 두고 잤습니다	gemini	
+flow.0009	원정대({0})가 떠나 있습니다 — 오늘 낮에는 없습니다	gemini	
+main.0051	내일 낮이 승급전입니다	gemini	
+main.0052	살림을 하고, 길을 짜 보세요	gemini	
+main.0053	채우고, 고치고, 길을 짜 보세요	gemini	
+main.0056	메인 파티가 옵니다	gemini	
+main.0057	침공 시작	claude	
+main.0058	배치 틀 {0}번에 지금 함정 배치를 저장했습니다	gemini	
+main.0059	배치 틀 {0}번: {1}/{2}개를 놓았습니다	gemini	
+main.0060	셋이 하나로 합쳐졌습니다!	gemini	
+main.0061	요리를 먹였습니다 — 그 무리는 다음 낮 동안 든든합니다	gemini	
+main.0062	{0} 탄생!	claude	
+main.0063	{0} 동료가 되었습니다 — 길드 경계도가 올랐습니다	gemini	[어려움] 명사형 상승 대신 동사문 선택
+main.0064	원정대 출발 — 내일 낮에는 그 무리가 없습니다	claude	
+main.0065	{0} 바꿨습니다	gemini	
+main.0067	{0} 들어왔습니다 — 설계 화면에서 자리를 정하세요	gemini	
+main.0068	진화!	claude	
+main.0070	새 방이 떨어져 있습니다. 「길 짜기 → 다리」로 이웃 터와 이으세요	claude	
+main.0071	 설비 자리 부족 — 방을 넓혀 보세요	claude	
+main.0072	「흥, 받아 주마.」 — 마왕님 기분이 좋아졌습니다	claude	
+main.0076	순찰 지점 {0}곳 지정 — 무리가 그 사이를 돕니다	claude	
+main.0077	순찰 해제	claude	
+main.0081	{0}: 앞서 치운 것의 {1}를 이어받았습니다(밤에 채우고 고칩니다)	gemini	[어려움] 코드: {1}=「부서진 상태」/「쓴 횟수」 — 둘 다 받침 없음, 「를」 맞음
+main.0084	바닥입니다 — 우클릭하면 메웁니다	gemini	
+main.0085	넓힌 자리에 설비 {0}개 추가	claude	
+main.0088	이 방은 바꿀 수 없습니다(칸막이·함정은 놓을 수 있습니다)	claude	
+main.0090	손이 아직 안 찼습니다	gemini	
+main.0120	낚기 성공!	astra	[어려움] 낚았다! 처리
+main.0122	{0} 다 썼습니다	gemini	
+main.0123	함정은 하루 쓸 수 있는 횟수가 있습니다. 밤에 철광석으로 다시 채웁니다	gemini	
+main.0124	방패로 막았습니다!	gemini	
+main.0125	전사는 정면에서 오는 화살을 막습니다 — 옆이나 뒤에서 쏘게 놓으세요	gemini	
+main.0130	지원 간다!	astra	
+main.0133	일으키는 중…	claude	
+main.0134	{0} 일어났습니다!	gemini	
+main.0135	함정을 들췄습니다!	gemini	
+main.0136	비밀문을 들켰습니다!	gemini	
+main.0137	도적이 비밀문을 찾았습니다 — 오늘은 모험가도 그 길을 씁니다	gemini	
+main.0138	벽이 뚫렸습니다!	gemini	
+main.0139	공병이 바위를 뚫어 지름길을 냈습니다 — 밤에 「굴착 → 우클릭」으로 메울 수 있습니다	gemini	
+main.0140	벽을 뚫는 중! 막으세요!	claude	
+main.0141	부수는 중! 막으세요!	claude	
+main.0142	공병이 칸막이·장치를 부숴 지름길을 냅니다. 맞으면 끊깁니다	claude	
+main.0143	일으키는 중! 끊으세요!	claude	
+main.0144	성직자가 쓰러진 동료를 일으킵니다. 그 틈에 맞으면 실패합니다 — 성직자부터!	gemini	
+main.0145	다시 일어났습니다!	gemini	
+main.0147	기술을 끊었습니다!	gemini	
+main.0149	{0} 체력 절반 — 기술이 빨라지고 새 기술을 씁니다	claude	
+main.0151	{0} 축복으로 다시 일어났습니다 — 성녀부터 쓰러뜨려야 합니다	gemini	
+main.0152	미끼를 물었습니다!	claude	
+main.0153	소재를 되찾았습니다!	gemini	
+main.0154	묶였습니다!	gemini	
+main.0156	제자리로 돌아갑니다	gemini	
+main.0157	불바다!	claude	
+main.0164	꿈쩍도 안 합니다!	gemini	
+main.0166	함정을 멈추는 중… 치세요!	claude	
+main.0167	도적은 바로 앞의 함정 하나를 알아채 멈춥니다. 그 틈에 맞으면 실패하니 함정을 둘 이상 이어 놓으세요	claude	
+main.0168	장치를 노립니다!	gemini	
+main.0169	마법사가 보이는 장치를 멀리서 부수려 합니다. 맞으면 끊깁니다 — 칸막이로 시야를 가릴 수도 있습니다	gemini	
+main.0170	끊었습니다!	gemini	
+main.0177	새 조합 「{0}」 — 도감에 남았습니다(마력 보상)	gemini	
+main.0179	포로 획득	claude	
+main.0180	되찾음 +{0}G	claude	
+main.0181	{0} 쓰러뜨림!	claude	
+main.0183	−{0}G 털림!	claude	
+main.0184	{0}G를 들고 나갔습니다	gemini	
+main.0185	소재를 들고 나갔습니다!	gemini	
+main.0186	뜯긴 몬스터 유실…	claude	
+main.0187	뜯긴 몬스터 부상	claude	
+main.0188	소재를 뜯는 중! 막으세요!	claude	
+main.0189	사냥꾼이 쓰러진 몬스터의 소재를 뜯습니다. 들고 빠져나가면 그 몬스터를 잃습니다 — 나가기 전에 쓰러뜨리면 되찾습니다	gemini	
+main.0190	{0} 소재를 뜯겼습니다 — 사냥꾼을 입구 전에 잡으세요!	gemini	
+main.0191	설비를 부수는 중!	claude	
+main.0192	{0} 부서졌습니다{1}	gemini	
+main.0194	「심심하도다. 구경 간다!」	claude	
+main.0195	마왕님이 옥좌를 떠났습니다. 눌러서 집어 옥좌 근처에 놓아 보세요	gemini	
+main.0197	마왕님 쓰러짐!	claude	
+main.0198	마왕님 구출!	claude	
+main.0202	다시 일어났습니다	gemini	
+main.0203	해가 졌습니다 — 남은 모험가가 돌아갑니다	gemini	
+main.0207	다 캤습니다!	gemini	
+main.0210	고쳤습니다!	gemini	
+main.0211	채웠습니다!	gemini	
+main.0212	재료 없음(돌·철광석)	claude	
+main.0213	철광석 없음	claude	
+main.0214	고치면 길이 막힙니다	gemini	
+main.0215	이 칸막이를 고치면 입구에서 옥좌로 가는 길이 막힙니다 — 설계에서 다른 칸막이를 먼저 치우세요	gemini	
+main.0245	밀 곳 없음	claude	[어려움] 실패 사유 명사형 통일
+main.0246	여기 떨어집니다	gemini	
+main.0247	줄 전체를 밉니다	gemini	
+main.0248	앞이 막힘	claude	
+main.0249	여기로 끌려옵니다	gemini	
+main.0251	무리 {0}마리가 따라옵니다	gemini	
+main.0288	막아 냈습니다!	gemini	
+main.0290	입구에서 문을 여는 중! {0}초	claude	
+main.0291	마왕님 납치! 납치범을 쓰러뜨리거나 함정·충격파·내려꽂기로 흔들어 보세요	claude	
+main.0292	밤이 끝났습니다 — 게시판을 확인하고 잠드세요	edit	보고→확인(낱말 통일)
+mod_battle_hud.0039	관전 카메라 켬 — 싸움이 큰 곳을 따라갑니다 (X: 끄기)	claude	
+mod_battle_hud.0040	관전 카메라 끔 — 집사를 따라갑니다	claude	
+mod_content.0003	줄 끊는 중!	claude	
+mod_content.0004	매달림!	claude	
+mod_content.0010	돌무더기가 길을 막았습니다	gemini	
+mod_content.0012	창살이 올라갑니다	gemini	
+mod_content.0013	땡땡땡! 무리 {0}개가 달려옵니다	claude	
+mod_content.0018	{0}: 해골 병사가 일어섰습니다	gemini	
+mod_content.0019	{0} 탄생	claude	
+mod_content.0020	타락 기사로 승급	claude	
+mod_equip.0134	{0} 낄 수 없음 — {1}	edit	같은 원문 mod_equip.0030과 통일(「장착 불가」 한자어 대신 원문 낱말)
+mod_equip.0136	{0}의 장비 {1}개를 벗겼습니다	gemini	
+mod_equip.0137	장비 {0}칸을 바꿔 끼웠습니다	gemini	
+mod_equip.0138	{0}의 장비 {1}칸을 바꿔 끼웠습니다	gemini	
+mod_equip.0139	더 나은 장비 없음	claude	
+mod_equip.0140	{0} +{1} 달성	claude	
+mod_equip.0141	{0} 분해 — 철광석 +{1}	claude	
+mod_equip.0143	{0} 제작 완료	claude	
+mod_events.0010	고를 수 없음	claude	
+mod_events.0043	도적 출현!	claude	
+mod_events.0045	붙잡음! +{0}G 되찾음	claude	
+mod_events.0046	쫓아냈습니다!	gemini	
+mod_events.0047	{0}G를 들고 달아났습니다	gemini	
+mod_events.0048	달아났습니다	gemini	
+mod_events.0050	되었습니다	gemini	[어려움] 맥락 불명 "됐다"
+mod_events.0051	해냈습니다!	gemini	
+mod_events.0052	실패…	claude	
+mod_facility.0091	놓을 수 없음	claude	
+mod_info_tutor.0136	단계 안내를 처음부터 다시 켰습니다 — 이미 해 본 단계는 건너뜁니다	gemini	
+mod_lower.0009	먼저 몬스터를 누르세요	claude	
+mod_lower.0016	아랫길은 {0}장에 열립니다	claude	
+mod_lower.0017	{0}: 세울 틈 칸(아래 바닥)을 누르세요	claude	
+mod_lower.0019	앞서 치운 같은 함정의 쓴 횟수를 이어받았습니다(밤마다 아래 일꾼이 채웁니다)	gemini	
+mod_lower.0020	아래로 떨어졌습니다	gemini	
+mod_lower.0021	사다리로 올라왔습니다	gemini	
+mod_lower.0023	굴 파기 분대가 아랫길로 들어왔습니다 — 가장 가까운 사다리로 올라옵니다	gemini	
+mod_lower.0024	아랫길이 열렸습니다 — 구덩이에 빠진 적은 아래 바닥을 걸어 사다리로 올라옵니다. 설계 팔레트 「아랫길」 탭	gemini	
+mod_notify.0010	새 알림이 없습니다	gemini	
+mod_notify.0012	이동할 곳이 없는 알림입니다	claude	
+mod_notify.0020	받은 알림이 없습니다.	claude	
+mod_notify.0021	「{0}」 알림이 없습니다.	claude	
+mod_notify.0023	모두 읽음	claude	
+mod_notify.0024	최근 {0}개까지 남습니다. 저장하면 함께 저장됩니다.	claude	
+mod_notify.0027	마왕님 쓰러짐	astra	
+mod_notify.0028	싸움이 끝나기 전에 납치범을 막으세요.	edit	[어려움] 코드: belDown 알림 본문(제목 「마왕님이 쓰러졌다」, 짝 알림 rescue 「납치범을 막아 냈다」). 막을 대상=납치범을 밝히고 할 일로 씀
+mod_notify.0029	집사 쓰러짐	claude	
+mod_notify.0030	잠시 일어나지 못합니다.	astra	
+mod_notify.0031	다음 날까지 부상이 남을 수 있습니다. 밤에 근무 현황을 확인하세요.	edit	주민 현황→근무 현황
+mod_notify.0032	마왕님 구출	astra	
+mod_notify.0033	납치범을 막았습니다.	claude	
+mod_resident.0009	칭찬해 주었습니다 +6	gemini	
+mod_resident_ui.0005	{0}명의 근무표를 바꿨습니다	gemini	
+mod_resident_ui.0006	지금은 화면에 없습니다	gemini	
+mod_resident_ui.0007	이름을 한 글자 이상 적어 주세요	claude	
+mod_resident_ui.0008	같은 이름의 주민이 이미 있습니다	claude	
+mod_resident_ui.0009	{0}의 이름을 {1}(으)로 바꿨습니다	gemini	
+mod_resident_ui.0010	{0}: 칭찬해 주었습니다(기분 +6)	gemini	
+mod_resident_ui.0011	{0}: 간식을 먹었습니다(배고픔 −15)	gemini	
+mod_resident_ui.0012	{0}: 맛있는 요리를 먹었습니다	gemini	
+mod_resident_ui.0013	{0}을(를) 내보냈습니다	mix	G 합쇼체에 원문 조사 꼴 유지
+mod_resident_ui.0014	장비 화면을 열 수 없습니다	gemini	
+mod_resident_ui.0021	지금은 안 됩니다	gemini	
+mod_route.0005	문을 잠갔습니다	gemini	
+mod_route.0006	문을 열었습니다	gemini	
+mod_route.0007	문이 부서졌습니다!	gemini	
+mod_route.0023	터를 누르세요	claude	
+mod_route.0030	문을 잠갔습니다 — 신중·탐욕 파티는 돌아갑니다	gemini	
+mod_route.0034	길이 바뀌었습니다 — B(설계)를 누르면 내일 파티마다 갈 길이 보입니다	gemini	
+mod_saves.0009	이 브라우저는 저장소를 쓸 수 없습니다	claude	
+mod_saves.0012	게임을 시작해야 저장할 수 있습니다	claude	
+mod_saves.0013	밤이 시작되면 저장할 수 있습니다	claude	
+mod_saves.0014	낮에는 저장할 수 없습니다 — 침공이 끝나 정산을 마치면 저장할 수 있습니다	gemini	
+mod_saves.0015	쓰러진 직후에는 저장할 수 없습니다 — 아침이나 밤으로 돌아간 뒤에 저장하세요	gemini	
+mod_saves.0016	엔딩 화면에서는 저장할 수 없습니다	claude	
+mod_saves_ui.0032	내보낼 저장 없음	claude	
+mod_saves_ui.0036	빈 칸입니다	gemini	
+mod_saves_ui.0050	{0}저장했습니다	gemini	
+mod_saves_ui.0053	저장하지 못했습니다	gemini	
+mod_saves_ui.0054	{0} 불러왔습니다	gemini	
+mod_saves_ui.0055	{0} 파일로 내보냈습니다	gemini	
+mod_saves_ui.0056	저장 {0}칸을 가져왔습니다({1}){2}	gemini	
+mod_saves_ui.0057	— {0}칸은 건너뛰었습니다	mix	G 합쇼체, 앞 공백 제거
+mod_saves_ui.0058	가져오지 못했습니다 — {0}	gemini	
+mod_saves_ui.0059	빠른 저장을 했습니다	gemini	
+mod_saves_ui.0060	빠른 저장이 없습니다 — F5로 먼저 저장하세요	gemini	
+mod_saves_ui.0061	빠른 저장을 읽을 수 없습니다	claude	
+mod_saves_ui.0064	빠른 저장을 불러왔습니다	gemini	
+mod_settings.0095	전체 화면으로 바꾸지 못했습니다 — 브라우저의 F11을 써 보세요	gemini	
+mod_settings.0096	설정을 처음 값으로 돌렸습니다	gemini	
+mod_settings.0097	모든 저장을 파일로 내보냈습니다	gemini	
+mod_settings.0101	저장을 모두 지웠습니다	gemini	
+mod_tension.0042	떼쓰기 게이지가 아직 안 찼습니다({0}%). 옥좌 방에 적이 있거나 마왕님·몬스터가 맞으면 찹니다	gemini	[어려움] 부족 vs 아직 안 찼다
+mod_tension.0043	지금은 쓸 수 없습니다	gemini	
+mod_tension.0044	마력 폭주가 이미 타오르고 있습니다	gemini	
+mod_tension.0045	마력 폭주 게이지가 아직 안 찼습니다({0}%). 적을 쓰러뜨리고 연쇄를 이으면 찹니다	gemini	
+mod_tension.0065	일찍 불렀습니다! 수확 +{0}%	gemini	
+mod_tension.0078	게이지가 찼습니다 — {0}로 터뜨리세요	gemini	
+mod_tension.0084	 채웠습니다!	gemini	
+mod_tension.0085	철광석 부족	claude	
+mod_tension.0086	{0} 다시 일어납니다!	gemini	
+mod_tension.0090	{0}의 쓸 수 있는 횟수가 떨어졌습니다 — 곁에서 {1}를 길게 눌러 채우세요	gemini	
+state.0001	{0}에서 옥좌로 가는 길이 막힙니다	gemini	
+state.0002	{0}에서 보물상자로 가는 길이 막힙니다	gemini	
+state.0003	{0}의 자리가 갇힙니다	gemini	
+state.0004	순찰 지점이 갇힙니다	gemini	
+state.0005	집사의 자리가 갇힙니다	gemini	
+state.0006	{0}의 설비에 닿을 수 없습니다	gemini	
+state.0007	미끼가 갇힙니다	gemini	
+state.0008	먼저 이 터에 방을 지으세요	claude	
+state.0009	터 안에서만 팔 수 있습니다	claude	
+state.0010	이미 바닥입니다	claude	
+state.0011	바닥과 맞닿은 칸부터 파세요	claude	
+state.0012	골드 부족	claude	
+state.0013	메울 바닥이 아닙니다	claude	
+state.0014	위에 놓인 것을 먼저 치우세요	claude	
+state.0015	사다리가 걸린 바닥입니다. 사다리를 먼저 치우세요	claude	
+state.0017	돌 부족	claude	
+state.0018	이웃한 두 터 사이 틈에만 놓을 수 있습니다	claude	
+state.0019	양쪽 터에 방이 있어야 합니다	claude	
+state.0020	이미 다리가 있습니다	claude	
+state.0021	낙석에 막혀 있습니다(곧 무너집니다)	claude	
+state.0022	연구 「비밀문」 필요	claude	
+state.0023	다리 밑 아랫길에 사다리·함정·경비가 있습니다. 먼저 치우세요	claude	
+state.0024	다리 끝이 막혀 있습니다	claude	
+state.0025	돌 3 · 마석 1 필요	claude	
+state.0026	돌 3 필요	claude	
+state.0027	다리가 없습니다	claude	
+state.0028	다리 위에 놓인 것을 먼저 치우세요	claude	
+state.0029	낙석에 막힌 다리입니다	claude	
+state.0030	다리 위 이정표·문부터 치우세요	astra	
+state.0031	바닥이 아닙니다	claude	
+state.0032	입구 앞은 비워 두세요	claude	
+state.0033	허수아비가 서 있습니다	claude	
+state.0034	장치와 칸막이는 방 안에만 놓을 수 있습니다	claude	
+state.0035	이미 무언가 있습니다	claude	
+state.0036	자리가 차 있습니다	claude	
+state.0037	아직 열리지 않았습니다	claude	
+state.0038	돌 {0}개 필요	claude	
+state.0039	함정은 {0}개까지입니다(장이 오르거나 대장간을 올리면 늘어납니다)	claude	
+state.0040	{0}은 한 쌍({1}개)까지 놓을 수 있습니다	claude	
+state.0041	옥좌 앞은 비워 두세요	claude	
+state.0042	없음	claude	
+state.0043	아랫길 함정은 옮길 수 없습니다. 우클릭으로 치우고 다시 놓으세요	claude	
+state.0046	대장간 필요	claude	
+state.0047	대장간 3단계 필요	claude	
+state.0048	방 안 빈 바닥에만 놓을 수 있습니다	claude	
+state.0049	전리품 없음	claude	
+state.0050	미끼 더미는 {0}개까지입니다(장이 오르면 늘어납니다)	claude	
+state.0052	방 안에만 놓을 수 있습니다	claude	
+state.0054	함정 위에는 놓을 수 없습니다	claude	
+state.0055	설비는 그 방 안에서만 옮길 수 있습니다	claude	
+state.0056	이미 지었습니다	claude	
+state.0057	{0}장에 열립니다	claude	
+state.0058	아직 지을 수 없습니다	claude	
+state.0059	방이 없습니다	claude	
+state.0060	바꿀 수 없습니다	claude	
+state.0063	연구실 필요	claude	
+state.0065	오늘 밤 연구는 이미 걸었습니다	claude	
+state.0066	마력 부족	claude	
+state.0067	정원 가득 참(경비실·연구로 늘리세요)	claude	
+state.0069	연구 「진화」 필요	claude	
+state.0070	연구 「{0}」 필요	claude	
+state.0071	합체로만 가능합니다(같은 종 Lv3 셋)	claude	
+state.0073	마석 {0}개 부족	claude	
+state.0074	시체 2 · 마석 1 필요	claude	
+state.0075	포로 없음	claude	
+state.0076	요리 없음(밤에 주방 화덕 곁에 서세요)	claude	
+state.0077	무리 없음	claude	
+state.0078	오늘은 이미 바쳤습니다	claude	
+state.0079	버섯 부족	claude	
+state.0081	승급전은 {0}일 뒤에 옵니다	claude	
+state.0082	마력 {0} 필요	claude	
+state.0083	팔지 않습니다	gemini	
+state.0084	창고 가득 참	claude	
+state.0085	마석 창고 가득 참	claude	
+state.0086	아직 갈 수 없습니다	claude	
+state.0087	이미 원정을 보냈습니다	claude	
+state.0088	성을 비울 수 없습니다	claude	
+state.0089	「{0}, 또 왔다!」	claude	
+state.0090	지난번 자기를 쓰러뜨린 함정 칸을 한 번 피합니다	claude	
+state.0091	길드가 먼저 움직였습니다! 승급전이 저절로 잡혔습니다.	gemini	
+sys_equip.0013	몬스터용 장비입니다	claude	
+sys_equip.0015	집사용 장비입니다	claude	
+sys_equip.0016	사수만 낄 수 있습니다	claude	
+sys_equip.0017	방패 역할만 낄 수 있습니다	claude	
+sys_equip.0024	 (아직 효과 없음)	claude	
+sys_equip.0026	분해할 수 없습니다	claude	
+sys_equip.0029	그 칸에는 낄 수 없습니다	claude	
+sys_equip.0031	낀 것이 없습니다	claude	
+sys_equip.0033	대장간 {0}단계 필요	claude	
+sys_equip.0034	전설·고유 장비는 분해할 수 없습니다	claude	
+sys_equip.0035	잠겨 있습니다	claude	
+sys_equip.0036	끼고 있습니다. 먼저 벗기세요	claude	
+sys_equip.0037	전리품 부족(2개 필요)	claude	
+sys_equip.0038	가방 가득 참	claude	
+sys_equip.0039	이 장에서 나올 장비가 없습니다	claude	
+sys_equip.0041	아직 만들 수 없습니다(설계 단계)	claude	
+sys_equip.0042	필요한 복원이 아직 없습니다	claude	
+sys_equip.0043	{0}장부터 만들 수 있습니다	claude	
+sys_equip.0044	재료 장비 없음({0})	claude	
+sys_equip.0045	지금은 팔지 않습니다	claude	
+sys_facility.0002	{0} 필요	claude	
+sys_facility.0008	{0} 부족({1}개)	claude	
+sys_facility.0009	오늘 밤은 더 만들 수 없습니다	claude	
+sys_facility.0010	무리에게 먹이는 요리가 아닙니다	claude	
+sys_facility.0011	{0} 없음(주방에서 만드세요)	claude	
+sys_facility.0012	{0}에게 {1}을 먹였습니다 — {2}	gemini	[어려움] 과거 사건 토스트 어미 통일
+sys_facility.0014	다친 곳이 없습니다	claude	
+sys_facility.0015	약죽 없음(주방에서 만드세요)	claude	
+sys_facility.0016	약죽을 먹고 부상이 나았습니다	gemini	
+sys_facility.0017	{0} 약죽을 먹었습니다	gemini	
+sys_facility.0018	그런 주민이 없습니다	claude	
+sys_facility.0019	보양식 없음(주방 3단계)	claude	
+sys_facility.0020	보양식을 먹었습니다 — 경험치 +40	gemini	
+sys_facility.0021	{0} 보양식을 먹었습니다 — 경험치 +40	gemini	
+sys_facility.0022	잔칫상 없음(주방 3단계 + 식당 2단계)	claude	
+sys_facility.0023	잔칫상을 차렸습니다 — 모든 주민의 기분이 오르고 서로 가까워졌습니다	gemini	
+sys_facility.0024	버섯술 없음(양조장)	claude	
+sys_facility.0025	버섯술을 돌렸습니다 — 모두 기분이 좋습니다(피로 +5)	gemini	
+sys_facility.0027	약술 없음(양조장 2단계)	claude	
+sys_facility.0028	{0} 약술로 기운을 차렸습니다 — 요구가 풀렸습니다	gemini	
+sys_facility.0029	제단 필요	claude	
+sys_facility.0031	{0} 없음	claude	
+sys_facility.0033	{0} 바침 — 마력 +{1}	claude	
+sys_facility.0034	아직 빌 수 없습니다	claude	
+sys_facility.0035	오늘 올릴 가호를 다 올렸습니다	claude	
+sys_facility.0037	마력 부족({0})	claude	
+sys_facility.0039	트로피 없음(승급전을 이기면 받습니다)	claude	
+sys_facility.0040	방을 지은 터에만 놓을 수 있습니다	claude	
+sys_facility.0041	이 방은 장식을 {0}칸까지 놓을 수 있습니다(방 단계를 올리면 늘어납니다)	claude	
+sys_facility.0042	빈 바닥 칸에만 놓을 수 있습니다	claude	
+sys_facility.0043	놓을 빈 칸이 없습니다	claude	
+sys_facility.0054	대기열 비어 있음(버섯이 남으면 수프)	astra	
+sys_facility.0055	대기열이 비었습니다	gemini	같은 원문 mod_facility.0021과 통일
+sys_facility.0056	밤마다 경험치 +{0}	claude	
+sys_facility.0059	요리를 함께 먹습니다	claude	
+sys_facility.0060	내일을 내다봅니다	claude	
+sys_facility.0061	버섯 포기마다 익으면 거둡니다	claude	
+sys_facility.0062	광맥을 곡괭이로 캡니다	claude	
+sys_facility.0066	밤에 집사가 방 안에 서서 고칩니다	claude	
+sys_facility.0068	근무표에서 「요리」를 맡기세요	claude	
+sys_facility.0070	대기열에 레시피를 올리세요	claude	
+sys_facility.0071	오늘 밤 한도까지 만들었습니다	claude	
+sys_facility.0072	근무표에서 「{0}」을 맡기세요	claude	
+sys_facility.0073	다친 주민이 없습니다	claude	
+sys_facility.0085	승급전 트로피를 받았습니다 — 설계 화면의 「장식」에서 방에 놓으세요	gemini	
+sys_facility.0086	약탈꾼이 {0}의 {1}을 부쉈습니다	gemini	
+sys_facility.0089	훈련장: {0}마리가 훈련했습니다(경험치 +{1})	gemini	
+sys_lower.0001	이미 사다리가 있습니다	claude	
+sys_lower.0002	섬들 사이 틈(아래 바닥)에만 놓을 수 있습니다	claude	
+sys_lower.0003	섬의 앞쪽(오른쪽 아래·왼쪽 아래) 가장자리 바닥과 맞닿은 틈에 놓으세요	claude	
+sys_lower.0004	사다리가 닿을 윗칸이 막혀 있습니다	claude	
+sys_lower.0006	사다리가 없습니다	claude	
+sys_lower.0007	현관 옆 기본 사다리는 치울 수 없습니다	claude	
+sys_lower.0008	아랫길에는 가시·끈끈이·냉기 룬 같은 바닥 함정만 놓을 수 있습니다	claude	
+sys_lower.0009	비용 부족	gemini	
+sys_lower.0010	몬스터 없음	claude	
+sys_lower.0011	섬들 사이 틈(아래 바닥)에 세우세요	claude	
+sys_lower.0012	아랫길 함정 {0}개를 채우고 고쳤습니다	gemini	
+sys_lower.0013	철광석이 부족해 아랫길 함정 {0}개가 비어 있습니다	claude	
+sys_resident.0004	오늘 밤은 이미 쓰다듬었습니다	claude	
+sys_resident.0005	요리 없음(주방에서 만드세요)	claude	
+sys_resident.0006	버섯 없음	claude	
+sys_resident.0009	요구 없음	claude	
+sys_resident.0010	거절했습니다	gemini	
+sys_resident.0011	오늘 밤은 쉽니다	claude	
+sys_resident.0012	골드 부족({0}G 필요)	claude	
+sys_resident.0013	보너스를 줌	edit	같은 원문 mod_resident_ui.0015와 통일(기록 라벨 HOW_TEXT 꼴)
+sys_resident.0014	월급을 2G 올렸습니다(영구)	gemini	
+sys_resident.0015	직접 해결하세요: {0}	claude	
+sys_resident.0018	주방 필요	claude	
+sys_resident.0025	수다 중	claude	
+sys_resident.0033	{0} 쓰러짐 — {1} 부상({2}일)	claude	
+sys_resident.0039	{0} 굶었습니다 — 기분이 나빠지고 낮에 약합니다	gemini	
+sys_resident.0041	{0}의 부상이 나았습니다	gemini	
+sys_resident.0042	{0} 지침 — 낮에 약합니다. 쉬게 하세요	claude	
+sys_resident.0044	오늘은 {0}의 생일입니다	claude	
+sys_resident.0045	{0} 태업 — 일을 안 합니다. 면담(보너스·요리·휴가)으로 달래 보세요	claude	
+sys_resident.0046	{0} 짐을 싸는 눈치입니다 — 며칠 더 두면 나갑니다	claude	
+sys_resident.0047	{0} 짐을 싸서 나갔습니다	gemini	
+sys_resident.0048	{0} 요구를 들어주지 않아 화가 났습니다({1})	gemini	
+sys_route.0001	{0}은 다리 위에만 둘 수 있습니다	claude	
+sys_route.0002	비밀문에는 둘 수 없습니다	claude	
+sys_route.0004	이미 이정표가 있습니다	claude	
+sys_route.0007	이미 문이 있습니다	claude	
+sys_route.0009	방 안 바닥에만 세울 수 있습니다	claude	
+sys_route.0010	허수아비는 터마다 {0}개까지입니다	claude	
+sys_route.0011	방이 있는 터에서만 끌 수 있습니다	claude	
+sys_route.0012	잠긴 문을 부수고 갑니다	gemini	
+sys_route.0013	이정표를 믿었습니다	gemini	
+sys_route.0014	보물 냄새를 따라갑니다	gemini	
+sys_route.0015	몬스터를 찾아갑니다	gemini	
+sys_route.0017	위험이 없어 보입니다	claude	
+sys_route.0019	목표 변경	claude	
+sys_route.0020	길 변경	claude	
+sys_route.0021	함정을 알아챔	claude	[어려움] 상태 라벨 통일
+sys_route.0022	문 잠김	claude	
+sys_route.0023	문 열림	claude	
+sys_route.0024	문 부서짐	claude	
+sys_route.0025	밤사이 낙석이 무너져 아래쪽(D) 길이 뚫렸습니다. 길이 둘이 되었고, 파티마다 고르는 길이 다릅니다	claude	
+sys_route.0026	{0}이 열렸습니다 — {1}에서 옥좌까지 다리가 저절로 놓였습니다. 이제 {2}곳에서 옵니다	claude	
+sys_saves.0001	게임 상태가 비어 있습니다	claude	
+sys_saves.0002	{0} 값이 없습니다	claude	
+sys_saves.0003	{0} 목록이 없습니다	claude	
+sys_saves.0004	장 번호가 범위 밖입니다	claude	
+sys_saves.0005	파일이 깨져 읽을 수 없습니다	claude	
+sys_saves.0006	저장 내용이 비어 있습니다	claude	
+sys_saves.0007	판 번호가 없습니다	claude	
+sys_saves.0008	더 새 판에서 저장한 칸입니다	gemini	
+sys_saves.0009	이전 판의 저장이라 읽을 수 없습니다	claude	
+sys_saves.0010	옛 저장 변환 실패	claude	
+sys_saves.0011	빠진 항목 채우기 실패	claude	
+sys_saves.0013	이 파일은 저장 파일이 아닙니다(JSON이 깨졌습니다)	claude	
+sys_saves.0014	이 파일은 마왕성 키우기의 저장 파일이 아닙니다	claude	
+sys_saves.0015	읽을 수 있는 칸이 없습니다	claude	
+sys_tension.0001	이 장의 가장 높은 등급입니다	claude	
+sys_tension.0002	이 장의 가장 낮은 등급입니다	claude	
+sys_tension.0003	지금은 부를 수 없습니다	claude	
+sys_tension.0004	남은 웨이브가 없습니다	claude	
+sys_tension.0005	앞 무리가 막 들어왔습니다. 조금 기다려 보세요	claude	
+sys_tension.0006	곧 옵니다	claude	
+sys_tension.0007	마왕님 부상 — 위험 등급이 내려갑니다	claude	
+sys_tension.0008	마왕님 부상으로 하락	claude	
+sys_tension.0009	깨끗하게 막았습니다(샌 적 0 · 쓰러진 몬스터 0) — 위험 등급이 오릅니다	gemini	[어려움] 명사형과 합쇼체 혼합을 피해 합쇼체 선택
+sys_tension.0010	깨끗하게 막았습니다 — 이미 이 장의 가장 높은 등급입니다	gemini	
+sys_tension.0011	깨끗이 막아 상승	claude	
+sys_tension.0013	크게 샜습니다({0}/{1}명) — 위험 등급이 내려갑니다	gemini	
+sys_tension.0014	크게 샜습니다({0}/{1}명) — 이미 이 장의 가장 낮은 등급입니다	gemini	
+sys_tension.0015	많이 새서 하락	claude	
+view.0004	부서짐 — 안에 서 있으면 고칩니다	claude	
+mod_battle_settle.0008	유실{0} — 소재를 뜯긴 채 놓침	edit	소재만을 소재를로 고쳐 뜻 유지, 정산 라벨이라 명사형
+mod_battle_settle.0010	그 밖에 {0}마리의 기분 변화 — 근무 현황(J)에서 확인하세요	claude	
+mod_battle_settle.0011	특별한 소식이 없습니다.	claude	
+mod_battle_settle.0013	{0}명 빠져나감	claude	
+mod_battle_settle.0014	승급전을 막아 냄	claude	
+mod_battle_settle.0015	막아 냄	claude	
+mod_battle_settle.0029	피해를 준 주민이 없습니다.	claude	
+mod_battle_settle.0031	웨이브 기록이 없습니다.	claude	
+mod_battle_settle.0033	연쇄 없음 — 미는 판·갈고리 도착 칸에 다른 함정을 놓아 보세요	claude	
+mod_battle_settle.0059	켜진 시너지가 없습니다.	claude	
+mod_battle_settle.0060	그 밖에 {0}개가 더 켜져 있습니다	claude	
+sys_resident.0001	{0}와(과) 친구가 됨	claude	
+sys_resident.0002	{0}와(과) 앙숙이 됨	claude	
+sys_resident.0007	요구 수락: {0}	claude	
+sys_resident.0008	요구 무시: {0}	claude	
+sys_resident.0034	친구가 끌려갔다	astra	[어려움] 생각 인용 반말 유지
+sys_resident.0040	{0} 부상 회복	claude	
+sys_resident.0043	{0}(으)로 진화	claude	
+data.0501	짐은 마왕이다! 무릎을 꿇어라!	claude	
+data.0502	…지금은 소녀이십니다, 마왕님.	claude	
+data.0503	시끄럽다! 어서 짐의 성을 지켜라, 집사!	claude	
+data.0506	오늘이야말로 이 동굴을 턴다! 가자, 얘들아!	claude	
+data.0507	또 왔군요. 세 번째입니다.	claude	
+data.0509	보았느냐! 짐의 위엄을!	claude	
+data.0510	(함정이 다 했습니다만.)	claude	
+data.0513	봉인된 사이 5년이 지났습니다. 세상이 바뀌었습니다.	claude	
+data.0514	흥. 그럼 다시 바꾸면 될 일.	claude	
+data.0515	연구실과 대장간을 지을 수 있습니다. 성직자가 늘었으니 먼저 치셔야 합니다.	claude	
+data.0518	「마왕이 살아 있다」… 그 소문, 내가 확인하지.	claude	
+data.0519	함정을 멈추면서 옵니다. 무리로 막아야 합니다!	gemini	
+data.0521	쳇… 진짜였잖아. 길드에 알려야겠어.	claude	
+data.0522	알려라! 짐이 돌아왔다고!	claude	
+data.0523	(알려지면 곤란합니다만.)	claude	
+data.0526	새 터가 열렸습니다. 길을 둘로 가를 수도 있습니다.	claude	
+data.0527	길이 둘이면 구경할 것도 둘이로구나!	claude	
+data.0528	…부디 옥좌에 계셔 주십시오.	claude	
+data.0531	어머, 귀여운 마왕님이네? 그 왕관, 내가 가져갈게.	claude	
+data.0532	저, 저것은 짐의 마검?! 내놓아라!	claude	
+data.0534	아야야… 알았어, 이 칼은 돌려줄게!	claude	
+data.0535	그람몬! 짐의 마검!	claude	
+data.0536	(이제 직접 싸우시겠군요. 더 돌아다니시겠고.)	claude	
+data.0539	보아라, 짐의 마검이다! 이제 짐이 직접 벤다!	claude	
+data.0540	(기쁜 소식이자 나쁜 소식입니다.)	claude	
+data.0541	처치실과 세뇌실을 연구할 수 있습니다. 대가는 길드의 눈입니다.	claude	
+data.0544	니나가 당했다고? 그럼 우리 차례군.	claude	
+data.0545	방패는 밀리지 않고, 마법사는 함정을 부숩니다. 뒷줄부터!	claude	
+data.0548	…물러난다. 궁정이 알아야 할 일이군.	claude	
+data.0549	가서 전하라! 마왕 녹스벨리온이 돌아왔다!	claude	
+data.0552	길드와 궁정이 움직입니다. 다음은 용사가 올 겁니다.	claude	
+data.0553	오라지! 짐은 준비됐다!	claude	
+data.0554	옛 마왕성을 복원할 수 있게 됐습니다. (저는 아직 준비가 안 됐습니다만.)	claude	
+data.0557	마왕… 정말 소녀가 됐군. 그래도 벤다.	claude	
+data.0558	흥! 5년 전의 빚을 갚아 주마!	claude	
+data.0561	…졌다. 축복이, 저주였던 건가.	claude	
+data.0562	짐의 성으로 돌아간다! 앞장서라, 집사!	claude	
+data.0563	분부대로, 마왕님.	claude	
+data.0566	마왕성이 보입니다.	claude	
+data.0567	짐이 돌아왔다!	claude	
+data_resident.0099	침대가 필요해요	claude	
+data_resident.0103	제대로 된 밥	claude	
+data_resident.0107	쉬고 싶어요	claude	
+data_resident.0111	친구와 같은 무리로	claude	
+data_resident.0115	저 녀석과 떼어 주세요	claude	
+data_resident.0119	장비를 주세요	claude	
+data_resident.0123	월급을 올려 주세요	claude	
+data_resident.0127	방을 꾸며 주세요	claude	
+data_resident.0131	강해지고 싶어요	claude	
+data_resident.0135	다른 일을 하고 싶어요	claude	
+data_resident.0149	배고파	claude	
+data_resident.0150	굶주림	claude	
+data_resident.0151	졸려	claude	
+data_resident.0152	자는 중	claude	
+data_resident.0153	신남	claude	
+data_resident.0154	시무룩	claude	
+data_resident.0155	태업	claude	
+data_resident.0156	수다	claude	
+data_resident.0157	냠냠	claude	
+data_resident.0158	숙련 오름	claude	
+data_resident.0159	다툼	claude	
+data_resident.0160	친구	claude	
+mod_resident_pages.0298	「{0}이제 일할 기분이 아니에요.」	claude	
+mod_resident_pages.0299	「{0}조금 기운이 없어요.」	claude	
+mod_resident_pages.0300	「무슨 일이세요, 집사님?」	claude	
+mod_resident_pages.0301	「역시 돈이 최고죠! 열심히 할게요!」	claude	
+mod_resident_pages.0302	「이, 이걸 제게…? 열심히 할게요!」	claude	
+mod_resident_pages.0303	「맛있다…! 힘이 나요.」	claude	
+mod_resident_pages.0304	「정말요? 푹 쉬고 올게요!」	claude	
+mod_resident_pages.0305	「들어주셨네요… 고맙습니다!」	claude	
+mod_resident_pages.0306	「…알겠어요. 그럴 줄 알았어요.」	claude	
+mod_resident_pages.0307	「흥… 나쁘진 않네요.」	claude	
+mod_resident_pages.0308	「헤헤…」	claude	
+data.0278	빠름 · 뒤로 돌아 칩니다	astra	
+data.0290	세뇌 · 직업에 따라 다릅니다(전사·공병 맷집, 도적·궁수 속도, 마법사·궁수 공격)	astra	
+data.0292	날쌘 지원 · 어두운 터에서도 보고 은신을 걷습니다	astra	
+data.0294	사수 · 불장난으로 불을 붙입니다	astra	
+data.0296	지원 · 거미줄로 줄을 묶습니다. 벽을 타고 다닙니다	astra	
+data.0302	제작 · 석상처럼 서 있다가 급강하합니다	astra	
+data.0304	상위 진화 · 큰 맷집, 셋을 삼킵니다	astra	
+data.0306	상위 진화 · 나팔로 무리를 몰아칩니다	astra	
+data.0308	돌진 · 줄 안의 적을 한꺼번에 밉니다	astra	
+data.0310	탄생·승급 · 동료의 피해를 대신 받습니다	astra	
+data.0312	탄생 · 망자를 불러 일으킵니다	astra	
+data_lore.0001	미는 판으로 밀어 넣으면 2배입니다. 냉기 룬으로 얼리면 1.5배입니다. 용수철 판이 날려 보내 꿰기도 합니다.	claude	
+data_lore.0002	도적이 바로 앞에서 알아채 멈추고, 한 번 본 가시는 피해 갑니다. 쓴 뒤엔 재장전이 필요합니다.	gemini	
+data_lore.0003	도착 칸에 구덩이·가시·칸막이·회전 칼날을 둡니다(등 떠밀기·벽꽝·갈아 넣기). 끝 칸이 또 미는 판이면 이어 밉니다.	gemini	
+data_lore.0004	전사·용사는 덜 밀립니다. 도적은 판을 알아채고, 공병은 도착 칸의 칸막이를 부숩니다.	claude	
+data_lore.0005	미는 판·바람 구멍·갈고리·용수철 판·전이 문이 끌어들입니다(등 떠밀기·낚시 구멍·덩크·택배).	gemini	
+data_lore.0006	한 번 본 구덩이는 피해 가고, 도적이 먼저 알아챕니다. 3장부터는 아랫길로 떨어져 사다리까지 걷습니다.	claude	
+data_lore.0007	화염 분사구·임프의 불로 태우고(불 끈끈이), 전기 룬으로 지집니다(찌릿 끈끈이). 화살 발사대 줄 위에 깔면 오래 맞습니다.	claude	
+data_lore.0008	마법사가 멀리서 태워 없애고, 뒤의 파티는 우회로를 찾습니다. 덜 밀리는 대신 잘 맞습니다.	claude	
+data_lore.0009	길을 꺾어 장치의 줄을 길게 만듭니다. 밀려와 부딪히면 벽꽝입니다. 회전 칼날·화살의 방패막이로도 씁니다.	mix	gemini 서술 + claude 「벽꽝입니다」; claude의 「만드세요」는 원문이 서술이라 버림
+data_lore.0010	공병이 부수고 안 판 바위까지 뚫습니다. 마법사는 칸막이 뒤에 숨은 장치를 못 봅니다.	claude	
+data_lore.0011	길을 줄 따라 길게 꺾고 끈끈이·바람 구멍으로 줄 안에 붙잡습니다(화살 골목). 올가미에 매단 적은 방패를 못 씁니다(매달아 쏘기).	gemini	
+data_lore.0012	전사는 정면 화살을 방패로 막으니 옆이나 뒤에서 쏘게 놓으세요. 마법사가 멀리서 부숩니다.	claude	
+data_lore.0013	바로 앞 칸에 구덩이·가시·회전 칼날을 둡니다(낚시 구멍·낚아 꿰기). 올가미에 매단 적을 끌면 줄이 끊겨 떨어집니다(낚아채기).	gemini	
+data_lore.0014	덜 끌리는 직업은 없지만 도적은 줄 밖 칸을 지나 피하고, 공병이 장치를 부숩니다.	gemini	
+data_lore.0015	끈끈이·술·거미줄에 불을 붙입니다. 저주 룬이나 올가미에 걸린 적을 태우면 크게 아픕니다(저주 화형·통구이).	claude	
+data_lore.0016	우리 편도 뎁니다. 젖은 날(비)엔 약합니다. 성기사 계열은 불에 덜 아픕니다.	claude	
+data_lore.0017	얼면 가시·벽꽝 1.5배입니다. 밀면 한 칸 더 미끄러집니다. 얼린 적 위에 낙석을 떨어뜨리면 얼음 무덤입니다.	claude	
+data_lore.0018	불에 닿으면 바로 풀립니다. 성직자는 시전 중이 아니면 금방 치유합니다.	claude	
+data_lore.0019	줄 위의 여럿을 한꺼번에 구덩이·회전 칼날 쪽으로 밉니다(바람몰이·풍차).	claude	
+data_lore.0020	무거운 직업(전사·용사)은 덜 밀립니다. 벽·칸막이 앞이면 벽꽝으로 끝납니다.	claude	
+data_lore.0021	보물 사냥꾼의 길을 꺾는 미끼입니다. 앞에 가시·화살을 둬 붙잡힌 동안 때립니다.	mix	claude 첫 문장 + gemini 끝 서술(명령 「때리세요」 회피)
+data_lore.0022	탐욕이 아닌 파티는 속지 않습니다. 심문관은 가짜를 알아봅니다.	claude	
+data_lore.0023	날아간 자리에 구덩이·가시를 둡니다(덩크·담 넘겨 꿰기). 칸막이·함정·몬스터를 건너뛰니 아군 위로도 넘깁니다.	gemini	
+data_lore.0024	벽은 못 넘습니다(벽꽝). 도적은 판을 알아채고 피합니다. 날아온 뒤 곧바로 걸어 돌아갑니다.	claude	
+data_lore.0025	매달린 동안 방패가 안 통하고 치유가 끊깁니다. 화살·불·갈고리를 뒤이어 씁니다(매달아 쏘기·통구이·낚아채기).	gemini	
+data_lore.0026	도적은 1초 만에 줄을 끊습니다. 공병이 판 자체를 부수고, 동료가 곁에서 풀어 주지는 못합니다.	gemini	
+data_lore.0027	독 웅덩이(독 슬라임)와 겹치면 독이 1.5배입니다(맹독). 방패를 무시하니 전사 파티에 좋습니다.	claude	
+data_lore.0028	성직자는 치유를 절반만 하지만 해독하지는 못합니다. 마법사가 멀리서 부수고, 공병이 줄 밖에서 다가옵니다.	claude	
+data_lore.0029	끈끈이 위의 적은 감전이 2배로 깁니다(찌릿 끈끈이). 한 번에 셋 넘게 걸리면 줄줄이 감전됩니다. 쇠 갑옷은 +50%.	claude	
+data_lore.0030	떨어져 걷는 파티에는 튀는 수가 줄고, 도적·궁수 같은 가벼운 직업은 크게 아프지 않습니다.	claude	
+data_lore.0031	집사가 때를 봐서 E로 당깁니다. 파티가 둘로 갈리면 앞 조는 몬스터가 맡고 성직자부터 쓰러뜨리세요(갈라치기). 다리 위에도 놓을 수 있습니다.	edit	[어려움] 코드 data_lore.js:21 lever.link. 서술어 빠진 원문을 「앞 조는 몬스터가 맡고」로 풂
+data_lore.0032	공병은 창살을 못 부수고 돌아갑니다. 돌격형은 다른 길로 몰려갑니다. 집사가 못 닿으면 당길 수 없습니다.	claude	
+data_lore.0033	멀리 있는 무리를 부르고 은신·연막을 걷어 냅니다. 도적·암살자가 숨은 길목에 놓습니다.	mix	claude 「걷어 냅니다」(걷다 보행과 구분) + gemini 서술
+data_lore.0034	울리는 건 막을 수 없지만, 부름이 닿지 않는 먼 무리는 오지 않습니다. 한 번 울린 뒤엔 재장전이 필요합니다.	claude	
+data_lore.0035	3×3칸을 치고 돌무더기로 길을 바꿉니다. 얼음 룬 뒤에 쓰면 얼음 무덤입니다. 우리 몬스터가 있는 방에는 놓지 않습니다.	claude	
+data_lore.0036	돌무더기는 공병이 부수고, 길이 끊기면 아예 남지 않습니다. 신중한 파티는 돌무더기 길을 피합니다.	claude	
+data_lore.0037	미는 판·바람 구멍으로 밀어 넣습니다(갈아 넣기·풍차). 감아 도는 길 모서리에 놓으면 오래 벱니다.	gemini	
+data_lore.0038	우리 편도 절반 다칩니다. 공병이 부수고, 멀리서 쏘는 직업은 닿지 않습니다.	claude	
+data_lore.0039	가장 깊이 든 적을 쏩니다. 방패에 막히지 않아 전사 파티에 좋습니다. 마력이 바닥나지 않게 처치실·정제로 채우세요.	claude	
+data_lore.0040	마력이 0이면 멈춥니다. 마법사가 멀리서 부수고, 시야가 가려진 칸은 쏘지 못합니다.	claude	
+data_lore.0041	저주받은 적은 치유·부활·축복을 못 받고 더 아프게 맞습니다. 화염·독침과 잇습니다(저주 화형).	gemini	
+data_lore.0042	도적은 알아채고 피하고, 성직자는 저주를 풀지 못합니다. 대신 멀리서 걸리지 않게 돌아갑니다.	claude	
+data_lore.0043	해제·치유·저격·간파를 막습니다. 성직자·음유시인·심문관을 쓰러뜨리면 입막음입니다. 보스는 절반 시간입니다.	claude	
+data_lore.0044	직업 능력이 없는 전사·돌격형은 막히지 않고, 시간이 지나면 풀립니다.	claude	
+data_lore.0045	한 쌍 중 옥좌에서 먼 문으로만 보냅니다. 도착한 쪽에 구덩이를 두면 택배입니다. 파티를 갈라 몬스터가 각개 격파합니다.	claude	
+data_lore.0046	도적은 알아채고 피합니다. 한 번 쓰면 짝 문도 함께 재장전이 필요합니다.	claude	
+data_lore.0048	맷집으로 앞을 막고, 때리면 느려집니다. 점액 둘 이상이면 받는 피해 −12%.	claude	
+data_lore.0049	공병·마법사의 광역에 약하고, 불에 오래 탑니다.	claude	
+data_lore.0051	고블린족 셋이면 협공 +10%p, 넷이면 쓰러뜨릴 때마다 무리 기력 +20.	claude	
+data_lore.0052	전사의 휘두르기·마법사의 광역에 먼저 쓰러집니다.	claude	
+data_lore.0054	표식으로 한 적의 받는 피해를 25% 올리고 뒤를 돕니다. 그림자 일족과 뒤치기를 겹칩니다.	gemini	
+data_lore.0055	체력이 낮아 궁수·마법사에게 먼저 맞습니다.	claude	
+data_lore.0057	독 웅덩이 위에서 독침·불을 잇습니다(맹독). 점액 결속과 앞줄에 같이 섭니다.	mix	gemini 서술 + claude 「앞줄에」
+data_lore.0058	성직자가 독을 오래 못 받게 치유하고 웅덩이를 벗어납니다.	claude	
+data_lore.0059	슬라임 Lv3 + 마석 1로 진화하거나 슬라임 셋을 합칩니다(연구 「진화」).	claude	
+data_lore.0060	삼키기로 적 하나를 빼내 구덩이·칼날 쪽으로 뱉습니다. 킹 슬라임으로 한 번 더 큽니다.	claude	
+data_lore.0061	보스·불굴은 삼키지 못합니다. 크고 느려 궁수의 표적이 됩니다.	claude	
+data_lore.0062	고블린 Lv3 + 마석 1로 진화하거나 고블린 셋을 합칩니다.	claude	
+data_lore.0063	함성으로 무리 공속 +30%와 도발을 겁니다. 고블린 대장으로 한 번 더 큽니다.	claude	
+data_lore.0064	도발에 걸린 적은 풀려날 때 크게 아픕니다. 마법사가 뒤에서 쏩니다.	claude	
+data_lore.0066	대지 강타로 기절시킨 사이 함정이 이어 터집니다. 거구 1 + 작은 몬스터 2로 든든합니다.	claude	
+data_lore.0067	느려서 도적이 돌아 피하고, 궁수의 표적이 됩니다.	claude	
+data_lore.0070	체력이 낮아 쫓기면 쉽게 쓰러집니다. 성기사의 빛에 약합니다.	claude	
+data_lore.0072	직업 기술을 그대로 씁니다. 전사·성기사 Lv4는 세뇌실 3단계에서 타락 기사로 승급합니다.	claude	
+data_lore.0073	월급은 없지만 경계도가 오릅니다.	claude	
+data_lore.0075	초음파로 은신·연막을 걷어 내고, 적은 잠깐 표적을 놓칩니다. 도적·암살자가 오는 길에 두세요.	mix	[어려움] 코드 data_lore.js:41 bat.link. 사동 「놓치게 한다」를 능동으로
+data_lore.0076	체력이 낮아 광역과 궁수에 쉽게 쓰러집니다.	claude	
+data_lore.0078	불장난으로 끈끈이·거미줄에 불을 붙입니다. 사수 둘이면 사거리 +0.5와 첫 발 치명입니다.	claude	
+data_lore.0079	뒤에서 쏘므로 궁수·마법사에게 먼저 노려집니다.	claude	
+data_lore.0081	거미줄로 줄을 묶고 불을 붙이면 태웁니다. 벽을 타 아랫길과 윗길을 오갑니다.	claude	
+data_lore.0082	마법사가 거미줄을 태워 없애고, 도적은 줄 밖으로 돌아갑니다.	claude	
+data_lore.0083	처치실에서 시체 1 + 마력 30으로 일으킵니다(연구 「되살리기」). 리치의 졸개로도 나옵니다.	claude	
+data_lore.0084	뼈 방패로 정면 피해 −60%. 먹지도 자지도 않아 월급과 먹이가 들지 않습니다. 언데드 둘이면 한 번 일어납니다.	claude	
+data_lore.0085	뒤·옆에서 때리면 방패가 듣지 않습니다. 레벨 상한은 3입니다.	claude	
+data_lore.0087	물어 끌기로 뒤쪽 적을 앞으로 끌어와 함정에 넣습니다. 짐 진 적·납치범을 쫓을 때 +30%.	claude	
+data_lore.0088	끌려 나온 파티가 전사 앞에 모이면 광역에 맞습니다.	claude	
+data_lore.0090	석상처럼 서 있어 받는 피해 −50%, 급강하로 뒤의 마법사·궁수를 뭅니다.	claude	
+data_lore.0091	느리고 한 곳에 묶여 있습니다. 마법사가 멀리서 오래 쏘면 쓰러집니다.	claude	
+data_lore.0093	대왕 삼키기로 셋까지 한꺼번에 빼내 뱉습니다. 맷집과 광역 처리를 함께 맡습니다.	claude	
+data_lore.0094	보스·불굴은 삼키지 못합니다. 불과 광역에 오래 아픕니다.	claude	
+data_lore.0096	돌격 나팔로 무리 공격 +25%·이동 +30%, 쓰러진 고블린족 하나를 일으킵니다. 한 표적에 4마리까지 붙습니다.	claude	
+data_lore.0097	대장이 쓰러지면 무리의 기세가 꺾입니다. 마법사가 먼저 노립니다.	claude	
+data_lore.0099	돌진으로 줄의 적 모두를 2칸 밉니다. 벽꽝·구덩이·칼날로 잇습니다.	mix	claude 대시 정리 + gemini 서술(「이으세요」는 원문이 서술이라 버림)
+data_lore.0100	줄에서 벗어나 서면 한 명만 맞습니다. 돌진 준비 중 기절·밀림이면 끊깁니다.	claude	
+data_lore.0102	검은 맹세로 무리의 피해를 대신 받고 되돌립니다. 타락자 둘이면 둘레 성직자의 치유 −30%.	claude	
+data_lore.0103	정면에서 오래 버티지만 보스의 연속기에 약합니다. 맹세 동안 기사를 먼저 노립니다.	gemini	
+data_lore.0105	쓰러진 적 곁에서 해골 졸개를 일으킵니다. 언데드 셋이면 쓰러뜨릴 때마다 졸개가 일어납니다.	claude	
+data_lore.0106	약하고 사거리 밖에서 쏩니다. 습격하는 도적·암살자에 취약합니다.	claude	
+mod_info_codex.0003	아직 만난 몬스터가 없습니다	claude	
+mod_info_codex.0016	시체와 마석으로 탄생시킵니다	gemini	
+mod_info_codex.0017	{0}장부터 구인 목록에 나옵니다	gemini	
+mod_info_codex.0018	진화나 합체로 얻습니다	gemini	
+mod_info_codex.0019	세뇌실에서 쓰러진 모험가를 동료로 만듭니다	gemini	
+mod_info_codex.0020	{0}장쯤부터 나타납니다	gemini	
+mod_info_codex.0021	연구 「{0}」로 열립니다	gemini	
+mod_info_codex.0022	{0}장부터 쓸 수 있습니다	gemini	
+mod_info_codex.0025	{0}장부터 지을 수 있습니다	gemini	
+mod_info_codex.0026	어딘가에서 얻습니다	gemini	
+mod_info_codex.0027	밤마다 0~2개가 일어납니다	gemini	
+mod_info_codex.0028	{0}장 승급전에서 이기면 얻습니다	gemini	
+mod_info_codex.0029	승급전에서 이기면 얻습니다	gemini	
+mod_info_codex.0044	{0}직업에 따라 다릅니다: {1}	gemini	
+mod_info_codex.0045	레벨을 올리고 마석을 쓰면 「{0}」으로 진화합니다.	claude	
+mod_info_codex.0054	그대로 밀립니다	gemini	
+mod_info_codex.0056	세뇌하면 「{0}」을 씁니다.	claude	
+mod_info_codex.0068	한 모험가가 이 순서로 이어서 걸리면 만들어집니다.	claude	
+mod_info_codex.0070	연쇄 시간은 {0}초입니다. 중간에 다른 함정이 끼어도 순서만 맞으면 됩니다.	claude	
+mod_info_codex.0081	???{0}아직 만나지 못했습니다.{1}	claude	
+mod_info_codex.0083	밤 사건 기록이 아직 없습니다. 밤이 쌓이면 이곳에 남습니다.	claude	
+mod_info_codex.0084	표가 비어 있습니다	claude	
+mod_info_codex.0085	왼쪽에서 하나를 고르세요	claude	
+mod_info_codex.0090	가장 최근에 저장한 판의 도감입니다.	claude	
+mod_info_codex.0091	게임을 시작하면 만난 것이 이곳에 기록됩니다.	claude	
+data.0571	도적이 함정을 멈추는 시간이 절반입니다. 비밀문이 덜 들킵니다.	gemini	
+data_facility.0045	버섯 3개로 두 그릇. 먹으면 배고픔이 크게 내리고 「맛있는 요리」 기분이 붙습니다. 마왕님께 바치면 기분 +45.	gemini	
+data_facility.0048	무리 하나(네 마리까지)가 다음 낮 한 번 힘을 냅니다.	claude	
+data_facility.0051	든든한 한 그릇. 무리가 다음 낮 더 버팁니다.	gemini	
+data_facility.0054	의무실 약장에서 꺼낸 풀을 넣어 끓인 죽. 부상이 하루 빨리 낫습니다.	gemini	
+data_facility.0057	버섯을 버섯술에 쪄 냅니다. 먹은 무리는 기력이 찬 채로 싸움을 시작합니다.	claude	
+data_facility.0060	식당에 차려 모두가 함께 먹습니다. 서로 가까워집니다.	claude	
+data_facility.0063	마석 가루를 넣은 보양식. 한 마리가 단숨에 큽니다.	gemini	
+data_facility.0066	한 통을 돌리면 모두 「버섯술 한 잔」(+8)이지만 피로가 5 오릅니다. 술통 미끼의 재료입니다.	claude	
+data_facility.0069	술통 미끼로 쓰면 모험가가 12초 취합니다. 불이 붙으면 3×3칸이 터집니다.	claude	
+data_facility.0072	술꾼이 탐내는 한 병. 행상인에게 120G에 팔 수 있습니다.	gemini	
+data_facility.0075	약초와 전리품을 담근 술. 주민 하나의 「제대로 된 밥」·「쉬고 싶어요」 요구를 바로 채웁니다.	gemini	
+data_facility.0076	요구 하나를 바로 채웁니다	astra	
+data_info.0112	정예가 떨어뜨립니다	gemini	
+data_info.0114	승급전 대장이 줍니다	gemini	
+data_info.0121	처음부터 가지고 있습니다	gemini	
+data_items.0027	맞은 적이 1.5초 느려집니다	gemini	
+data_items.0031	맞은 적에게 3초 동안 초당 독 2	astra	
+data_items.0039	근접 공격을 받을 때마다 피해 4를 되돌려 줍니다	claude	[어려움] 「4를」에 피해를 보충한 안 vs 원문 유지
+data_items.0041	6초마다 정면 화살 한 대를 튕깁니다	astra	
+data_items.0043	쓰러질 때 하루 한 번 체력 40%로 일어납니다	gemini	
+data_items.0045	둘레 1칸의 적도 함께 벱니다	gemini	
+data_items.0049	세 발째 탄마다 작은 폭발(반경 0.8칸, 6)	claude	
+data_items.0051	열 발째 탄마다 줄 4칸에 20	claude	
+data_items.0061	싸움이 시작되면 표적 뒤로 뜁니다(첫 타 뒤치기)	gemini	
+data_items.0065	스킬을 쓸 때 표적을 1칸 끌어옵니다	gemini	
+data_items.0067	웨이브가 시작될 때마다 기력 +15	claude	
+data_items.0071	폭주 중에는 탄이 터집니다(반경 1칸)	gemini	
+data_items.0073	3칸 밖에서 문 여닫기, 문 체력 +30%	astra	
+data_items.0077	친구와 같은 무리면 협공 +5%p 추가, 관계 상승 속도 +50%	astra	
+data_items.0079	적을 보면 9칸 안 무리까지 지원 옵니다	gemini	
+data_items.0081	종족 시너지를 한 마리 적게 채워도 됩니다	gemini	
+data_items.0083	어두운 터에서 받는 피해 −20%, 싸우기 전에는 보이는 몬스터로 치지 않음	claude	[어려움] 코드 data_items.js:76 darkGuard(impl:false, 미구현 접두어). 효과 줄이라 명사형
+data_items.0085	배고픔 상승 속도 −30%	astra	
+data_items.0095	손에 익은 나무 막대. 탄이 조금 아픕니다.	gemini	
+data_items.0097	끝에 박힌 수정이 마력을 모읍니다.	claude	
+data_items.0099	가시에 긁힌 적은 걸음이 무뎌집니다.	claude	
+data_items.0101	휘두를 때마다 바람이 따라옵니다.	claude	
+data_items.0103	학회 조사단이 아끼던 지팡이. 같은 마법사에게 더 매섭습니다.	gemini	
+data_items.0105	들여다보면 깊은 데서 무언가 마주 봅니다.	claude	
+data_items.0107	처음부터 입고 있던 집사복. 소매가 닳았습니다.	gemini	
+data_items.0109	주머니가 많습니다. 손놀림이 빨라집니다.	claude	
+data_items.0111	입으면 발소리가 줄어듭니다.	claude	
+data_items.0113	안감에 얇은 강판을 덧댔습니다. 쓰러져도 빨리 일어납니다.	claude	
+data_items.0115	옛 무기고에서 나온 예복. 입은 이의 말이 무리를 움직입니다.	gemini	
+data_items.0117	밤이 조금 더 길어 보입니다.	claude	
+data_items.0119	어깨가 덜 아픕니다.	claude	
+data_items.0121	손이 더 빨리 돌아옵니다.	claude	
+data_items.0123	문이 알아서 열립니다. 어쩐지.	claude	
+data_items.0125	이름 있는 적의 버릇까지 적어 둡니다.	claude	
+data_items.0127	해가 늦게 집니다.	claude	
+data_items.0129	마력이 맥박처럼 뜁니다.	claude	
+data_items.0131	뿔을 가리면 길드가 덜 경계합니다.	claude	
+data_items.0133	날은 무디지만 칼은 칼입니다.	claude	
+data_items.0135	캐는 일에 더 좋습니다.	claude	
+data_items.0137	맞으면 아픕니다.	claude	
+data_items.0139	찌르면 독이 번집니다.	claude	
+data_items.0141	조금 더 멀리서 찌릅니다.	claude	
+data_items.0143	방패를 쪼갭니다.	claude	
+data_items.0145	사수만 쓸 수 있습니다.	claude	
+data_items.0147	스킬로 표적을 끌어옵니다.	claude	
+data_items.0149	기력이 빨리 찹니다.	claude	
+data_items.0151	그림자 속에서 더 깊이 박힙니다.	claude	
+data_items.0153	없는 것보단 낫습니다.	claude	
+data_items.0155	화살이 팅 하고 튕깁니다.	claude	
+data_items.0157	짤랑거리지만 든든합니다.	claude	
+data_items.0159	불똥도 서리도 잘 막습니다.	claude	
+data_items.0161	방패 역할만 들 수 있습니다.	claude	
+data_items.0163	때린 쪽이 더 아픕니다.	claude	
+data_items.0165	어둠에 섞입니다.	claude	
+data_items.0169	배고픔이 천천히 옵니다.	claude	
+data_items.0171	주머니 속에서 따뜻합니다.	claude	
+data_items.0173	질끈 매면 힘이 솟습니다.	claude	
+data_items.0175	굳은살이 덜 박입니다.	claude	
+data_items.0177	친구와 나눠 낍니다.	claude	
+data_items.0178	딸랑, 하면 동료가 달려옵니다.	claude	
+data_items.0180	발이 가볍습니다.	claude	
+data_items.0182	스킬이 더 크게 터집니다.	claude	
+data_items.0183	작은 무리도 큰 무리처럼 행동합니다.	astra	
+data_items.0185	6초마다 정면 화살 한 대를 튕깁니다.	astra	
+data_items.0187	사수만. 그물에 걸린 적은 못 움직입니다.	gemini	
+data_items.0189	싸움이 시작되면 표적 뒤로 뜁니다.	gemini	
+data_items.0191	세 발째마다 작은 폭발이 일어납니다.	claude	
+data_items.0193	그 낮의 첫 정예에게 표식을 남깁니다.	claude	
+data_items.0195	둘레 1칸을 함께 벱니다. 무겁습니다.	claude	
+data_items.0197	열 발째마다 일섬이 일어납니다.	claude	
+data_items.0199	쓰러질 때 하루 한 번 일어납니다.	claude	
+data.0474	줄 4칸을 달려들어 몬스터를 칩니다. 몬스터는 0.9초 멈칫합니다. 줄에서 비켜 세우세요.	claude	
+data.0476	체력을 채웁니다. 시전 중에 밀거나 내려꽂으면 끊깁니다.	claude	
+data.0478	5초 동안 몬스터가 표적을 놓칩니다. 함정은 그대로 통합니다.	claude	
+data.0480	3칸 안 함정이 12초 멈춥니다. 함정을 흩어 놓으세요.	claude	
+data.0482	둘레의 몬스터를 4초 묶습니다.	claude	
+data.0484	길을 따라 3칸을 뛰어넘습니다. 칸막이·함정을 건너뜁니다.	claude	
+data.0486	분신 둘. 한 대 맞으면 사라집니다. 함정이 분신에게 헛나갑니다.	claude	
+data.0488	줄 5칸. 칸막이를 부수고, 몬스터를 치면 몬스터가 멈칫합니다.	claude	
+data.0490	3×3칸. 몬스터가 크게 다치고 장치가 부서집니다. 예고가 뜨면 손으로 옮기세요.	claude	
+data.0492	둘레를 벱니다. 둘러싼 무리가 같이 맞습니다.	claude	
+data.0494	3×3칸 치유 지대. 밀어서 밖으로 내보내세요.	claude	
+data.0496	뭉친 무리에 광역 마법. 한꺼번에 맞는 수가 많을수록 더 아픕니다.	claude	
+data.0498	줄 6칸을 벱니다. 예고 줄에서 비키세요.	claude	
+data_skill.0012	표적에게 뛰어들어 2배 피해를 줍니다. 표적은 2.5초 느려집니다.	mix	G 앞 문장 + A의 「표적은」(원문 표적에 맞춤)
+data_skill.0014	빠르게 세 번 벱니다.	claude	
+data_skill.0016	표적 뒤로 돌아가 한 번 벱니다. 5초 동안 받는 피해 +25%.	edit	마침표만 원문 모양에 맞춤
+data_skill.0018	2×2칸에 4초 동안 독 웅덩이를 깝니다.	claude	
+data_skill.0020	적을 2.5초 삼켰다가 앞으로 2칸 뱉습니다. 연쇄 딱지가 붙습니다.	claude	
+data_skill.0022	무리의 공격 속도를 4초간 30% 올리고, 둘레 적을 도발합니다.	gemini	
+data_skill.0024	둘레를 내려쳐 1.2초 기절시키고 1칸 밀칩니다. 연쇄 딱지가 붙습니다.	claude	
+data_skill.0026	반경 3칸의 은신·연막을 걷어 냅니다. 적은 2초 동안 표적을 놓칩니다.	claude	
+data_skill.0028	2×2칸에 3초 동안 불(초당 8)을 놓습니다. 끈끈이·거미줄에 불이 붙습니다.	claude	
+data_skill.0030	줄 3칸에 5초 동안 거미줄(속도 50%)을 칩니다. 불이 붙으면 탑니다.	claude	
+data_skill.0032	4초 동안 정면에서 오는 피해를 60% 줄입니다.	claude	
+data_skill.0034	표적을 물어 제 쪽으로 2칸 끕니다. 연쇄 딱지가 붙습니다.	claude	
+data_skill.0036	가장 먼 원거리 적에게 날아가 2.2배 피해를 주고 1초 기절시킵니다.	claude	
+data_skill.0038	둘레의 적 셋까지 3초 삼켰다가 바라보는 쪽 3칸으로 뱉습니다. 연쇄 딱지가 붙습니다.	claude	
+data_skill.0040	무리가 6초 동안 공격 +25%·이동 +30%. 쓰러진 고블린족 하나를 바로 일으킵니다.	gemini	
+data_skill.0042	줄 4칸의 적 모두에게 1.5배 피해를 주고 2칸 밉니다(벽꽝·함정으로 이어집니다).	claude	
+data_skill.0044	5초 동안 무리가 받는 피해의 절반을 대신 받고 그 30%를 되돌립니다.	claude	
+data_skill.0046	가까이서 쓰러진 모험가 자리에 해골 졸개 둘(체력 60, 15초)을 일으킵니다.	claude	
+data_skill.0048	가장 약한 적 뒤로 순간이동해 뒤치기 2배로 벱니다.	claude	
+data_skill.0050	3초 동안 자기와 곁의 동료가 받는 피해를 절반으로 줄입니다.	claude	
+data_skill.0052	무리에서 가장 다친 동료의 체력을 35% 채웁니다.	claude	
+data_skill.0053	뭉친 적에게 광역 마법. 많이 맞을수록 더 아픕니다.	claude	
+data_skill.0055	붙은 적의 급소를 찔러 3배 피해를 줍니다.	claude	
+data_skill.0057	멀리서 화살 세 발을 잇달아 쏩니다.	claude	
+data_skill.0061	맞은 적이 더 오래 느려집니다(+50%)	edit	마침표만 원문 모양에 맞춤
+data_skill.0069	작은 몬스터가 체력 20%까지 버티다 교대합니다	astra	
+data_skill.0079	쓰러져도 6초 뒤 체력 30%로 한 번 일어납니다	astra	
+data_skill.0081	무리가 쓰러뜨린 적 자리에 해골 졸개가 일어납니다(10초)	astra	
+data_tension.0006	함정 해제가 절반 시간에 끝나고 한 번에 둘을 풉니다.	claude	
+data_tension.0008	연막을 쳐 몬스터가 표적을 놓칩니다.	claude	
+data_tension.0010	방패를 올리면 4초 동안 화살·마법 탄이 거의 안 통합니다.	claude	
+data_tension.0012	체력이 절반 아래면 공격 속도가 40% 빨라집니다.	claude	
+data_tension.0014	둘레 2칸을 한꺼번에 치유합니다.	claude	
+data_tension.0016	2초에 동료를 일으키고, 스스로 한 번 일어납니다.	claude	
+data_tension.0018	줄 5칸을 꿰뚫어 몬스터와 장치를 저격합니다.	claude	
+data_tension.0020	줄 4칸으로 연달아 쏩니다.	claude	
+data_tension.0022	화약통을 던져 3×3칸 구조물을 부숩니다.	claude	
+data_tension.0024	바위를 절반 시간에 뚫습니다.	claude	
+data_tension.0026	둘레 2칸의 함정을 8초 얼려 멈춥니다.	claude	
+data_tension.0028	화염구가 더 아프고 더 자주 옵니다.	claude	
+data_tension.0032	체력 1로 한 번 버팁니다.	claude	
+data_tension.0058	4초 동안 화살·마법 탄이 거의 안 통합니다. 충격파·몬스터로 밀어붙이세요.	claude	
+data_tension.0060	둘레 2칸의 동료를 한꺼번에 치유합니다. 시전 중에 밀면 끊깁니다.	claude	
+data_tension.0062	줄 5칸. 예고 줄 밖으로 비키세요.	claude	
+data_tension.0063	줄 4칸을 쏩니다. 예고가 짧습니다.	claude	
+data_tension.0065	3×3칸 장치·칸막이를 부숩니다. 예고가 뜨면 손으로 옮기세요.	claude	
+data_tension.0067	둘레 2칸의 함정이 8초 멈춥니다. 함정을 흩어 놓으세요.	claude	
+data_tension.0069	줄 4칸을 벱니다. 예고 줄에서 비키세요.	claude	
+data.0112	밟으면 솟습니다. 밀려 들어오면 꿰여 2배, 얼어 있으면 1.5배.	gemini	
+data.0117	화살표 쪽으로 밉니다. 도착한 칸의 함정이 이어서 터집니다. 벽·칸막이면 벽꽝, 구덩이면 무조건 빠집니다.	claude	
+data.0122	아래 바닥으로 떨어뜨립니다. 적은 죽지 않고 기어 올라옵니다. 한 번 본 구덩이는 피해 가지만, 밀려 들어가면 무조건 빠지고 더 아픕니다.	claude	
+data.0127	적이 느려지고 더 아프게 맞습니다. 불이 닿으면 타오릅니다. 위에서는 덜 밀립니다.	claude	
+data.0132	길을 막아 꺾습니다. 돌 2개. 밀려와 부딪히면 벽꽝. 공병이 부숩니다(파지 않은 바위도 뚫습니다).	mix	[어려움] 안 판 바위 표현; G 기본, 「안 판 바위」를 「파지 않은 바위」로, 「뚫음」을 「뚫습니다」로
+data.0134	바라보는 줄에 적이 들어오면 일제 사격합니다. 줄 안에 오래 머물수록 여러 번 맞으니 길을 줄 따라 길게 짜세요. 전사는 정면에서 오는 화살을 막습니다.	claude	
+data.0139	바라보는 줄 4칸 안의 첫 적을 바로 앞 칸으로 끌어옵니다. 앞 칸에 놓은 함정이 이어서 터집니다.	claude	
+data.0144	앞 3칸에 불을 뿜습니다(지속 피해). 끈끈이에 불을 붙입니다. 우리 편도 뎁니다.	claude	
+data.0149	얼립니다. 얼어 있으면 가시·벽꽝 1.5배, 밀면 한 칸 더 미끄러집니다.	claude	
+data.0154	앞 4칸 줄에 선 적 모두를 한 칸씩 밉니다. 여러 명을 한꺼번에 함정 쪽으로 보냅니다.	claude	
+data.0159	보물인 척 보물 사냥꾼을 끌어들여 뭅니다. 길을 꺾는 미끼가 됩니다.	claude	
+data.0164	밟은 적을 바라보는 쪽 3칸 너머로 날려 보냅니다. 밀림 저항을 무시하고 칸막이·함정·몬스터를 넘어 착지합니다. 벽은 못 넘습니다(벽꽝).	claude	
+data.0169	밟은 적을 매답니다. 매달린 동안 방패를 못 쓰고 치유 시전이 끊기며 더 아프게 맞습니다. 도적은 1초 만에 줄을 끊습니다.	claude	
+data.0174	바라보는 줄에 독침을 쏩니다. 방패를 무시하고, 독에 걸린 적은 치유를 절반만 받습니다.	claude	
+data.0179	밟은 적을 감전시키고, 감전이 곁의 적에게 튑니다. 끈끈이 위의 적은 감전이 2배로 길고, 쇠 갑옷(전사·성기사·파성추조)은 피해 +50%.	claude	
+data.0184	집사가 곁에서 E로 당깁니다. 앞 3칸의 칸에 창살이 떨어져 길이 막히고 파티가 둘로 갈립니다. 창살 밑의 적은 다치고 밀려납니다.	claude	
+data.0189	적이 가까이 오면 울립니다. 둘레의 무리가 바로 달려오고, 3칸 안의 은신·연막이 5초 걷힙니다.	claude	
+data.0194	천장이 무너집니다(칸은 막지 않습니다). 3×3칸에 피해와 기절. 가운데에 돌무더기가 남아 그날 길이 바뀝니다. 우리 편도 맞습니다.	claude	
+data.0199	둘레 8칸에 닿은 적을 0.5초마다 벱니다. 밀려·끌려·날아와 곁에 닿으면 「갈림」으로 크게 벱니다. 우리 편은 절반만 다칩니다.	claude	
+data.0200	0.5초마다 7 · 갈림 30	claude	
+data.0204	가장 깊이 들어온 적을 쏩니다. 방패에 막히지 않습니다. 한 발에 마력 1을 쓰고, 마력이 0이면 멈춥니다.	claude	
+data.0209	치유·부활·축복·노래를 막습니다. 저주받은 채 쓰러지면 못 일으킵니다.	gemini	
+data.0214	직업 능력(해제·치유·저격·간파·냄새)과 기술 시전을 막습니다. 보스는 절반 시간. 2단계부터 다시 채울 때 마석 1개.	gemini	
+data.0219	두 개가 한 쌍입니다. 밟은 적을 짝 문으로 보내 파티가 갈립니다(연쇄가 이어집니다). 옥좌에 더 가까운 곳으로는 못 보냅니다.	astra	
+data_lower.0007	{0}\n틈 칸(아래 바닥)에 놓습니다. 떨어진 적이 사다리까지 걷는 길에 둡니다. 집사가 닿지 못해 밤마다 아래 일꾼이 철광석으로 채웁니다.	gemini	
+data_lower.0010	틈 칸 ↔ 맞닿은 섬 가장자리 바닥. 섬의 앞쪽(오른쪽 아래·왼쪽 아래) 면에만 놓습니다. 떨어진 적은 가장 가까운 사다리로 올라오고, 5장부터 굴 파기 분대도 이것을 탑니다 — 옥좌 가까이 두면 위험합니다. 최대 {0}개(현관 옆 하나는 치울 수 없습니다). 우클릭으로 치웁니다.	mix	[어려움] 긴 설명. gemini안에 claude의 「치울 수 없습니다」(괄호 속 어미 통일)
+data_lower.0011	떨어진 적을 아래서 찌릅니다	astra	
+data_lower.0012	사다리로 가는 길을 늦춥니다	astra	
+data_lower.0013	얼려서 붙잡아 둡니다	astra	
+data_lower.0015	몬스터를 틈에 세웁니다	astra	
+data_lower.0016	몬스터를 누른 뒤 틈 칸(아래 바닥)을 누르세요. 아랫길 경비는 떨어진 적과 싸우고 위로는 올라오지 못합니다(집결 G에도 오지 않습니다). 위층 칸에 다시 놓으면 위층 경비로 돌아옵니다.	claude	
+data_route.0007	「옥좌 →」 가짜 표지. 돌격·신중 파티에게 그 다리가 8칸 짧게 보입니다. 속은 파티의 절반 넘게 쓰러지면 신뢰가 깎입니다.	gemini	
+data_route.0009	값싼 가짜 함정. 신중 파티가 위험 4로 보고 피합니다. 도적은 속지 않습니다. 함정 한도 밖.	gemini	
+data_route.0011	터의 횃불을 끕니다. 신중 파티는 꺼리고(+6) 도적은 끌립니다(−3). 어두운 터에서 우리 몬스터의 첫 공격은 기습(×1.5).	gemini	
+data_route.0013	다리에 답니다. 잠그면 신중·탐욕 파티는 돌아가고(+10), 돌격은 4초(공병 1초) 걸려 부숩니다. 낮에 집사가 곁에서 E로 여닫습니다. 우리 편은 그냥 지납니다.	claude	
+data_route.0015	함정을 보고 살아 나간 모험가가 길드에 적습니다. 적힌 함정은 이틀 동안 「아는 위험」입니다. 옮기면 지워집니다.	claude	
+data_route.0019	잠그면 신중·탐욕이 돌아갑니다	astra	
+data_route.0023	터를 눌러 끄고 켭니다	astra	
+day_trap2.0001	날아갑니다	gemini	
+data.0019	효과 없음. 가장 쌉니다. 함정과 칸막이로 길을 짜는 방.	gemini	
+data.0021	몬스터 정원이 늘고, 이 방 안에서 싸우는 우리 편이 강해집니다.	claude	
+data.0026	보물상자를 이 방에 두면 털리는 양이 줄고, 매일 아침 이자가 붙습니다.	claude	
+data.0031	이 방 안의 함정은 장전이 빠르고 더 오래 씁니다.	gemini	
+data.0036	이 방 바닥에서 쓰러진 모험가는 살아 돌아가지 못합니다. 마력 2배 + 시체. 대신 길드 경계도가 오릅니다.	edit	[어려움] 처치 낱말 규칙 때문에 풀어 씀; 「처치된다」를 낱말 통일 규칙에 따라 결과(살아 돌아가지 못함)로 풀어 씀. A 문구 일부 차용
+data.0040	이 방 바닥에서 쓰러진 모험가는 포로가 됩니다. 밤에 마력을 써서 동료로 만듭니다(경계도 +2).	claude	
+data.0044	밤마다 버섯이 자랍니다. 가까이 가면 저절로 거둡니다. 방을 넓히면 더 심습니다.	claude	
+data.0049	쉬는 몬스터의 피로가 크게 풀립니다(침대 수만큼).	claude	
+data.0054	철광석과 돌을 캡니다. 가까이 서면 곡괭이질.	gemini	
+data.0059	함정을 강화하고 전리품을 녹입니다. 단계가 오르면 재장전 값이 줄고 3단계 강화가 열립니다.	claude	
+data.0064	마력으로 연구합니다. 하룻밤에 하나씩 연구하고, 다음 아침에 끝납니다.	edit	G 「하룻밤에 하나, 다음 아침 완료」는 명사 압축, C는 「하나씩 하고」가 어색해 고침
+data.0069	버섯·돌·철광석·마석 상한이 늘어납니다.	claude	
+data.0074	요리 일꾼이 화덕에서 버섯으로 요리를 만듭니다(집사가 곁에 서도 됩니다). 만들 요리와 순서는 시설 현황(P)의 대기열에서 정합니다. 요리는 주민이 먹거나, 무리를 강화하거나, 마왕님께 바칩니다.	claude	
+data.0079	시체 2구와 마석 1개로 상위 몬스터를 탄생시킵니다. 탄생한 몬스터는 월급이 없습니다.	claude	
+data.0082	주민이 식탁에 둘러앉아 먹습니다. 함께 먹으면 「함께 먹었다」와 관계가 오릅니다.	claude	
+data.0087	「훈련」을 맡은 주민이 허수아비를 두드려 밤마다 경험치와 전투 숙련을 쌓습니다. 피로가 쌓입니다.	claude	
+data.0088	과녁 2 · 밤마다 경험치 +12	claude	
+data.0092	다친 주민이 침상에서 쉬고 부상이 하루 더 빨리 낫습니다. 쓰러진 몬스터가 다치는 일도 줄어듭니다. 약죽을 만들 수 있습니다.	claude	
+data.0095	침상 3 · 쓰러져도 다치지 않음	claude	
+data.0097	요리 일꾼이 버섯으로 버섯술을 빚습니다. 기분을 올리고, 전사를 끄는 술통 미끼가 됩니다.	claude	
+data.0102	시체와 마석을 바쳐 마력을 얻고, 마력으로 가호를 빕니다.	claude	
+data.0104	후한 공양	astra	
+data.0107	높은 곳에서 내일 올 침입을 내다봅니다. 시설 현황에 예상 규모가 뜹니다.	claude	
+data_facility.0032	바닥에 까는 깔개입니다. 발이 덜 시립니다.	claude	[어려움] G 수치 추가(ERR), A 뜻 축소
+data_facility.0033	경비실에 두면 그 방 무리가 기력 +5로 싸움을 시작합니다.	claude	
+data_facility.0035	방이 환해집니다.	claude	
+data_facility.0036	버섯밭에 두면 버섯이 한 포기 더 자랍니다.	claude	
+data_facility.0038	식당과 휴게실에서는 안락함 2로 칩니다.	claude	
+data_facility.0041	충성 특성 주민은 안락함을 2 더 느끼고, 마왕님 기분이 하루 3 오릅니다.	claude	
+data_facility.0043	승급전을 이기면 하나씩 받습니다.	claude	
+data_facility.0078	오늘 밤 재장전 철광석이 반값입니다.	claude	
+data_facility.0082	오늘 밤 시계가 40초 늘어납니다.	claude	
+data.0252	함정을 들추고 멈춥니다. 비밀문을 찾습니다.	claude	
+data.0254	무거워 덜 밀립니다. 정면 화살을 막습니다.	claude	
+data.0256	동료를 치료하고, 쓰러진 동료를 일으킵니다.	claude	
+data.0258	보이는 장치를 멀리서 부숩니다. 뭉친 무리에 광역 마법을 씁니다.	claude	
+data.0260	칸막이와 장치를 부수고, 파지 않은 바위도 뚫어 지름길을 냅니다.	claude	
+data.0262	멀리서 몬스터를 쏘고 물러납니다.	claude	
+data.0264	휘둘러 여럿을 벱니다. 덜 밀립니다.	claude	
+data.0266	보물상자·미끼를 털고 나갑니다	claude	
+data.0268	몬스터를 쓰러뜨려 소재를 뜯어 달아납니다(빠져나가면 그 몬스터를 잃습니다)	claude	
+data.0270	살림 방 설비를 부수고 자원을 훔칩니다	claude	
+data.0272	마왕님을 쓰러뜨려 업고 나갑니다	claude	
+data_info.0002	함정을 둘 이상 잇기, 장치, 무리로 막으세요. 함정 하나는 멈추고 지나갑니다.	claude	
+data_info.0004	옆·뒤에서 쏘기, 얼려 밀기, 구덩이로 밀기. 정면 화살은 방패가 막습니다.	claude	
+data_info.0006	갈고리로 끌어와 먼저 치세요. 쓰러진 동료를 일으키므로 함께 쓰러뜨리세요.	claude	
+data_info.0008	뒤치기, 갈고리, 좁은 방. 멀리서 몬스터를 쏘고 물러납니다.	claude	
+data_info.0009	지름길 끝에 함정을 두고, 무리로 요격하세요. 칸막이를 부숩니다.	claude	
+data_info.0010	칸막이로 시야를 가리고 무리를 나누세요. 뭉친 곳에 화염구를 던집니다.	claude	
+data_info.0011	경보 종, 횃불, 바닥 함정. 걸리면 은신이 풀립니다.	claude	
+data_info.0012	먼저 낚으세요. 가시·화살 같은 순수 타격이 잘 통합니다.	astra	
+data_info.0013	구덩이(낙하 피해 +50%), 뒤치기, 올가미. 미는 판 1·2단계는 안 통합니다.	claude	
+data_info.0014	무리 표적 2순위, 갈고리. 행진곡으로 파티가 빨라집니다.	claude	
+data_info.0015	연쇄 단계로 깎으세요. 방패 역할 몬스터를 앞세우세요.	claude	
+data_info.0016	구덩이와 연쇄 단계. 정면 화살·독침을 막고, 빛의 방패로 둘레를 지킵니다.	claude	
+data_info.0017	장치 화력으로 미세요. 숨은 함정을 드러내니 일부러 보여 몰아 보세요.	claude	
+data_info.0018	개부터 쓰러뜨리세요(개는 사다리를 못 탑니다). 조련사는 그다음입니다.	claude	
+data_route.0001	가장 짧은 길로 옵니다. 잠긴 문은 부숩니다.	claude	
+data_route.0002	아는 위험을 피해 돕니다(최단보다 14칸 넘게 돌지는 않습니다).	claude	
+data_route.0003	미끼·보물·어두운 터 쪽으로 끌립니다. 가짜 표지는 알아봅니다.	claude	
+data_route.0004	보이는 몬스터를 찾아갑니다.	claude	
+data_route.0005	칸막이·바위를 뚫는 값까지 넣은 가장 싼 길로 옵니다.	claude	
+data.0500	신참 떼: 도적과 전사가 섞여 옵니다	gemini	
+data.0505	토비가 줄을 따라 돌격해 몬스터를 멈칫하게 합니다. 체력이 절반이 되면 붕대를 감습니다 — 그때 밀치면 끊깁니다.	gemini	
+data.0512	순례단: 성직자가 쓰러진 동료를 일으킵니다	gemini	
+data.0517	연막을 치고 함정을 멈추며 옵니다. 몬스터 무리와 손으로 막으세요.	claude	
+data.0525	도적 길드와 공병: 함정을 들추고 칸막이를 부숩니다	gemini	
+data.0530	칸막이를 뛰어넘고 분신을 냅니다. 길을 길게 짜는 것만으로는 막지 못합니다.	gemini	
+data.0538	학회 조사단: 마법사와 궁수가 멀리서 칩니다	gemini	
+data.0543	가렛은 칸막이를 부수며 돌진하고, 오르티아는 운석으로 장치와 무리를 칩니다.	claude	
+data.0551	방패 행렬: 전사가 떼로 옵니다(덜 밀리고 정면 화살을 막습니다)	astra	
+data.0556	아르토는 둘레를 베고 줄을 가릅니다. 세라피나는 성역을 깔고, 쓰러진 용사를 한 번 일으킵니다. 성녀부터 쓰러뜨리세요.	gemini	[어려움] 원문 「성녀부터.」는 서술어 없는 공략 힌트. 할 일을 밝힌 gemini안
+data.0595	도적뿐입니다. 함정을 들추고 멈춥니다	claude	
+data.0597	성직자가 쓰러진 전사를 일으킵니다	claude	
+data.0599	무리를 노립니다. 뜯기고 빠져나가면 그 몬스터를 잃습니다	claude	
+data.0601	살림 방으로 갑니다. 공병이 칸막이를 부숩니다	claude	
+data.0603	마법사가 보이는 장치를 부숩니다. 칸막이로 가리세요	claude	
+data.0604	「마왕이 살아 있다더라!」	claude	
+data.0605	곧장 옥좌로 옵니다	claude	
+data.0607	지름길을 뚫고 옵니다	claude	
+data.0608	「용사 지망생들이 이름을 날리고 싶어 한다」	claude	
+data.0609	용사는 덜 밀리고 여럿을 벱니다	claude	
+data.0611	만만한 의뢰(연속 손해 뒤에 뜹니다)	astra	
+data.0615	전사 +2. 덜 밀리고 정면 화살을 막습니다.	claude	
+data.0619	도적 +2. 도적이 함정을 하나 더 알아챕니다.	claude	
+data.0623	낮의 길 표시가 등장·변경 때만 뜹니다.	claude	
+data.0632	짐은 오늘 버섯 수프가 먹고 싶다!	claude	
+data.0633	공물 바치기	claude	
+data.0634	화려한 걸 보여 다오. 세 번 이어지는 것으로!	claude	
+data.0636	짐의 금화에 손대는 자가 없게 하라!	claude	
+data.0637	골드를 털리지 않기	astra	goal 줄 하기형 통일
+data.0638	저 살금살금 다니는 녀석들이 거슬린다!	claude	
+data.0642	오늘은 짐의 부하가 다치지 않게 하라.	claude	
+data.0643	몬스터가 쓰러지지 않기	astra	
+data.0644	벽에 쾅! 하는 게 좋더라.	claude	
+data.0646	졸리다. 빨리 끝내라.	claude	
+data.0647	90초 안에 낮 끝내기	claude	
+data.0649	돌을 캐 옵니다.	claude	문장이라 C
+data.0653	골드와 전리품. 위험합니다(다쳐 올 수 있습니다).	claude	
+data_events.0004	{0} 일터에서 또 부딪쳤습니다. 고성이 오가고, 곧 주먹이 나갈 기세입니다.	claude	
+data_events.0013	오늘은 {0} 태어난 날이라고 합니다. 슬쩍 눈치를 보며 주위를 맴돕니다.	claude	
+data_events.0016	버섯 부족(4개 필요)	claude	
+data_events.0019	골드 부족(30G 필요)	claude	
+data_events.0024	성문 앞에서 {0} 서성입니다. 「{1}」라고 합니다. 특성은 {2}, 레벨 {3}. 일자리를 찾고 있습니다.	claude	
+data_events.0027	골드 부족({0}G 필요)	claude	
+data_events.0034	등짐이 산더미 같은 행상인이 성 안뜰에 짐을 풀었습니다. 장비 셋, 재료 둘, 별난 물건 하나를 늘어놓고 손을 비빕니다.	claude	
+data_events.0039	버섯술 없음(양조장)	claude	
+data_events.0041	버섯밭에 병이 돌았습니다	gemini	
+data_events.0042	버섯밭 한쪽이 거뭇거뭇합니다. 이대로 두면 번질 것 같습니다.	claude	
+data_events.0049	광맥 굴이 무너졌습니다	gemini	
+data_events.0050	쿵 하는 소리와 함께 광맥 굴 한쪽이 주저앉았습니다. 무너진 틈으로 푸른 빛이 비칩니다.	claude	
+data_events.0053	돌 부족(4개 필요)	claude	
+data_events.0058	길드가 수첩을 들춰 보고 눈독을 들였습니다. 밤이 깊으면 도적 {0}명이 입구로 숨어듭니다 — 상자까지 가기 전에 집사가 뛰어가 쫓아내야 합니다.	gemini	
+data_events.0060	옥좌 쪽에서 훌쩍이는 소리가 납니다. 「짐은… 짐은 무섭지 않도다…」 베개를 끌어안고 있습니다.	claude	
+data_events.0065	요리 없음	claude	
+data_events.0070	신참 모험가 하나가 현관에서 이리저리 헤맵니다. 아직 성이 마왕성인 줄 모르는 눈치입니다.	claude	
+data_events.0073	수첩에 적힌 내용 없음	gemini	
+data_events.0078	신뢰를 올릴 이정표 없음	gemini	
+data_events.0081	세뇌실 필요	claude	
+data_events.0084	{0} 입가에 부스러기를 묻힌 채 주방 쪽에서 나옵니다. 창고의 버섯이 또 줄었습니다.	claude	
+data_events.0092	굴착하던 벽에서 오래된 표식이 새겨진 돌이 나왔습니다. 누가 무엇을 묻어 둔 것 같습니다.	gemini	
+data_events.0097	마왕님이 사라졌습니다	gemini	
+data_events.0098	옥좌가 비어 있습니다. 멀리서 킥킥거리는 소리가 들립니다. 「짐을 찾아보거라, 집사!」	claude	
+data_events.0104	손재주 좋은 {0} 설계도를 들고 옵니다. 「{1}을(를) 고쳐 보고 싶어요!」	claude	
+data_events.0107	철광석 부족(5개 필요)	claude	
+data_events.0109	{0} 요즘 부쩍 붙어 다닙니다. 조금만 더 가까워지면 친구가 될 것 같습니다.	claude	
+data_events.0115	{0} 짐을 싸 들고 서성입니다. 기분이 바닥이라 이틀째 일을 놓고 있습니다. 이대로 두면 다음 밤에 나갑니다.	claude	
+data_events.0118	골드 부족(40G 필요)	claude	
+data_events.0125	후드를 눌러쓴 사내가 속삭입니다. 「오늘 밤만이오. 값은 싸게 쳐 드리지.」	claude	
+data_events.0128	풍년	astra	
+data_events.0129	흉년	claude	
+data_events.0130	버섯이 탐스럽게 올라옵니다. 이틀 동안 버섯 +50%.	astra	
+data_events.0131	버섯이 시들시들합니다. 이틀 동안 버섯 −30%.	astra	
+data_events.0134	굴착 중에 정체 모를 알이 나왔습니다. 따뜻합니다. 안에서 무언가 꿈틀거립니다.	claude	
+data_events.0137	마석 없음	claude	
+data_events.0144	훈련장에 사람이 몰려 허수아비 사이에서 {0} 팔을 다쳤습니다.	claude	
+data_events.0145	훈련장이 북적이는 통에 {0} 요령을 하나 더 익혔습니다(전투 숙련 +1).	claude	
+data_events.0147	술판이 벌어졌습니다	gemini	
+data_events.0148	양조장의 버섯술 {0}통 냄새를 맡은 주민들이 슬금슬금 모였습니다. 곧 한바탕 벌어질 기세입니다.	claude	
+data_events.0155	{0} 바닥의 틈에서 보랏빛 기운이 새어 나옵니다. 지금 가면 담을 수 있습니다.	claude	
+data_events.0161	낮에 모험가가 흘리고 간 가방이 복도 한쪽에 놓여 있습니다. 묵직합니다.	claude	
+data_events.0166	잔해가 쌓인 꼴을 못 보는 {0} 빗자루를 들고 서성입니다.	claude	
+data_events.0170	내일은 승급전입니다. 성 안이 조용합니다. 다들 잠을 못 이루고 서성입니다.	claude	
+data_events.0173	버섯 부족(8개 필요)	claude	
+mod_events.0001	지금부터 밤 시간 안에 집사가 직접 가야 합니다. 화면 위에 남은 일이 뜹니다.	claude	
+mod_events.0002	가게 창이 열립니다.	claude	
+mod_events.0006	오늘 밤은 별다른 일이 없습니다.	claude	
+mod_events.0007	도적이 보이면 곧장 뛰어가 부딪쳐 쫓아내세요. 놓치면 상자의 골드가 털립니다.	claude	
+mod_events.0008	이어서 {0}건 더 있습니다	gemini	
+mod_events.0017	와 있는 상인이 없습니다.	claude	
+mod_events.0023	{0}개{1}재료{2}\n {3}개를 한꺼번에 팝니다.{4}	claude	
+mod_events.0025	남는 요리·술 넘기기	claude	
+mod_events.0026	팔 만한 요리·술이 없습니다.	claude	
+mod_events.0035	{0}명이 골드를 들고 달아납니다 — 쫓아가 붙잡으세요	gemini	
+mod_events.0036	{0}명이 상자로 갑니다 — 먼저 가서 막으세요	gemini	
+mod_events.0038	도둑이 도망갑니다	gemini	
+mod_events.0044	도적 {0}명이 입구로 숨어들었습니다 — 상자로 가기 전에 막으세요	gemini	
+sys_events.0001	곰팡이 냄새가 좋다	gemini	주민 생각 라벨 원문 유지
+sys_events.0003	친구와 함께 쉬었다	gemini	
+sys_events.0005	푹 잤다	gemini	
+sys_events.0006	팔 부상(2일)	claude	
+sys_events.0007	다리 부상(3일)	claude	
+sys_events.0018	도적이 밤에 숨어듭니다	gemini	
+sys_events.0019	정원 가득 참(경비실·연구로 늘리세요)	claude	
+sys_events.0020	이미 지난 사건입니다	claude	
+sys_events.0021	그런 선택은 없습니다	claude	
+sys_events.0022	둘 다 어디론가 가 버렸습니다	claude	
+sys_events.0023	{0}·{1} 말리기	edit	버튼형 「~기」로, 조사 을/를 의존 제거
+sys_events.0024	{0} 말리러 가는 중 — 60초 안에 곁에 서세요	claude	
+sys_events.0026	{0} 편들기 — {1} +6, {2} −8	claude	
+sys_events.0027	주인공이 자리에 없습니다	claude	
+sys_events.0028	{0}의 생일 잔치 — 본인 +12, 모두 +3	claude	
+sys_events.0029	{0} 선물 +8	claude	
+sys_events.0031	{0} 서운해함 −4	claude	
+sys_events.0033	{0} 아무 말 없이 넘어감	claude	
+sys_events.0034	{0} 돌려보냄	claude	
+sys_events.0035	{0}에게 하루 일을 시켜 보기 — 내일 아침에 떠남	edit	버튼+효과 줄로 명사형
+sys_events.0036	{0} 식구가 됨({1})	claude	
+sys_events.0037	행상인을 돌려보냄	claude	
+sys_events.0038	버섯술 한 통으로 흥정 — 값 20% 인하	claude	
+sys_events.0039	행상인의 짐 둘러보기	claude	
+sys_events.0040	병든 버섯을 태움 — 오늘 밤 수확 없음	claude	
+sys_events.0041	병든 버섯 솎기	claude	
+sys_events.0042	병든 포기를 솎으러 가는 중 — 20초 안에 버섯밭에 서세요	edit	「서 있으세요」 비문 고침
+sys_events.0043	그냥 둠 — 사흘 동안 버섯 수확 절반	claude	
+sys_events.0044	무너진 굴 파기	claude	
+sys_events.0045	곡괭이를 챙겨 굴로 가는 중 — 15초 동안 굴 안에 서서 파세요	claude	
+sys_events.0046	일꾼들이 파냄 — 마석 +1. {0} 돌에 다리를 다침	edit	같은 화면 사건 결과 줄(0040·0043·0050 등)과 명사형 통일
+sys_events.0047	일꾼들이 무사히 파냄 — 마석 +1	edit	사건 결과 줄 명사형 통일
+sys_events.0048	마왕님 곁에 있어 드리기	claude	
+sys_events.0049	옥좌로 가는 중 — 20초 동안 곁에 머무르세요	edit	「서 있으세요」 비문 고침
+sys_events.0050	따뜻한 수프를 드림 — 마왕님 기분 +30	claude	
+sys_events.0051	그람몬에게 맡김 — 마왕님 기분 +10	claude	
+sys_events.0052	조용히 내보냄 — 소문 수첩에서 {0} 지워짐	claude	
+sys_events.0055	주머니를 털어 냄 — 골드 +{0}, 길드 경계도 반 눈금	edit	사건 결과 줄 명사형 통일
+sys_events.0056	거짓 길을 알려 줌 — 이정표 하나의 신뢰 +1	claude	
+sys_events.0058	붙잡아 묶음 — 포로 1(세뇌실에서 동료로 만들 수 있습니다)	claude	
+sys_events.0059	범인은 도망쳤습니다	claude	
+sys_events.0060	{0} 혼냄 −6 — 다시는 안 함	claude	
+sys_events.0061	웃어넘김 +4 — {0} 사흘 뒤 또 할지도 모릅니다	claude	
+sys_events.0062	{0} 요리 당번 지정 — 요리 숙련 {1}	claude	
+sys_events.0063	감정 결과: 낡은 금화 한 꾸러미, 골드 +80	claude	결과 라벨 추가 안 C 채택
+sys_events.0064	감정 결과: 쓸 만한 옛 보석, 골드 +120	claude	
+sys_events.0065	감정 결과: {0}! 가방이 가득 차 철광석 {1}개로 바꿨습니다	claude	
+sys_events.0066	감정 결과: {0}을(를) 얻었습니다	claude	
+sys_events.0067	내버려 둠 — 아침에 스스로 나올 것입니다	claude	
+sys_events.0069	단서 세 곳을 차례로 도는 중 — 120초 안에 찾으세요	claude	
+sys_events.0070	{0} 말림	claude	
+sys_events.0071	{0} 개량 — 장전 10% 빨라짐(영구)	claude	
+sys_events.0072	둘 다 자리에 없습니다	claude	
+sys_events.0073	{0} 오늘 밤 함께 쉼 — 친구가 되었습니다	claude	
+sys_events.0074	일 시킴	claude	
+sys_events.0075	벌써 떠났습니다	claude	
+sys_events.0076	달래지 못함	claude	
+sys_events.0077	{0} 달램 — {1}	claude	
+sys_events.0078	기분이 풀림	claude	
+sys_events.0079	돌려보냄	claude	
+sys_events.0080	암상인이 후드를 걷습니다	claude	
+sys_events.0083	알을 품음 — {0} 탄생	claude	
+sys_events.0084	알을 팖 — 골드 +150	claude	
+sys_events.0085	알을 요리함 — 모두 +6. 마왕님이 「짐은 반대다!」 하고 삐쳤습니다(기분 −10)	claude	
+sys_events.0086	{0} 팔 부상	claude	
+sys_events.0087	{0} 전투 숙련 {1}단계	claude	
+sys_events.0088	술통에 자물쇠 설치 — 당분간 술판은 없습니다	edit	claude안의 대시 앞 공백 누락 수정
+sys_events.0089	술판을 눈감아 줌 — 버섯술 −2통, 모두 +5. 다음 낮 첫 30초는 비틀거립니다	claude	
+sys_events.0090	내버려 둠	claude	
+sys_events.0091	마력 맥 담기	claude	
+sys_events.0092	{0}로 가는 중 — 15초 동안 서서 담으세요	claude	
+sys_events.0093	가방을 그냥 둠	claude	
+sys_events.0094	미믹이었습니다! 가방이 입을 벌려 집사를 물었습니다 — 3초 기절	claude	
+sys_events.0095	가방 속에는 금화 몇 닢뿐이었습니다 — 골드 +40	claude	
+sys_events.0096	{0}! 가방이 가득 차 철광석 {1}개로 바꿨습니다	claude	
+sys_events.0097	가방 속에서 {0} 나옴	claude	
+sys_events.0098	말림	claude	
+sys_events.0099	{0} 잔해 {1}개를 말끔히 치움 — 돌 +{2}, 피로 +20	claude	
+sys_events.0100	잔칫상을 차림 — 모두 +12	claude	
+sys_events.0101	소박한 잔치 — 모두 +12	edit	「엶」이 어색해 생일 잔치 줄과 맞춤
+sys_events.0102	훈시 — 모두 다음 낮 기력 15에서 시작	claude	
+sys_events.0103	모두 푹 재움 — 피로가 모두 풀렸습니다	claude	
+sys_events.0104	둘 다 씩씩대며 갈라섬 −6. {0} 팔을 다쳤습니다	claude	
+sys_events.0105	둘 다 씩씩대며 갈라섬 −6	claude	
+sys_events.0106	이미 샀습니다	claude	
+sys_events.0107	골드 부족	claude	
+sys_events.0108	가방 가득 참	claude	
+sys_events.0109	{0}을(를) 샀습니다	claude	
+sys_events.0110	(가방이 가득 차 철광석으로 바뀜)	claude	
+sys_events.0111	{0}개를 샀습니다	claude	
+sys_events.0118	팔 것이 없습니다	claude	
+sys_events.0119	{0} 한 개를 {1}G에 팔았습니다	claude	
+sys_events.0120	{0}의 싸움을 말림 — 사이 +10	claude	
+sys_events.0121	병든 포기를 솎아 냄 — 오늘 수확 −30%	claude	
+sys_events.0122	손이 부족해 병이 번짐 — 사흘 동안 수확 −50%	edit	모자라→부족 통일
+sys_events.0123	굴을 무사히 팠습니다 — 철광석 +10, 마석 +1	claude	
+sys_events.0124	굴이 반쯤 메워졌지만 마석 하나는 건졌습니다 — 마석 +1	claude	
+sys_events.0125	마왕님이 곁에서 잠드셨습니다 — 기분 +20	claude	
+sys_events.0126	마왕님은 혼자 훌쩍이다 잠드셨습니다	claude	
+sys_events.0127	마왕님을 찾았습니다! 「흥, 들켰도다.」 — 기분 +15, 숨겨 둔 골드 +{0}	claude	
+sys_events.0128	끝내 못 찾았습니다 — 마왕님은 아침에 스스로 나올 것입니다	claude	
+sys_events.0129	마력 맥을 담음 — 마력 +{0}	claude	
+sys_events.0130	마력 맥이 닫혀 버렸습니다	claude	
+sys_events.0131	성공	claude	
+sys_events.0132	실패	claude	
+sys_events.0134	도적이 상자를 털고 달아남 — 골드 −{0}	claude	
+sys_events.0135	도적을 모두 쫓아냄 — 전리품 +1	claude	
+sys_events.0136	막음	claude	
+sys_events.0137	놓침	claude	
+sys_events.0138	자는 사이 도적이 상자를 털었습니다 — 골드 −{0}	claude	
+sys_events.0139	도적은 빈손으로 돌아갔습니다	claude	
+sys_events.0140	도적이 다녀갔지만 털린 것은 없습니다	claude	
+sys_events.0141	{0} 하루 일을 마치고 길을 떠났습니다	claude	
+index.0004	불러오는 중 문제가 생겼습니다. 페이지를 새로 고쳐 주세요.	claude	
+data.0582	성직자가 나타납니다	gemini	
+data.0586	공병이 나타납니다	gemini	
+data.0587	새 터 3곳 · 동문이 열립니다	gemini	
+data.0589	마왕님이 마검으로 싸웁니다	gemini	[어려움] 목록 문구로 보고 6줄 모두 합쇼체로 통일
+data.0590	마법사·궁수가 나타납니다	gemini	
+data.0593	용사가 나타납니다	gemini	
+data.0655	적이 약하고 손이 넉넉합니다. 뜯긴 몬스터는 다치기만 합니다.	claude	
+data.0659	적이 세고 수확이 큽니다.	claude	
+data_achieve.0006	2연쇄 만들기	claude	
+data_achieve.0008	이름 붙은 조합 10개 찾기	claude	
+data_achieve.0011	이름 붙은 조합 전부 찾기	claude	
+data_achieve.0014	6단 연쇄 만들기	claude	
+data_achieve.0016	한 명도 못 지나감	claude	
+data_achieve.0017	샌 적 없이 하루 끝내기	claude	
+data_achieve.0019	샌 적 없이 5일 연속 끝내기	claude	[어려움] PM 낱말 통일 '5일 연속'(닷새를 내리) 적용, ERR=dg는 의도된 변경
+data_achieve.0021	길드 위험 등급 S 달성	claude	
+data_achieve.0024	몬스터 정원 가득 채우기	claude	
+data_achieve.0026	주민 15마리 함께 살기	astra	
+data_achieve.0029	친구 사이 다섯 쌍 만들기	claude	
+data_achieve.0031	앙숙이던 둘을 친구로 만들기	claude	
+data_achieve.0033	부상자 없이 한 장 끝내기	astra	
+data_achieve.0035	한 주민의 일 숙련 5까지 올리기	claude	
+data_achieve.0037	킹 슬라임·고블린 대장·리치 모두 얻기	claude	
+data_achieve.0039	몬스터 도감 20종 채우기	claude	
+data_achieve.0041	세뇌한 모험가 다섯을 동료로 만들기	claude	
+data_achieve.0043	장비 30종 얻기	claude	
+data_achieve.0045	전설 등급 장비 하나 얻기	claude	
+data_achieve.0047	장비 하나를 +5까지 강화하기	claude	
+data_achieve.0050	같은 단골을 세 번 쫓아내기	claude	
+data_achieve.0051	붕대는 없음	claude	[어려움] 업적 이름 명사형. '붕대는 없음' 원문 어감 유지
+data_achieve.0052	토비의 붕대를 끊고 승급전 이기기	claude	
+data_achieve.0055	헤스터의 지도 공개를 두 번 끊기	claude	
+data_achieve.0057	도르간의 웃돈을 끊고 이기기	claude	
+data_achieve.0059	우리 몬스터로 아르토의 결투 이기기	astra	
+data_achieve.0061	기적은 없음	claude	[어려움] 업적 이름 명사형. '기적은 없음' 원문 어감 유지
+data_achieve.0062	최종전에서 기적 끊기	claude	
+data_achieve.0065	승급전 아홉을 모두 첫 도전에 넘기기	gemini	
+data_achieve.0067	마왕님의 떼쓰기 한 번에 다섯 날리기	claude	
+data_achieve.0070	밤의 「야습」을 잃은 것 없이 막기	claude	
+data_achieve.0072	밤에 못 한 일 없이 열 번 끝내기	claude	
+data_achieve.0074	엔딩 보기	claude	
+data_facility.0003	선물을 받았다	claude	
+data_facility.0004	내 편을 들어 주셨다	claude	
+data_facility.0005	편을 안 들어 주셨다	claude	
+data_facility.0006	혼났다	claude	
+data_facility.0007	웃어 넘겨 주셨다	claude	
+data_facility.0009	생일을 그냥 넘겼다	claude	
+data_facility.0010	식당에서 같이 먹었다	claude	
+data_facility.0011	독한 술에 취했다	claude	
+data_lower.0001	{0}장에 열립니다	claude	
+data_lower.0002	아직 열리지 않았습니다	claude	
+data_lower.0003	섬들 사이 틈과 바깥 둘레의 아래 바닥이 아랫길입니다. 구덩이에 빠진 적은 같은 자리의 아래 바닥에 떨어져 가장 가까운 사다리까지 걸어와 올라옵니다. 사다리가 옥좌에서 멀수록 길을 처음부터 다시 걷습니다. 도구를 들면 아래 바닥 높이로 칸을 집습니다.	claude	
+data_resident.0051	푹 잤다	claude	
+data_resident.0052	맨바닥에서 잤다	claude	
+data_resident.0054	날버섯만 먹었다	claude	
+data_resident.0055	굶었다	claude	
+data_resident.0056	친구와 같이 싸웠다	claude	
+data_resident.0057	친구가 끌려갔다	claude	
+data_resident.0061	칭찬받았다	claude	
+data_resident.0063	쓰러졌다	claude	
+data_resident.0065	방이 예쁘다	claude	
+data_resident.0067	간식을 받았다	claude	
+data_resident.0069	함께 먹었다	claude	
+data_resident.0070	수다를 떨었다	claude	
+data_resident.0071	친구가 생겼다	claude	
+data_resident.0072	다퉜다	claude	
+data_resident.0073	화해했다	claude	
+data_resident.0074	다쳤다	claude	
+data_resident.0075	치료받았다	claude	
+data_resident.0076	레벨이 올랐다	claude	
+data_resident.0077	진화했다	claude	
+data_resident.0078	새 동료가 왔다	claude	
+data_resident.0079	동료가 떠났다	claude	
+data_resident.0080	한 명도 못 지나갔다	claude	
+data_resident.0081	크게 털렸다	claude	
+data_resident.0082	마왕님이 다치셨다	claude	
+data_resident.0083	마왕님이 즐거워하신다	claude	
+data_resident.0087	우리 함정에 뎄다	claude	
+data_resident.0088	요구를 들어주셨다	claude	
+data_resident.0089	요구를 무시당했다	claude	
+data_resident.0094	훈련이 고됐다	claude	
+data_resident.0095	북적이는 무리가 불편하다	claude	
+data_resident.0096	부서진 설비가 거슬린다	claude	
+data_route.0016	{0}장 {1}일째에 열립니다	claude	
+data_route.0017	적 파티는 성향대로 길을 고릅니다(돌격 = 짧은 길, 신중 = 아는 위험을 피함, 탐욕 = 미끼·보물·어둠, 추적 = 몬스터, 공병 = 뚫는 값까지 넣은 길). 도구를 올리면 바뀔 길이 바로 보입니다.	claude	
+data_tension.0054	이다	orig	[어려움] 코드 data_tension.js:97 ELITE_NAMES의 모험가 이름. 바꾸면 안 됨
+day_common.0036	밀라	claude	
+mod_battle.0001	끊김!	claude	
+mod_battle_hud.0006	{0}쓰러짐	claude	
+mod_battle_hud.0030	아직 기록이 없습니다	claude	
+mod_content_research.0012	끝낸 연구 {0} / {1} · 지금 걸 수 있는 것 {2}개 {3}하룻밤에 하나, 다음 아침에 끝납니다	claude	
+mod_content_research.0019	남는 마력을 마석으로 바꿉니다. 오늘 밤 거듭할수록 비싸집니다	claude	
+mod_equip.0022	{0}의 {1} 칸이 비어 있습니다	claude	
+mod_equip.0027	{0} 끼고 있음	claude	
+mod_equip.0029	잠겨 있습니다(분해·자동 장착에서 빠집니다)	claude	
+mod_equip.0030	{0} 낄 수 없음 — {1}	claude	
+mod_equip.0036	{0}비어 있음	claude	
+mod_equip.0049	수치가 오르는 장비가 아닙니다(고유 효과만 있습니다).	claude	
+mod_equip.0050	장비를 끼지 않았습니다.	claude	
+mod_equip.0051	(아직 효과 없음)	claude	
+mod_equip.0052	 (아직 효과 없음)	claude	
+mod_equip.0057	낀 장비 없음	claude	
+mod_equip.0069	장비를 누르면 낍니다. 고른 장비는 여기서 강화·분해·잠금을 합니다.	claude	
+mod_equip.0070	수치 없음 — 고유 효과는 강화로 변하지 않습니다	claude	
+mod_equip.0071	최고 강화(+5) 도달	claude	
+mod_equip.0072	분해|철광석 {0}을 얻습니다. 강화에 쓴 철광석은 절반 돌려받습니다.	astra	
+mod_equip.0074	· {0} 끼고 있음	claude	
+mod_equip.0087	{0} 분해합니다.\n철광석 {1}을 얻고 장비는 사라집니다.	astra	
+mod_equip.0090	분해하기	claude	
+mod_equip.0092	가방이 가득 찼습니다. 새로 얻는 장비는 철광석으로 바뀝니다. 분해하거나 창고를 넓히세요.	claude	
+mod_equip.0093	가방이 비었습니다. 정예·승급전에서 얻거나 대장간에서 만드세요.	claude	
+mod_equip.0096	이 조건에 맞는 장비가 없습니다.	claude	
+mod_equip.0107	{0}전리품 두 개를 넘기면 대장장이가 쓸 만한 장비로 골라 냅니다. 이 장에서 나올 수 있는 것 가운데 무작위입니다.{1}장비 1개{2}	claude	
+mod_equip.0114	전리품을 감정하면 여기에 결과가 나옵니다.	claude	
+mod_equip.0127	캐릭터마다 칸이 정해져 있습니다	claude	
+mod_equip.0150	장비를 챙기지 못함	claude	
+mod_equip.0151	{0} 떨군 {1} 챙기지 못함 — 가방이 가득 차 철광석으로 바뀜	edit	[어려움] 로그 줄이라 뒤 절도 명사형(바뀜)으로 맞춤(이웃 0153 '넣음')
+mod_equip.0153	{0} 떨군 {1} 가방에 넣음	claude	
+mod_equip.0157	가방이 가득 차 장비 {0}개를 철광석으로 바꿨습니다.	claude	
+mod_facility.0001	밤에만 가능	claude	
+mod_facility.0003	시설 방이 아직 없습니다. 설계 화면(B)에서 빈 터를 눌러 방을 지으면 여기 나타납니다.	claude	
+mod_facility.0009	근무표(J)에서 「요리」를 맡은 주민이 주방·양조장에서 대기열대로 만듭니다. 집사가 화덕·술통 곁에 서서 직접 만들 수도 있습니다. 시설을 누르면 그 방의 관리 창이 열립니다.	claude	
+mod_facility.0015	{0}을 짓거나 고치면 쓸 수 있습니다.	claude	
+mod_facility.0017	오늘 밤 한도까지 만들었습니다	gemini	같은 원문 sys_facility.0071과 통일
+mod_facility.0019	대기열이 비었습니다{0}	gemini	[어려움] 뒤 0020과 이어 읽는 문장이라 합쇼체
+mod_facility.0020	 — 버섯이 남으면 수프를 자동으로 만듭니다	claude	
+mod_facility.0021	대기열이 비었습니다	gemini	[어려움] 0019와 맞춰 합쇼체
+mod_facility.0022	맨 앞입니다	claude	
+mod_facility.0025	맨 뒤입니다	claude	
+mod_facility.0031	주방(3장)이나 양조장(5장)을 지으면 만들 요리·술의 순서를 여기서 정합니다.	claude	
+mod_facility.0033	{0} 없음	claude	
+mod_facility.0035	오늘은 이미 바쳤습니다	claude	
+mod_facility.0036	수프 없음	claude	
+mod_facility.0054	먹일 대상 없음	gemini	
+mod_facility.0055	아직 만든 요리·술이 없습니다. 대기열(주방·양조장)에 만들 것을 올리세요.	claude	
+mod_facility.0056	수프는 주민이 배고프면 식탁에서 알아서 먹습니다(마왕님 몫 한 그릇은 남깁니다). 먹인 요리의 효과는 그날 낮까지 이어집니다.	claude	
+mod_facility.0061	장식은 방마다 방 단계 + 2칸까지입니다. 안락함 3 이상이면 그 방을 쓰는 주민이 「방이 예쁘다」(+4), 6 이상이면 +7입니다. 칸을 골라 놓으려면 설계 화면(B)의 「장식」 탭을 쓰세요. 약탈꾼이 설비를 부술 때 장식도 하나 부서집니다.	claude	
+mod_facility.0062	장식을 놓을 방이 없습니다.	claude	
+mod_facility.0064	비어 있음	claude	
+mod_facility.0071	제단(8장)을 지으면 시체와 마석을 바쳐 마력을 얻고, 마력으로 가호를 빕니다.	claude	
+mod_facility.0073	바친 만큼 마력이 됩니다	gemini	[어려움] 쓰임 불명, 설명 문장이라 합쇼체
+mod_facility.0078	올렸습니다	gemini	[어려움] 쓰임 불명, 토스트 본문으로 보고 합쇼체
+mod_facility.0090	요리·술 쓰기와 대기열 고치기는 밤에만 할 수 있습니다.	claude	
+mod_facility.0108	치웠습니다	gemini	[어려움] 쓰임 불명, 합쇼체
+mod_facility.0109	방 안의 빈 바닥 칸에 놓습니다	gemini	
+mod_info_records.0022	막대를 누르면 그날의 요약이 보입니다	claude	
+mod_info_records.0030	아직 끝낸 낮이 없습니다. 낮을 하나 끝내면 그날의 기록이 막대로 쌓입니다.	claude	
+mod_info_records.0049	하루 최다 쓰러뜨림	claude	
+mod_info_records.0060	하루 최다 웨이브	claude	
+mod_info_records.0064	이야기를 따라가면 알게 됩니다	claude	
+mod_info_records.0066	게임을 시작하면 기록이 쌓입니다	claude	
+mod_lower.0005	구덩이: 제자리로 기어 올라옴	claude	
+mod_lower.0006	구덩이: 닿는 사다리가 없음 — 제자리로 올라옴	claude	
+mod_resident.0006	수다	claude	
+mod_resident_pages.0014	낮에 나오지 않음	claude	
+mod_resident_pages.0017	손에 들림	claude	
+mod_resident_pages.0033	수다 떠는 중	claude	
+mod_resident_pages.0036	수다 {0}	claude	
+mod_resident_pages.0095	주민이 없습니다.	claude	
+mod_resident_pages.0117	하지 않음	claude	
+mod_resident_pages.0123	바꾸면 밤 일꾼이 곧 따라 움직입니다	claude	
+mod_resident_pages.0124	밤이 되면 이 표대로 움직입니다	claude	
+mod_resident_pages.0132	\n(지금은 할 수 없음: {0})	claude	
+mod_resident_pages.0133	큰 숫자{0} 우선순위(3이 먼저, ·은 안 함){1}작은 숫자·바탕색{2} 그 일의 숙련 0~5{3}흐린 칸: 지금은 할 수 없는 일	claude	
+mod_resident_pages.0138	관계를 맺을 동료가 아직 없습니다.	claude	
+mod_resident_pages.0139	무리 {0}: {1} ↔ {2} 앙숙 — 한 무리에 있는 동안 날마다 기분이 깎입니다(설계 화면에서 떼어 놓으세요)	claude	
+mod_resident_pages.0144	아직 친구도 앙숙도 없습니다. 같이 싸우고, 같은 일터에서 일하고, 수다를 떨면 가까워집니다.	claude	
+mod_resident_pages.0146	아직 친구·앙숙은 아님	claude	
+mod_resident_pages.0170	바뀐 것이 없습니다	claude	
+mod_resident_pages.0174	특별한 생각이 없습니다. 기분은 기본값 {0}입니다.	claude	
+mod_resident_pages.0179	요구 {0}일 안에 들어주면 보상, 안 들어주면 화가 납니다{1}「{2}」{3}들어주는 법: {4} · 덤: {5}	gemini	
+mod_resident_pages.0186	· {0}로 더 빨리 낫습니다	claude	
+mod_resident_pages.0187	 · 잠을 자면 하루씩 낫습니다(의무실이 있으면 더 빠릅니다)	claude	
+mod_resident_pages.0189	밤에 곁에서 쓰다듬기	claude	
+mod_resident_pages.0190	오늘 밤은 이미 쓰다듬었습니다	claude	
+mod_resident_pages.0204	능력치 {0}기본 → 지금(올리고 내린 이유는 위에 올리면 보입니다){1}	claude	
+mod_resident_pages.0223	일 숙련 {0}하면 오릅니다 · 숙련 1마다 그 일 +12%	claude	
+mod_resident_pages.0230	근무표 {0}눌러서 바꿉니다(오른쪽 클릭은 거꾸로)	claude	
+mod_resident_pages.0239	이 종은 아직 스킬이 없습니다.	claude	
+mod_resident_pages.0243	아직 가까워진 동료가 없습니다. 같이 싸우고, 같은 일터에서 일하고, 수다를 떨면 친해집니다.	claude	
+mod_resident_pages.0249	아직 적을 일이 없습니다.	gemini	
+mod_resident_pages.0254	낮에는 멈춘 채로 보기만 합니다	edit	결정 번호 「(Y-28)」 지움(PM 결정)
+mod_resident_pages.0255	밤에는 곁에서 E로 쓰다듬습니다	claude	
+mod_resident_pages.0263	기술 {0}낮 조작{1}마법 탄{2}가까운 적에게 저절로 나갑니다. 연구로 강해지고 장비로 사거리가 늡니다.{3} 충격파 (Q){4}둘레의 적을 밀칩니다. 쿨타임 {5}초.{6} 대시 (Shift){7}짧게 달립니다. 쿨타임 {8}초.{9} 손{10}몬스터를 집어 다른 곳에 놓습니다. 충전 {11}칸.	claude	
+mod_resident_pages.0267	마왕님의 기분 {0}기분이 {1} 아래로 떨어지면 방을 나와 돌아다닙니다{2}모험가가 안쪽에 있는 동안 기분이 떨어집니다. 길이 길수록 오래 걸리고 기분도 더 깎입니다. 떨어지기 전에 모험가를 막으세요.{3}오늘의 변덕{4}기술{5} 집어 올리기{6}낮에 마왕님도 손으로 집어 옥좌로 옮길 수 있습니다.	claude	
+mod_resident_pages.0269	오늘은 별다른 요구가 없습니다.	claude	
+mod_resident_pages.0271	함정을 들춰 멈춥니다. 들춰진 함정은 한 번 더 쓰기 어려우니 장치와 몬스터를 길목에 겹쳐 두세요. 미끼·보물로 길을 꺾을 수 있고, 가짜 표지에는 속지 않습니다.	claude	
+mod_resident_pages.0272	무거워 덜 밀리고 정면 화살을 막습니다. 옆·뒤에서 맞추거나 구덩이·바닥 함정으로 처리하세요. 이정표(가짜 표지)에는 속습니다.	claude	
+mod_resident_pages.0273	같은 파티의 동료를 치료하고 쓰러진 동료를 일으킵니다. 파티를 갈라 따로 막거나, 성직자부터 쓰러뜨리세요.	claude	
+mod_resident_pages.0274	멀리서 보이는 장치를 부수고 뭉친 무리에 광역 마법을 씁니다. 바닥 함정은 못 부수니 바닥 함정 위주로 짜고, 몬스터를 흩어 세우세요.	claude	
+mod_resident_pages.0275	칸막이·장치를 부수고 파지 않은 바위도 뚫어 지름길을 냅니다. 고정 배치가 깎이니 몬스터 무리로 길목을 지키세요. 잠긴 문도 1초면 엽니다.	claude	
+mod_resident_pages.0276	멀리서 몬스터를 쏘고 물러납니다. 사거리 밖의 함정으로 막거나 빠른 몬스터(척후·그림자)로 붙잡으세요.	claude	
+mod_resident_pages.0277	휘둘러 여럿을 벱니다. 덜 밀리니 몬스터를 흩어 세우고, 연쇄 함정으로 몰아붙이세요.	claude	
+mod_resident_pages.0278	걸린 상태가 없습니다.	claude	
+mod_resident_pages.0282	기술 {0}예고가 뜨면 비켜 서세요{1}	claude	
+mod_resident_pages.0284	쓰는 기술이 없습니다.	claude	
+mod_resident_pages.0291	요리 먹이기	claude	
+mod_resident_pages.0292	월급 2G 올려 주기(영구)	claude	
+mod_resident_pages.0293	오늘 밤 휴가 주기	claude	
+mod_resident_pages.0294	돈이면 더 좋고요.	claude	
+mod_resident_pages.0295	…말 안 해도 알겠죠?	claude	
+mod_resident_pages.0296	계속 생각났어요, 정말로!	claude	
+mod_resident_pages.0297	부탁드려요, 집사님.	claude	
+mod_resident_pages.0313	가출 예고 — {0}일 안에 달래지 못하면 짐을 싸서 나갑니다	gemini	
+mod_resident_pages.0314	태업 중 — 기분이 20을 넘기면 다시 일합니다	gemini	
+mod_resident_pages.0320	보너스 주기	claude	
+mod_resident_pages.0324	요리 한 접시 먹이기	claude	
+mod_resident_pages.0326	밤 일 쉬기 · 기분 +12	claude	
+mod_resident_pages.0327	쓰다듬기	claude	
+mod_resident_pages.0336	결과는 「생각」으로 남아 며칠 동안 기분에 영향을 줍니다	claude	
+mod_resident_pages.0338	별일 없음	claude	
+mod_resident_pages.0367	고용한 몬스터는 매일 월급을 받습니다 · 성격 특성은 데려온 뒤에 드러납니다	claude	
+mod_resident_pages.0382	포로가 없습니다. 세뇌실 바닥 위에서 쓰러뜨리면 잡힙니다.	claude	
+mod_resident_ui.0015	보너스를 줌	edit	HOW_TEXT 6개(보너스·요리·휴가·요구 수락/거절·쓰다듬기) 「~함/~줌」으로 통일
+mod_resident_ui.0016	요리를 먹임	edit	HOW_TEXT 통일
+mod_resident_ui.0017	오늘 밤 휴가를 줌	edit	HOW_TEXT 통일(「지급」 한자어 대신)
+mod_resident_ui.0018	요구를 들어줌	claude	
+mod_resident_ui.0019	요구를 거절함	claude	
+mod_resident_ui.0020	쓰다듬어 줌	claude	
+mod_resident_ui.0022	들어줌	claude	
+mod_resident_ui.0026	{0} 가출 직전	claude	[어려움] 명사형 압축 여부
+mod_resident_ui.0027	{0}일 안에 달래지 못하면 짐을 싸서 나갑니다. 면담으로 달래세요.	gemini	
+mod_route.0002	 (바뀜)	claude	
+mod_route.0010	낙석 — {0}일째에 무너집니다	gemini	
+mod_route.0032	횃불 끔	claude	
+mod_route.0033	횃불 켬	claude	
+mod_saves.0010	저장 공간이 부족합니다 — 안 쓰는 칸을 지우거나 파일로 내보낸 뒤 지워 보세요	gemini	
+mod_saves.0011	저장하지 못했습니다	gemini	같은 원문 mod_saves_ui.0053과 통일
+mod_saves.0018	빈 칸입니다	edit	같은 원문 mod_saves_ui.0036과 통일
+mod_saves.0019	읽을 수 없는 칸	claude	
+mod_saves.0021	빈 수동 칸 없음 — 칸을 지운 뒤 다시 가져오세요	astra	
+mod_saves_ui.0012	여기에 저장할 수 있습니다	claude	
+mod_saves_ui.0013	저장된 것이 없습니다	claude	
+mod_saves_ui.0014	{0}\n {1}이 칸만 쓸 수 없습니다. 다른 칸은 멀쩡합니다. {2}	claude	
+mod_saves_ui.0015	다음 자동 저장이 이 칸을 덮어씁니다.	claude	
+mod_saves_ui.0016	삭제하면 비웁니다.	claude	
+mod_saves_ui.0017	자동 저장 칸에는 직접 저장하지 않습니다 — 번호 칸이나 빠른 저장을 쓰세요	gemini	
+mod_saves_ui.0018	{0} 덮어씁니다.\n지금 들어 있는 {1}은 사라집니다.	claude	
+mod_saves_ui.0023	덮어쓰기	claude	
+mod_saves_ui.0028	{0} 불러옵니다.\n지금 하던 판에서 저장하지 않은 진행은 사라집니다.	claude	
+mod_saves_ui.0030	불러오기	claude	
+mod_saves_ui.0039	{0} 지웁니다.\n되돌릴 수 없습니다.	claude	
+mod_saves_ui.0041	지우기	claude	
+mod_saves_ui.0045	자동 저장은 밤 시작 · 아침 · 정산 뒤에 3칸을 돌려 씁니다. F5 빠른 저장 · F9 빠른 불러오기.	claude	
+mod_saves_ui.0063	빠른 저장을 불러옵니다.\n지금 하던 판에서 저장하지 않은 진행은 사라집니다.	claude	
+mod_settings.0027	음소거|켜면 모든 소리를 끕니다. 음량 값은 그대로 둡니다.	gemini	
+mod_settings.0029	창이 가려지면|다른 창을 보거나 탭을 옮기면 소리를 낮춥니다.	claude	
+mod_settings.0031	버튼 올림 소리|마우스를 버튼에 올리면 작은 소리가 납니다.	claude	
+mod_settings.0038	글자 크기|열리는 창과 알림 글을 키웁니다. 화면에 안 들어가는 큰 창은 들어갈 만큼만 커집니다.	gemini	
+mod_settings.0041	화면 흔들림|맞거나 부서질 때의 흔들림 세기입니다. 0이면 흔들리지 않습니다.	claude	
+mod_settings.0043	번쩍임 줄이기|맞을 때 하얗게 번쩍이는 것과 경보 테두리의 깜빡임을 줄입니다.	claude	
+mod_settings.0052	길 표시 빈도|낮에 모험가들이 가려는 길을 저절로 보여 주는 간격입니다. 「끔」이어도 V 키로는 볼 수 있습니다.	claude	
+mod_settings.0055	낮 기본 배속|낮이 시작될 때의 빠르기입니다. 낮에는 배속 키로 바꿉니다.	claude	
+mod_settings.0057	자동 저장|밤 시작·아침·정산 뒤에 자동 칸 3개를 돌려 씁니다. 끄면 직접 저장해야 합니다.	claude	
+mod_settings.0098	정말 지울까요?	claude	
+mod_settings.0099	저장 칸을 전부 비웁니다.\n이 선택은 되돌릴 수 없습니다.	claude	
+mod_settings.0100	전부 지우기	claude	
+mod_shell.0007	{0}소녀가 되어 버린 마왕님을 지키며,{1}집사 라카즈엘이 던전을 다시 일으킵니다.{2}v{3}	claude	
+mod_shell.0016	타이틀로 돌아갑니다.\n저장하지 않은 진행은 사라집니다.\n(밤 시작·아침·정산 뒤의 자동 저장은 남아 있습니다.)	claude	
+mod_shell.0017	돌아가기	claude	
+mod_shell.0029	키는 설정 → 조작에서 바꿀 수 있습니다.	claude	
+mod_tension.0041	부족	claude	코드 tension.js:246 낮 수리 칩의 철광석 부족 표시
+mod_tension.0053	문 열림! {0}초	claude	
+mod_tension.0055	{0}모든 무리가 쫓습니다 — 납치범을 쓰러뜨리거나 흔드세요{1}	gemini	
+mod_tension.0057	옥좌 방 침입!{0}마왕님이 위험합니다{1}	claude	
+mod_tension.0059	— {0} 떼쓰기로 밀쳐 내세요	claude	
+mod_tension.0060	 — 몬스터를 모아 막으세요	claude	
+mod_tension.0064	일찍 부름	claude	
+mod_tension.0067	적 {0}명이 옥좌 방에 들어왔습니다	claude	
+mod_tension.0068	마왕님 납치!	claude	
+mod_tension.0069	납치범을 쓰러뜨리거나 흔드세요	gemini	
+mod_tension.0071	척후가 돌아오지 않자 본대가 증원을 불렀습니다	claude	
+mod_tension.0073	본대가 {0}명을 더 보냈습니다	claude	
+mod_tension.0075	{0}명이 나가떨어졌습니다{1}	claude	
+mod_tension.0076	· 금화 {0}G를 되찾았습니다	claude	
+mod_tension.0081	{0}초 동안 탄이 쏟아집니다	claude	
+mod_tension_pages.0002	정예가 한 명 더 낍니다	claude	
+mod_tension_pages.0003	토벌대가 올 수 있습니다	claude	
+mod_tension_pages.0004	경계도 때문에 등급이 {0}칸 올라감	claude	
+mod_tension_pages.0006	한 칸 올림	claude	
+mod_tension_pages.0007	한 칸 내림	claude	
+mod_tension_pages.0013	첫 평가는 오늘 낮이 끝나면 나옵니다.	claude	
+mod_tension_pages.0020	{0} 뒤쪽 무리에 섭니다. {1} 예고 줄이 뜨면 몬스터를 비켜 세우십시오.	orig	[어려움] 코드 tension_pages.js:107 advice() = 집사의 한 줄 조언. 라카즈엘 정중체 유지(PM 결정)
+mod_tension_pages.0021	마왕님의 기분이 낮습니다. 길이 길수록 더 떨어지니, 옥좌 앞을 두텁게 하십시오.	orig	집사 조언. 정중체 유지(PM 결정)
+mod_tension_pages.0022	위험 등급이 {0}입니다. 적이 많고 수확도 큽니다. 마력 폭주({1})를 연쇄에 맞춰 터뜨리십시오.	orig	집사 조언. 정중체 유지(PM 결정)
+mod_tension_pages.0028	의뢰서를 붙이지 않았습니다. 엑스트라만 옵니다.	claude	
+mod_tension_pages.0029	토벌대가 옵니다.{0} 전사·성직자 위주의 강한 파티입니다. 막으면 경계도가 한 칸 내려갑니다.	claude	
+mod_tension_pages.0030	돌발 — 길드에 들키지 않은 무리가 낮 끝에 끼어듭니다.	claude	
+mod_tension_pages.0034	모험가 Lv{0} 안팎 · {1}명 · {2}번에 나눠 옴	claude	[어려움] 나눠 옴 명사형
+mod_tension_pages.0045	아직 평가가 없습니다.	claude	
+mod_tension_pages.0050	마왕님 기분 {0} 하락	claude	
+mod_tension_pages.0053	{0}에게 마왕님을 빼앗김	claude	
+mod_tension_pages.0054	{0}번째 무리 · 이 무리가 옥좌까지 닿는 동안 막지 못함	claude	
+mod_tension_pages.0056	곁에서 {0}를 길게 누르면 낮에도 채웁니다(철광석 2배). 밤에 미리 채워 두면 값이 반입니다	claude	
+mod_tension_pages.0058	막을 손이 부족함 — 무리를 옥좌 앞에 모으거나(집결) 손으로 옮기세요	claude	
+mod_tension_pages.0059	떼쓰기 게이지가 찼는데 쓰지 않음	claude	
+mod_tension_pages.0060	{0}로 터뜨리면 업힌 마왕님도 떨어뜨립니다	claude	
+mod_tension_pages.0061	떼쓰기를 한 번도 못 씀	claude	
+mod_tension_pages.0062	옥좌 방에 적이 들어오거나 마왕님·몬스터가 맞으면 게이지가 찹니다	claude	
+mod_tension_pages.0063	{0} 길에서 뚫림	claude	
+mod_tension_pages.0064	입구가 뚫림	claude	
+mod_tension_pages.0065	{0}업힌 마왕님은 손으로 못 뺏습니다. 납치범을 쓰러뜨리거나 {1}함정·충격파·내려꽂기{2}로 흔들어야 떨어집니다. 떼쓰기({3})가 가장 확실합니다.	gemini	
+mod_tension_pages.0066	마왕님이 납치됨…	claude	
+sys_skill.0005	가장 많이 때림	edit	최다 피해 대신 원문 뜻 유지, 명사형
+sys_skill.0006	가장 많이 쓰러뜨림	edit	명사형
+sys_skill.0007	가장 많이 버팀	edit	명사형
+sys_skill.0008	가장 많이 살림	edit	[어려움] 최다 치유는 뜻 바꿈, 원문 「살렸다」 유지 명사형 살렸다의 뜻(치유/소생) 불명확
+ui_hud.0003	쓰러뜨린 모험가에게서 얻습니다. 연구·승급전·정제에 씁니다.	claude	
+ui_hud.0004	함정·방·고용·월급에 씁니다. 보물상자가 털리면 줄어듭니다.	claude	
+ui_hud.0005	몬스터가 매일 먹습니다. 요리와 공물의 재료입니다.	claude	
+ui_hud.0006	칸막이·다리·메우기에 씁니다. 굴착한 자리의 잔해에서 나옵니다.	claude	
+ui_hud.0007	함정 재장전·강화, 방 올리기에 씁니다.	claude	
+ui_hud.0008	높은 단계 강화·진화·비밀문에 씁니다.	claude	
+ui_hud.0009	팔거나(뒷골목), 녹이거나(대장간), 미끼로 놓습니다.	claude	
+ui_hud.0013	가득 참 — 더 얻어도 버려집니다	claude	
+ui_hud.0022	마왕님 기분|모험가가 성 안에 있는 동안 떨어집니다. 낮아지면 옥좌를 떠나 돌아다닙니다.	claude	
+ui_hud.0024	집사 체력|0이 되면 잠깐 기절합니다.	claude	
+ui_hud.0025	손(집기)|왼쪽 클릭으로 집어 옮깁니다. 쓴 칸은 {0}초에 하나씩 찹니다.	claude	
+ui_hud.0039	밤 시계|다 되면 밤일을 더 못 합니다. 설계 중에는 멈춥니다.	gemini	
+ui_hud.0041	등짐|거둔 것을 지고 다닙니다. 옥좌 방의 수레에 내려야 자원이 됩니다.	claude	
+ui_hud.0066	수레(옥좌 방)에 내리기	claude	
+ui_hud.0069	먹이|몬스터가 매일 먹는 버섯(가진 것 / 필요한 것). 모자라면 굶습니다.	claude	
+ui_hud.0072	빈 함정|하루 횟수를 다 쓴 함정입니다. 밤에 곁을 지나가면 철광석으로 채웁니다.	claude	
+ui_hud.0074	부서짐|부서진 장치·방입니다. 곁에 서 있으면 고칩니다(돌·철광석).	claude	
+ui_hud.0076	잔해|굴착한 자리에 남은 돌입니다. 지나가며 줍습니다.	claude	
+ui_hud.0078	지친 몬스터|피로 70 이상. 낮에 약합니다 — 밤 일을 「쉬기」로 바꾸세요.	gemini	
+ui_hud.0080	요리|무리에게 먹이거나(몬스터 화면) 공물로 바칩니다.	claude	
+ui_hud.0082	연구실 없음 — 빈 터에 지으세요	astra	
+ui_hud.0083	대장간 없음 — 빈 터에 지으세요	astra	
+ui_hud.0087	마력 {0} 걸고 {1}일 뒤 낮에 승급전을 엽니다.\n걸고 나면 되돌릴 수 없습니다.	claude	
+ui_hud.0089	걸기	claude	
+ui_hud.0093	방을 넓히고(굴착) 칸막이로 길을 꺾습니다. 다리는 이웃한 두 터 사이에 놓습니다. 입구에서 옥좌로 가는 길을 완전히 막을 수는 없습니다.	gemini	
+ui_hud.0094	밟으면 작동합니다. 미는 판의 도착 칸에 구덩이·가시·벽을 두면 이어집니다. 도적은 바로 앞의 함정 하나를 알아채 멈춥니다.	claude	
+ui_hud.0095	칸을 차지해 길을 막고, 바라보는 쪽으로 작동합니다. 마법사는 보이는 장치를 부숩니다(칸막이로 가립니다). 공병은 장치·칸막이를 부숩니다.	astra	
+ui_hud.0096	미끼 더미는 보물 사냥꾼의 길을 꺾습니다. 순찰 지점을 주면 무리가 그 사이를 돕니다. 가까이 둔 몬스터끼리 한 무리가 됩니다.	claude	
+ui_hud.0105	{0}장 연구 「{1}」 완료 필요	claude	
+ui_hud.0107	길을 막아 꺾기	claude	[어려움] 종류 불명확
+ui_hud.0108	비용 부족	edit	같은 원문 sys_lower.0009와 통일
+ui_hud.0124	연구 「비밀문」 완료 필요	claude	
+ui_loader.0001	미는 판의 도착 칸에 가시를 두면 「밀어 꿰기」 — 함정은 이어 놓을수록 셉니다.	gemini	
+ui_loader.0002	도적은 바로 앞의 함정 하나를 알아챕니다. 함정을 둘 이상 이어 놓으세요.	claude	
+ui_loader.0003	설계(B) 중에는 밤 시계가 멈춥니다. 길은 천천히 짜도 됩니다.	claude	
+ui_loader.0004	성직자는 쓰러진 동료를 일으킵니다. 성직자부터 쓰러뜨리세요.	claude	
+ui_loader.0005	가까이 둔 몬스터끼리 한 무리가 됩니다. 한 마리가 맞으면 무리 전체가 달려듭니다.	claude	
+ui_loader.0006	칸막이로 길을 꺾으면 화살 발사대의 줄 안에 오래 머뭅니다.	claude	
+ui_loader.0007	마왕님이 납치되면 끝입니다. 왕관 표시 모험가를 먼저 막으세요.	claude	
+ui_loader.0008	지친 몬스터는 낮에 약합니다. 밤 일을 「쉬기」로 바꿔 주세요.	claude	
+ui_screens.0006	 data-confirm-title="새 게임" data-confirm="새로 시작하면 자동 저장을 덮어씁니다.\n이어서 하던 판은 번호 칸에 저장해 둔 것만 남습니다." data-confirm-yes="새로 시작"	claude	[어려움] A안 따옴표 깨짐, C 채택
+ui_screens.0018	소재를 뜯긴 몬스터를 놓치면 잃습니다.	claude	
+ui_screens.0019	소재를 뜯긴 몬스터는 다치기만 합니다.	claude	
+ui_screens.0022	첫 사흘은 할 일을 한 줄씩 알려 줍니다. 메뉴(Esc)에서 끌 수 있습니다.	claude	
+ui_screens.0023	이전 판의 저장이라 읽을 수 없습니다	claude	
+ui_screens.0024	{0}을 덮어씁니다.\n지금 들어 있는 저장은 사라집니다.	claude	
+ui_screens.0025	{0}을 불러옵니다.\n지금 하던 판에서 저장하지 않은 진행은 사라집니다.	claude	
+ui_screens.0030	저장은 밤에만 가능합니다. 매일 밤이 시작될 때 자동 저장합니다.	astra	
+ui_screens.0031	매일 밤이 시작될 때 자동 저장합니다.	astra	
+ui_screens.0035	타이틀로 돌아갑니다.\n저장하지 않은 진행은 사라집니다(자동 저장은 이번 밤이 시작될 때의 것입니다).	claude	
+ui_screens.0036	{0}낮 기본 배속{1}낮이 시작될 때의 빠르기입니다. 낮에는 T로 바꿉니다.	claude	
+ui_screens.0042	{0}작은 지도를 누르면 그곳을 봅니다.{1}밤 {2}초 동안 걸어 다니며 {3}함정 재장전{4}(철광석), {5}수리{6}, {7}버섯{8}, {9}광맥{10}, {11}잔해(돌){12}, {13}요리{14}를 합니다. 다 할 수는 없으니 골라서 하세요. 설계(B)는 시간이 멈춥니다.	claude	[어려움] 세 안이 서로 다름
+ui_screens.0045	충격파 — 주변을 밉니다(낮). 마법 탄은 저절로 나갑니다	claude	
+ui_screens.0056	설계 열기·닫기(시간이 멈춤)	claude	
+ui_screens.0065	모험가는 {0}값이 싼 길{1}로 옵니다. 방을 넓히고 칸막이로 꺾어 길을 길게, 함정 앞으로 지나가게 만드세요. 길을 완전히 막을 수는 없습니다.{2}함정{3}종류{4}하는 일{5}한 모험가가 {6}초 안에 걸린 {7}서로 다른 것{8}의 수(가시·밀기·벽꽝·구덩이·꿰임·불…)가 단계입니다. 단계마다 {9}받는 피해 +{10}%{11}, 쓰러질 때 수확은 2단 ×1.5 · 3단 ×2 · 4단 ×2.5 · 5단 ×3. 그래서 함정은 흩어 놓기보다 {12}이어 놓는 쪽{13}이 셉니다. 추락은 구덩이로만 일어나고 다시 올라옵니다.{14}장치{15}는 줄 안에 적이 머무는 동안 계속 작동합니다. 칸막이로 길을 꺾어 {16}줄을 따라 오래 걷게{17} 만들면 여러 번 맞습니다.	claude	[어려움] 긴 설명, 어미 혼재
+ui_screens.0066	설계 화면에서 서로 가까이(2칸 반) 둔 몬스터끼리 한 무리입니다. 선으로 이어 보입니다.	claude	
+ui_screens.0068	한 마리가 적을 보거나 맞으면 무리 전체가 달려듭니다. 가까운 다른 무리도 2초 뒤 지원 옵니다.	claude	
+ui_screens.0072	체력이 35% 아래로 내려가면 뒤로 빠져 숨을 돌리고 성한 동료가 나섭니다.	claude	
+ui_screens.0074	쓰러진 동료 곁의 적부터 치고, 정리되면 일으켜 세웁니다.	claude	
+ui_screens.0076	순찰 지점을 주면 그 사이를 돕니다. 낮에 손으로 하나를 옮기면 무리 전체가 따라옵니다. {0} = 전원 옥좌로.	claude	
+ui_screens.0078	마법사의 화염구는 한꺼번에 맞는 수가 많을수록 아픕니다(넷이 맞으면 각자 2.2배). 마법사가 오는 날은 둘씩 나누거나 뒤에서 덮치세요. 한 곳에 모으면 다른 갈래가 빕니다.	claude	
+ui_screens.0085	처음 만들면 마력을 얻습니다 · 찾은 것 {0}/{1}	claude	
+ui_screens.0088	이렇게 이으세요	claude	
+ui_screens.0090	승급전에서 이기면 얻습니다 · 얻은 것 {0}/{1}	claude	
+ui_screens.0109	고용한 몬스터는 매일 월급을 받습니다	claude	
+ui_screens.0131	더 올릴 단계가 없습니다	claude	
+ui_screens.0132	설비를 놓을 자리가 부족합니다 — 「굴착」으로 방을 넓히면 저절로 놓입니다.	gemini	
+ui_screens.0133	부서져 있습니다 — 밤에 집사가 이 방 안에 서 있으면 고칩니다.	gemini	
+ui_screens.0135	지은 값 절반을 돌려받습니다. 판 칸·함정은 남습니다	claude	
+ui_screens.0145	방을 지으면 가운데 3×3칸이 파입니다. 그다음 굴착·칸막이·다리로 짜세요	claude	
+ui_screens.0148	살림 방을 모험가 길 위에 두면 약탈꾼이 듭니다. 길에서 떨어뜨리려면 다리를 따로 놓으세요.	claude	
+ui_screens.0156	{0}내일은 승급전입니다 — {1}의뢰서는 붙이지 않습니다. 이기면 마왕 힘이 {2}단계가 됩니다.{3}	claude	
+ui_screens.0158	연달아 붙여 시들해짐 −30%	claude	
+ui_screens.0172	{0}장물아비{1}가진 전리품 {2}개{3}전리품을 삽니다. 값은 늘 같습니다.{4}마물 구인{5}오늘 고용할 수 있는 몬스터 {6}마리{7}고용한 몬스터는 매일 월급을 받습니다.{8}전리품은 세 갈래로 씁니다: 팔기(골드) · 대장간에서 녹이기(철광석) · 미끼로 놓기(길 꺾기).	claude	
+ui_screens.0176	살수록 오늘 밤 값이 오릅니다	claude	
+ui_screens.0178	무리 하나를 내보내면 내일 밤에 자원을 들고 돌아옵니다. {0}그 무리는 내일 낮에 없습니다.	claude	
+ui_screens.0184	보낼 무리 없음	claude	
+ui_screens.0185	먹이 부족({0}/{1})	claude	
+ui_screens.0186	월급 부족({0})	claude	
+ui_screens.0189	길드 게시판에 숨어들어 내일 올 파티를 고릅니다	claude	
+ui_screens.0207	쓰러뜨린 적이 없습니다	claude	
+ui_screens.0209	연쇄 없음 — 미는 판·갈고리 도착 칸에 다른 함정을 놓아 보세요	claude	
+ui_screens.0217	미끼 {0}개를 가져감	claude	
+ui_screens.0219	설비가 부서진 방 {0}곳 — 밤에 들러 고치세요	claude	
+ui_screens.0220	빈 함정 {0}개 · 부서진 것 {1}개 — 밤에 곁을 지나가면 채우고 고칩니다(철광석·돌)	claude	
+ui_screens.0221	유실 — {0} · 소재를 뜯긴 채 놓쳤습니다	edit	[어려움] C안의 「소재만 뜯기고」는 뜻이 달라 원문대로 C안이 뜻을 바꿈
+ui_screens.0225	들어줌 — 기분 +40	claude	
+ui_screens.0226	못 들어줌	claude	
+ui_screens.0229	토벌대를 다 쓰러뜨림 — 경계도 한 칸 내려감	claude	
+ui_screens.0230	토벌대를 놓침 — 며칠 뒤 토벌대가 다시 옵니다	claude	
+ui_screens.0231	마왕님이 방을 {0}번 나감{1}	claude	
+ui_screens.0232	· {0}번 쓰러짐	claude	
+ui_screens.0234	공병이 바위 {0}칸을 뚫음 — 밤에 메울 수 있습니다	claude	
+ui_screens.0235	빨간 길은 무언가를 들고 빠져나간 모험가의 길입니다	claude	
+ui_screens.0236	{0} 다 쓰러뜨리지 못했습니다{1}내일 다시 옵니다. 다시 올 때마다 체력 −15% (지금 {2}번째).	claude	
+ui_screens.0243	납치범이 입구를 빠져나갔습니다. {0}왕관 표시{1} 모험가를 먼저 막으세요.{2}업힌 마왕님은 손으로 못 뺏습니다. 납치범을 쓰러뜨리거나 {3}함정·충격파·내려꽂기{4}로 흔들어야 떨어집니다.	gemini	
+ui_screens.0246	마왕성 탈환!{0}일 만에 마왕 힘을 6단계까지 되찾았습니다.{1}	claude	

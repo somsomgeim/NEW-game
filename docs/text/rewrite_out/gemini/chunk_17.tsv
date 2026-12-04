@@ -1,0 +1,204 @@
+key	new_text	flag	note
+index.0004	불러오는 중 문제가 생겼습니다. 페이지를 새로 고쳐 주세요.		부자연스러운 어미 수정
+data.0582	성직자가 나타납니다		
+data.0586	공병이 나타납니다		
+data.0587	새 터 3곳 · 동문이 열립니다		
+data.0589	마왕님이 마검으로 싸웁니다		
+data.0590	마법사·궁수가 나타납니다		
+data.0593	용사가 나타납니다		
+data.0655	적이 약하고 손이 넉넉합니다. 뜯긴 몬스터는 다치기만 합니다.		
+data.0659	적이 세고 수확이 큽니다.		
+data_achieve.0006	2연쇄 만들기		업적 목표 명사형 통일
+data_achieve.0008	이름 붙은 조합 10개 찾기		업적 목표 명사형 통일
+data_achieve.0011	이름 붙은 조합 전부 찾기		업적 목표 명사형 통일
+data_achieve.0014	6단 연쇄 만들기		업적 목표 명사형 통일
+data_achieve.0016	한 명도 못 지나간다	same	업적 제목 유지
+data_achieve.0017	샌 적 없이 하루 끝내기		업적 목표 명사형 통일
+data_achieve.0019	샌 적 없이 5일 연속 끝내기		업적 목표 명사형 통일
+data_achieve.0021	길드 위험 등급 S 달성		업적 목표 명사형 통일
+data_achieve.0024	몬스터 정원 가득 채우기		업적 목표 명사형 통일
+data_achieve.0026	주민 15마리가 함께 살기		업적 목표 명사형 통일
+data_achieve.0029	친구 사이 다섯 쌍 만들기		업적 목표 명사형 통일
+data_achieve.0031	앙숙이던 둘을 친구로 만들기		업적 목표 명사형 통일
+data_achieve.0033	한 장 끝날 때까지 부상자 0명 유지		업적 목표 명사형 통일
+data_achieve.0035	한 주민의 일 숙련 5 달성		업적 목표 명사형 통일
+data_achieve.0037	킹 슬라임·고블린 대장·리치 모두 얻기		업적 목표 명사형 통일
+data_achieve.0039	몬스터 도감 20종 채우기		업적 목표 명사형 통일
+data_achieve.0041	세뇌된 모험가 다섯을 동료로 만들기		업적 목표 명사형 통일
+data_achieve.0043	장비 30종 손에 넣기		업적 목표 명사형 통일
+data_achieve.0045	전설 등급 장비 하나 얻기		업적 목표 명사형 통일
+data_achieve.0047	장비 하나를 +5까지 강화하기		업적 목표 명사형 통일
+data_achieve.0050	같은 단골 세 번 쫓아내기		업적 목표 명사형 통일
+data_achieve.0051	붕대는 없다	same	업적 제목 유지
+data_achieve.0052	토비의 붕대를 끊고 승급전에서 이기기		업적 목표 명사형 통일
+data_achieve.0055	헤스터의 지도 공개 두 번 끊기		업적 목표 명사형 통일
+data_achieve.0057	도르간의 웃돈을 끊고 이기기		업적 목표 명사형 통일
+data_achieve.0059	아르토의 결투를 우리 몬스터로 이기기		업적 목표 명사형 통일
+data_achieve.0061	기적은 없다	same	업적 제목 유지
+data_achieve.0062	최종전에서 기적을 끊기		업적 목표 명사형 통일
+data_achieve.0065	승급전 아홉을 모두 첫 도전에 넘기기		업적 목표 명사형 통일
+data_achieve.0067	마왕님의 떼쓰기 한 번에 다섯 날리기		업적 목표 명사형 통일
+data_achieve.0070	밤의 「야습」을 잃은 것 없이 막기		업적 목표 명사형 통일
+data_achieve.0072	밤에 못 한 일 없이 열 번 끝내기		업적 목표 명사형 통일
+data_achieve.0074	엔딩 보기		업적 목표 명사형 통일
+data_facility.0003	선물을 받았다	same	주민 속말/생각 라벨
+data_facility.0004	내 편을 들어 주셨다	same	주민 속말/생각 라벨
+data_facility.0005	편을 안 들어 주셨다	same	주민 속말/생각 라벨
+data_facility.0006	혼났다	same	주민 속말/생각 라벨
+data_facility.0007	웃어 넘겨 주셨다	same	주민 속말/생각 라벨
+data_facility.0009	생일을 그냥 넘겼다	same	주민 속말/생각 라벨
+data_facility.0010	식당에서 같이 먹었다	same	주민 속말/생각 라벨
+data_facility.0011	독한 술에 취했다	same	주민 속말/생각 라벨
+data_lower.0001	{0}장에 열립니다		CROSS_KIND 일치
+data_lower.0002	아직 열리지 않았습니다		CROSS_KIND 일치
+data_lower.0003	섬들 사이 틈과 바깥 둘레의 아래 바닥이 아랫길입니다. 구덩이에 빠진 적은 같은 자리의 아래 바닥에 떨어져 가장 가까운 사다리까지 걸어와 올라옵니다 — 사다리가 옥좌에서 멀수록 길을 처음부터 다시 걷습니다. 도구를 들면 아래 바닥 높이로 칸을 짚습니다.		
+data_resident.0051	푹 잤다	same	주민 속말/생각 라벨 + CROSS_KIND 일치
+data_resident.0052	맨바닥에서 잤다	same	주민 속말/생각 라벨
+data_resident.0054	날버섯만 먹었다	same	주민 속말/생각 라벨
+data_resident.0055	굶었다	same	주민 속말/생각 라벨
+data_resident.0056	친구와 같이 싸웠다	same	주민 속말/생각 라벨
+data_resident.0057	친구가 끌려갔습니다		CROSS_KIND 일치 (sys_resident.0034와 통일)
+data_resident.0061	칭찬받았다	same	주민 속말/생각 라벨
+data_resident.0063	쓰러졌다	same	주민 속말/생각 라벨
+data_resident.0065	방이 예쁘다	same	주민 속말/생각 라벨
+data_resident.0067	간식을 받았다	same	주민 속말/생각 라벨
+data_resident.0069	함께 먹었다	same	주민 속말/생각 라벨
+data_resident.0070	수다를 떨었다	same	주민 속말/생각 라벨
+data_resident.0071	친구가 생겼다	same	주민 속말/생각 라벨
+data_resident.0072	다퉜다	same	주민 속말/생각 라벨
+data_resident.0073	화해했다	same	주민 속말/생각 라벨
+data_resident.0074	다쳤다	same	주민 속말/생각 라벨
+data_resident.0075	치료받았다	same	주민 속말/생각 라벨
+data_resident.0076	레벨이 올랐다	same	주민 속말/생각 라벨
+data_resident.0077	진화했다	same	주민 속말/생각 라벨
+data_resident.0078	새 동료가 왔다	same	주민 속말/생각 라벨
+data_resident.0079	동료가 떠났다	same	주민 속말/생각 라벨
+data_resident.0080	한 명도 못 지나갔다	same	주민 속말/생각 라벨
+data_resident.0081	크게 털렸다	same	주민 속말/생각 라벨
+data_resident.0082	마왕님이 다치셨다	same	주민 속말/생각 라벨
+data_resident.0083	마왕님이 즐거워하신다	same	주민 속말/생각 라벨
+data_resident.0087	우리 함정에 뎄다	same	주민 속말/생각 라벨
+data_resident.0088	요구를 들어주셨다	same	주민 속말/생각 라벨
+data_resident.0089	요구를 무시당했다	same	주민 속말/생각 라벨
+data_resident.0094	훈련이 고됐다	same	주민 속말/생각 라벨
+data_resident.0095	북적이는 무리가 불편하다	same	주민 속말/생각 라벨
+data_resident.0096	부서진 설비가 거슬린다	same	주민 속말/생각 라벨
+data_route.0016	{0}장 {1}일째에 열립니다		
+data_route.0017	적 파티는 성향대로 길을 고릅니다 (돌격 = 짧은 길, 신중 = 아는 위험을 피함, 탐욕 = 미끼·보물·어둠, 추적 = 몬스터, 공병 = 뚫는 값까지 넣은 길). 도구를 올리면 바뀔 길이 바로 보입니다.		
+data_tension.0054	이다	same	모험가 인명(이다)이므로 원문 유지 — 어미 오분류 추정
+day_common.0036	밀라	same	모험가 인명(밀라)이므로 원문 유지 — 어미 오분류 추정
+mod_battle.0001	끊었습니다!		
+mod_battle_hud.0006	{0}쓰러졌습니다		
+mod_battle_hud.0030	아직 기록이 없습니다		
+mod_content_research.0012	끝낸 연구 {0} / {1} · 지금 걸 수 있는 것 {2}개 {3}하룻밤에 하나, 다음 아침에 끝납니다		
+mod_content_research.0019	남는 마력을 마석으로. 오늘 밤 거듭할수록 비싸집니다		
+mod_equip.0022	{0}의 {1} 칸이 비어 있습니다		
+mod_equip.0027	{0} 끼고 있습니다		
+mod_equip.0029	잠겨 있습니다 (분해·자동 장착에서 빠집니다)		
+mod_equip.0030	{0} 장착 불가 — {1}		CROSS_KIND 일치
+mod_equip.0036	{0}비어 있음		
+mod_equip.0049	수치가 오르는 장비가 아닙니다 (고유 효과만 있습니다).		
+mod_equip.0050	장비를 끼지 않았습니다.		
+mod_equip.0051	(아직 듣지 않음)		
+mod_equip.0052	 (아직 듣지 않음)		CROSS_KIND 일치 + 앞 공백 유지
+mod_equip.0057	낀 장비가 없습니다		
+mod_equip.0069	장비를 누르면 낍니다. 고른 장비는 여기서 강화·분해·잠금을 합니다.		
+mod_equip.0070	수치 없음 — 고유 효과는 강화로 변하지 않습니다		
+mod_equip.0071	최고 강화(+5)에 닿았습니다		
+mod_equip.0072	분해|철광석 {0} 획득. 강화에 쓴 철광석은 절반 돌려받습니다.		조사 슬롯 회피
+mod_equip.0074	· {0} 끼고 있습니다		
+mod_equip.0087	{0} 분해합니다.\n철광석 {1} 얻고 장비는 사라집니다.		{0} 슬롯에 조사 포함됨 + {1} 조사 회피
+mod_equip.0090	분해하기		확인 버튼 라벨
+mod_equip.0092	가방이 가득 찼습니다. 새로 얻는 장비는 철광석으로 바뀝니다 — 분해하거나 창고를 넓히세요.		청유형(~자) → 안내형
+mod_equip.0093	가방이 비었습니다. 정예·승급전에서 얻거나 대장간에서 만듭니다.		
+mod_equip.0096	이 조건에 맞는 장비가 없습니다.		
+mod_equip.0107	{0}전리품 두 개를 넘기면 대장장이가 쓸 만한 장비로 골라 냅니다. 이 장에서 나올 수 있는 것 가운데 무작위입니다.{1}장비 1개{2}		
+mod_equip.0114	전리품을 감정하면 여기에 결과가 나옵니다.		
+mod_equip.0127	캐릭터마다 칸이 정해져 있습니다		
+mod_equip.0150	장비를 챙기지 못했습니다		
+mod_equip.0151	{0} 떨군 {1} 챙기지 못했습니다 — 가방이 가득 차 철광석으로 바뀌었습니다		
+mod_equip.0153	{0} 떨군 {1} 가방에 넣었습니다		
+mod_equip.0157	가방이 가득 차 장비 {0}개를 철광석으로 바꾸었습니다.		
+mod_facility.0001	밤에만 할 수 있습니다		
+mod_facility.0003	시설 방이 아직 없습니다. 설계 화면(B)에서 빈 터를 눌러 방을 지으면 여기 나타납니다.		
+mod_facility.0009	근무표(J)에서 「요리」를 맡은 주민이 주방·양조장에서 대기열대로 만듭니다. 집사가 화덕·술통 곁에 서서 직접 만들 수도 있습니다. 시설을 누르면 그 방의 관리 창이 열립니다.		
+mod_facility.0015	{0}을 짓거나 고치면 쓸 수 있습니다.		
+mod_facility.0017	오늘 밤 한도까지 만들었습니다		CROSS_KIND 일치
+mod_facility.0019	대기열이 비었습니다{0}		
+mod_facility.0020	 — 버섯이 남으면 수프를 자동으로 만듭니다		앞 공백 유지
+mod_facility.0021	대기열이 비었습니다		CROSS_KIND 일치
+mod_facility.0022	맨 앞입니다		
+mod_facility.0025	맨 뒤입니다		
+mod_facility.0031	주방(3장)이나 양조장(5장)을 지으면 만들 요리·술의 순서를 여기서 정합니다.		
+mod_facility.0033	{0} 없음		조사 슬롯 회피
+mod_facility.0035	오늘은 이미 바쳤습니다		CROSS_KIND 일치
+mod_facility.0036	수프 없음		
+mod_facility.0054	먹일 대상 없음		
+mod_facility.0055	아직 만든 요리·술이 없습니다. 대기열(주방·양조장)에서 만들 것을 올립니다.		
+mod_facility.0056	수프는 주민이 배고프면 식탁에서 알아서 먹습니다 (마왕님 몫 한 그릇은 남깁니다). 먹인 요리의 효과는 그날 낮까지 이어집니다.		
+mod_facility.0061	장식은 방마다 방 단계 + 2칸까지. 안락함 3 이상이면 그 방을 쓰는 주민이 「방이 예쁘다」(+4), 6 이상이면 +7. 칸을 골라 놓으려면 설계 화면(B)의 「장식」 탭을 씁니다. 약탈꾼이 설비를 부술 때 장식도 하나 부서집니다.		
+mod_facility.0062	장식을 놓을 방이 없습니다.		
+mod_facility.0064	비어 있음		CROSS_KIND 일치
+mod_facility.0071	제단(8장)을 지으면 시체와 마석을 바쳐 마력을 얻고, 마력으로 가호를 빕니다.		
+mod_facility.0073	바친 만큼 마력이 됩니다		
+mod_facility.0078	올렸습니다		
+mod_facility.0090	요리·술 쓰기와 대기열 고치기는 밤에만 할 수 있습니다.		
+mod_facility.0108	치웠습니다		
+mod_facility.0109	방 안의 빈 바닥 칸에 놓습니다		
+mod_info_records.0022	막대를 누르면 그날의 요약이 보입니다		
+mod_info_records.0030	아직 끝낸 낮이 없습니다. 낮을 하나 끝내면 그날의 기록이 막대로 쌓입니다.		
+mod_info_records.0049	하루 최다 쓰러뜨림		어휘 통일(쓰러뜨림)
+mod_info_records.0060	하루 최다 웨이브	same	어미 오분류(최다) — 통계 라벨 유지
+mod_info_records.0064	이야기를 따라가면 알게 됩니다		
+mod_info_records.0066	게임을 시작하면 기록이 쌓입니다		
+mod_lower.0005	구덩이: 제자리로 기어 올라옵니다		
+mod_lower.0006	구덩이: 닿는 사다리가 없습니다 — 제자리로 올라옵니다		
+mod_resident.0006	수다	same	라벨/단어
+mod_resident_pages.0014	낮에 나오지 않습니다		
+mod_resident_pages.0017	손에 들렸습니다		
+mod_resident_pages.0033	수다 떠는 중	same	어미 오분류(수다) — 상태 라벨 유지
+mod_resident_pages.0036	수다 {0}	same	어미 오분류(수다) — 상태 라벨 유지
+mod_resident_pages.0095	주민이 없습니다.		
+mod_resident_pages.0117	하지 않습니다		
+mod_resident_pages.0123	바꾸면 밤 일꾼이 곧 따라 움직입니다		
+mod_resident_pages.0124	밤이 되면 이 표대로 움직입니다		
+mod_resident_pages.0132	\n(지금은 할 수 없음: {0})		CROSS_KIND 일치
+mod_resident_pages.0133	큰 숫자{0} 우선순위 (3이 먼저, ·은 안 함){1}작은 숫자·바탕색{2} 그 일의 숙련 0~5{3}흐린 칸: 지금은 할 수 없는 일		
+mod_resident_pages.0138	관계를 맺을 동료가 아직 없습니다.		
+mod_resident_pages.0139	무리 {0}: {1} ↔ {2} 앙숙입니다 — 한 무리에 있는 동안 날마다 기분이 깎입니다 (설계 화면에서 떼어 놓으세요)		청유형(~자) → 안내형
+mod_resident_pages.0144	아직 친구도 앙숙도 없습니다. 같이 싸우고, 같은 일터에서 일하고, 수다를 떨면 가까워집니다.		
+mod_resident_pages.0146	아직 친구·앙숙은 아닙니다		
+mod_resident_pages.0170	바뀐 것이 없습니다		
+mod_resident_pages.0174	특별한 생각이 없습니다. 기분은 기본값 {0}입니다.		
+mod_resident_pages.0179	요구 {0}일 안에 들어주면 보상, 안 들어주면 화가 납니다{1}「{2}」{3}들어주는 법: {4} · 덤: {5}		
+mod_resident_pages.0186	· {0}(으)로 더 빨리 낫습니다		
+mod_resident_pages.0187	 · 잠을 자면 하루씩 낫습니다 (의무실이 있으면 더 빠릅니다)		앞 공백 유지
+mod_resident_pages.0189	밤에 곁에서 쓰다듬습니다		
+mod_resident_pages.0190	오늘 밤은 이미 쓰다듬었습니다		CROSS_KIND 일치
+mod_resident_pages.0204	능력치 {0}기본 → 지금 (올리고 내린 이유는 위에 올리면 보입니다){1}		
+mod_resident_pages.0223	일 숙련 {0}하면 오릅니다 · 숙련 1마다 그 일 +12%		
+mod_resident_pages.0230	근무표 {0}눌러서 바꿉니다 (오른쪽 클릭은 거꾸로)		
+mod_resident_pages.0239	이 종은 아직 스킬이 없습니다.		
+mod_resident_pages.0243	아직 가까워진 동료가 없습니다. 같이 싸우고, 같은 일터에서 일하고, 수다를 떨면 친해집니다.		
+mod_resident_pages.0249	아직 적을 일이 없습니다.		
+mod_resident_pages.0254	낮에는 멈춘 채로 보기만 합니다 (Y-28)		
+mod_resident_pages.0255	밤에는 곁에서 E로 쓰다듬습니다		
+mod_resident_pages.0263	기술 {0}낮 조작{1}마법 탄{2}가까운 적에게 저절로 나갑니다. 연구로 강해지고 장비로 사거리가 늡니다.{3} 충격파 (Q){4}둘레의 적을 밀칩니다. 쿨타임 {5}초.{6} 대시 (Shift){7}짧게 달립니다. 쿨타임 {8}초.{9} 손{10}몬스터를 집어 다른 곳에 놓습니다. 충전 {11}칸.		
+mod_resident_pages.0267	마왕님의 기분 {0}기분이 {1} 아래로 떨어지면 방을 나와 돌아다닙니다{2}모험가가 안 쪽에 있는 동안 기분이 떨어집니다. 길이 길수록 오래 걸리고 기분도 더 깎입니다. 떨어지기 전에 모험가를 막으세요.{3}오늘의 변덕{4}기술{5} 집어 올리기{6}낮에 마왕님도 손으로 집어 옥좌로 옮길 수 있습니다.		청유형(~자) → 안내형
+mod_resident_pages.0269	오늘은 별다른 요구가 없습니다.		
+mod_resident_pages.0271	함정을 들춰 멈추게 만듭니다. 들춰진 함정은 한 번 더 쓰기 어려우니 장치와 몬스터를 길목에 겹쳐 두세요. 미끼·보물로 길을 꺾을 수 있고, 가짜 표지에는 속지 않습니다.		청유형(~자) → 안내형
+mod_resident_pages.0272	무거워 덜 밀리고 정면 화살을 막습니다. 옆·뒤에서 맞히거나 구덩이·바닥 함정으로 처리하세요. 이정표(가짜 표지)에는 속습니다.		청유형(~자) → 안내형
+mod_resident_pages.0273	같은 파티의 동료를 치료하고 쓰러진 동료를 일으킵니다. 파티를 갈라 따로 막거나, 먼저 성직자부터 쓰러뜨리세요.		청유형(~자) → 안내형
+mod_resident_pages.0274	멀리서 보이는 장치를 부수고 뭉친 무리에 광역 마법을 씁니다. 바닥 함정은 못 부수니 바닥 함정 위주로 짜고, 몬스터를 흩어 세우세요.		청유형(~자) → 안내형
+mod_resident_pages.0275	칸막이·장치를 부수고 안 판 바위도 뚫어 지름길을 냅니다. 고정 배치가 깎이니 몬스터 무리로 길목을 지키세요. 잠긴 문도 1초면 엽니다.		청유형(~자) → 안내형
+mod_resident_pages.0276	멀리서 몬스터를 쏘고 물러납니다. 사거리 밖의 함정으로 막거나 빠른 몬스터(척후·그림자)로 붙잡으세요.		청유형(~자) → 안내형
+mod_resident_pages.0277	휘둘러 여럿을 벱니다. 덜 밀리니 몬스터를 흩어 세우고, 연쇄 함정으로 몰아붙이세요.		청유형(~자) → 안내형
+mod_resident_pages.0278	걸린 상태 없음		
+mod_resident_pages.0282	기술 {0}예고가 뜨면 비켜 서세요{1}		청유형(~자) → 안내형
+mod_resident_pages.0284	쓰는 기술 없음		
+mod_resident_pages.0291	요리를 먹입니다		
+mod_resident_pages.0292	월급을 2G 올려 줍니다 (영구)		
+mod_resident_pages.0293	오늘 밤 휴가를 줍니다		
+mod_resident_pages.0294	돈이면 더 좋고요.	same	주민 대사(해요체) 유지
+mod_resident_pages.0295	…말 안 해도 알겠죠?	same	주민 대사(해요체) 유지
+mod_resident_pages.0296	계속 생각났어요, 정말로!	same	주민 대사(해요체) 유지

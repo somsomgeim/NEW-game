@@ -1,0 +1,67 @@
+key	kind	speaker	text	ids
+data_events.0006	button		말린다	src/data_events.js:15:7;src/data_events.js:130:122;src/data_events.js:216:201
+data_events.0008	button		{0} 편을 든다	src/data_events.js:16:9;src/data_events.js:17:10
+data_events.0009	button		둔다	src/data_events.js:18:11;src/data_events.js:58:54;src/data_events.js:121:113
+data_events.0020	button		넘어간다	src/data_events.js:28:23
+data_events.0025	button		받는다({0}G)	src/data_events.js:36:29
+data_events.0028	button		하루 써 본다({0}G)	src/data_events.js:37:32
+data_events.0030	button		돌려보낸다	src/data_events.js:38:35;src/data_events.js:48:45;src/data_events.js:158:150
+data_events.0035	button		물건을 본다	src/data_events.js:46:40;src/data_events.js:157:148
+data_events.0043	button		태운다	src/data_events.js:56:50
+data_events.0045	button		손으로 솎는다	src/data_events.js:57:52
+data_events.0051	button		집사가 판다(돌 4)	src/data_events.js:66:59
+data_events.0054	button		일꾼끼리 판다	src/data_events.js:67:62
+data_events.0061	button		곁에 있는다	src/data_events.js:81:70
+data_events.0066	button		그람몬에게 맡긴다	src/data_events.js:83:75
+data_events.0071	button		조용히 내보낸다	src/data_events.js:91:81
+data_events.0074	button		턴다	src/data_events.js:92:84
+data_events.0076	button		거짓 길을 알려 준다	src/data_events.js:93:86
+data_events.0079	button		붙잡는다	src/data_events.js:94:89
+data_events.0085	button		혼낸다	src/data_events.js:102:96
+data_events.0087	button		웃어넘긴다	src/data_events.js:103:98
+data_events.0089	button		요리 당번을 시킨다	src/data_events.js:104:100
+data_events.0093	button		감정한다	src/data_events.js:112:105
+data_events.0099	button		찾는다	src/data_events.js:120:111
+data_events.0105	button		맡긴다(철광석 5)	src/data_events.js:129:119
+data_events.0110	button		같이 쉬게 한다	src/data_events.js:138:129
+data_events.0112	button		일 시킨다	src/data_events.js:139:131
+data_events.0135	button		품는다(마석 1)	src/data_events.js:172:160
+data_events.0138	button		판다	src/data_events.js:173:163
+data_events.0140	button		요리한다	src/data_events.js:174:165
+data_events.0149	button		눈감아 준다	src/data_events.js:188:176
+data_events.0151	button		자물쇠를 단다(30G)	src/data_events.js:189:178
+data_events.0156	button		가서 담는다	src/data_events.js:197:184
+data_events.0158	button		내버려 둔다	src/data_events.js:198:186;src/data_events.js:207:193
+data_events.0162	button		연다	src/data_events.js:206:191
+data_events.0167	button		맡긴다	src/data_events.js:215:199
+data_events.0176	button		푹 재운다	src/data_events.js:226:211
+mod_equip.0098	button		대장간에서 만든다	src/mod/equip.js:378:107
+mod_events.0009	button		알겠다	src/mod/events.js:60:9;src/mod/info_tutor.js:235:28;src/mod/info_tutor.js:270:29
+mod_events.0021	button		팔렸다	src/mod/events.js:158:21;src/mod/events.js:161:24
+mod_facility.0053	button		쉬고 싶어요	src/mod/facility.js:184:45
+mod_facility.0101	button		 — 방이 예쁘다	src/mod/facility.js:449:99
+mod_info_tutor.0121	button		게임 중에만 할 수 있다	src/mod/info_tutor.js:486:127
+mod_info_tutor.0124	button		다시 켠다	src/mod/info_tutor.js:486:130
+mod_info_tutor.0130	button		{0}일째에 봤다	src/mod/info_tutor.js:519:136
+mod_info_tutor.0131	button		지금 열린 것을 본다	src/mod/info_tutor.js:519:137
+mod_notify.0026	button		안 읽은 알림이 없다	src/mod/notify.js:176:27
+mod_resident_pages.0364	button		늘린다	src/mod/resident_pages.js:974:460;src/ui/screens.js:305:211;src/ui/screens.js:375:243
+mod_resident_pages.0365	button		골드가 모자란다	src/mod/resident_pages.js:974:461;src/ui/screens.js:305:212;src/ui/screens.js:375:244
+mod_resident_pages.0377	button		풀어 준다	src/mod/resident_pages.js:998:469;src/mod/resident_pages.js:998:473;src/ui/screens.js:325:220;src/ui/screens.js:326:224
+mod_settings.0067	button		내보낼 저장이 없다	src/mod/settings.js:164:74
+mod_settings.0077	button		돌린다	src/mod/settings.js:167:84;src/mod/settings.js:181:101
+mod_settings.0081	button		지울 저장이 없다	src/mod/settings.js:168:88
+ui_screens.0026	button		불러올 저장이 없다	src/ui/screens.js:120:48
+ui_screens.0028	button		덮어쓴다	src/ui/screens.js:120:51
+ui_screens.0029	button		불러온다	src/ui/screens.js:120:52
+ui_screens.0107	button		내보낸다	src/ui/screens.js:286:207
+ui_screens.0113	button		일으킨다	src/ui/screens.js:336:229
+ui_screens.0123	button		전리품이 없다	src/ui/screens.js:376:249;src/ui/screens.js:493:304
+ui_screens.0140	button		바꾼다	src/ui/screens.js:412:270
+ui_screens.0159	button		붙였다	src/ui/screens.js:479:290
+ui_screens.0160	button		이걸 붙인다	src/ui/screens.js:479:291
+ui_screens.0173	button		하나 판다	src/ui/screens.js:493:303
+ui_screens.0180	button		다시 부른다	src/ui/screens.js:507:313
+ui_screens.0194	button		아직 안 잔다	src/ui/screens.js:541:327
+ui_screens.0195	button		잠든다 — 아침으로	src/ui/screens.js:541:328
+ui_screens.0198	button		잠든다	src/ui/screens.js:541:331

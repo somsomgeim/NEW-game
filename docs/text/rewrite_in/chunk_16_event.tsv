@@ -1,0 +1,209 @@
+key	kind	speaker	text	ids
+data.0500	event		신참 떼: 도적과 전사가 섞여 온다	src/data.js:465:556
+data.0505	event		토비가 줄을 따라 돌격해 몬스터를 멈칫하게 한다. 체력이 절반이 되면 붕대를 감는다 — 그때 밀치면 끊긴다.	src/data.js:468:561
+data.0512	event		순례단: 성직자가 쓰러진 동료를 일으킨다	src/data.js:477:568
+data.0517	event		연막을 치고 함정을 멈추며 온다. 몬스터 무리와 손으로 막아라.	src/data.js:480:573
+data.0525	event		도적 길드와 공병: 함정을 들추고 칸막이를 부순다	src/data.js:489:581
+data.0530	event		칸막이를 뛰어넘고 분신을 낸다. 길을 길게 짜는 것만으로는 못 막는다.	src/data.js:492:586
+data.0538	event		학회 조사단: 마법사와 궁수가 멀리서 친다	src/data.js:501:594
+data.0543	event		가렛은 칸막이를 부수며 돌진하고, 오르티아는 운석으로 장치와 무리를 친다.	src/data.js:504:599
+data.0551	event		방패 행렬: 전사가 떼로 온다(덜 밀리고 정면 화살을 막는다)	src/data.js:513:607
+data.0556	event		아르토는 둘레를 베고 줄을 가른다. 세라피나는 성역을 깔고, 쓰러진 용사를 한 번 일으킨다. 성녀부터.	src/data.js:516:612
+data.0595	event		도적뿐이다. 함정을 들추고 멈춘다	src/data.js:549:653
+data.0597	event		성직자가 쓰러진 전사를 일으킨다	src/data.js:550:655
+data.0599	event		무리를 노린다. 뜯기고 빠져나가면 그 몬스터를 잃는다	src/data.js:551:657
+data.0601	event		살림 방으로 간다. 공병이 칸막이를 부순다	src/data.js:552:659
+data.0603	event		마법사가 보이는 장치를 부순다. 칸막이로 가려라	src/data.js:553:661
+data.0604	event		「마왕이 살아 있다더라!」	src/data.js:554:662
+data.0605	event		곧장 옥좌로 온다	src/data.js:554:663
+data.0607	event		지름길을 뚫고 온다	src/data.js:555:665
+data.0608	event		「용사 지망생들이 이름을 날리고 싶어 한다」	src/data.js:556:666
+data.0609	event		용사는 덜 밀리고 여럿을 벤다	src/data.js:556:667
+data.0611	event		만만한 의뢰(연속 손해 뒤에 뜬다)	src/data.js:558:669
+data.0615	event		전사 +2. 덜 밀리고 정면 화살을 막는다.	src/data.js:563:673
+data.0619	event		도적 +2. 도적이 함정을 하나 더 알아챈다.	src/data.js:565:677
+data.0623	event		낮의 길 표시가 등장·변경 때만 뜬다.	src/data.js:567:681
+data.0632	event		짐은 오늘 버섯 수프가 먹고 싶다!	src/data.js:576:690
+data.0633	event		공물을 바친다	src/data.js:576:691
+data.0634	event		화려한 걸 보여 다오. 세 번 이어지는 것으로!	src/data.js:577:692
+data.0636	event		짐의 금화에 손대는 자가 없게 하라!	src/data.js:578:694
+data.0637	event		골드를 털리지 않는다	src/data.js:578:695
+data.0638	event		저 살금살금 다니는 녀석들이 거슬린다!	src/data.js:579:696
+data.0642	event		오늘은 짐의 부하가 다치지 않게 하라.	src/data.js:581:700
+data.0643	event		몬스터가 쓰러지지 않는다	src/data.js:581:701
+data.0644	event		벽에 쾅! 하는 게 좋더라.	src/data.js:582:702
+data.0646	event		졸리다. 빨리 끝내라.	src/data.js:583:704
+data.0647	event		90초 안에 낮을 끝낸다	src/data.js:583:705
+data.0649	event		돌을 캐 온다.	src/data.js:589:707
+data.0653	event		골드와 전리품. 위험하다(다쳐 올 수 있다).	src/data.js:591:711
+data_events.0004	event		{0} 일터에서 또 부딪쳤다. 고성이 오가고 곧 주먹이 나갈 기세다.	src/data_events.js:13:4
+data_events.0013	event		오늘은 {0} 태어난 날이라고 한다. 슬쩍 눈치를 보며 주위를 맴돈다.	src/data_events.js:24:15
+data_events.0016	event		버섯이 모자란다(4개)	src/data_events.js:26:19
+data_events.0019	event		골드가 모자란다(30G)	src/data_events.js:27:22;src/data_events.js:189:180
+data_events.0024	event		성문 앞에서 {0} 서성인다. 「{1}」라고 한다. 특성은 {2}, 레벨 {3}. 일자리를 찾는다고.	src/data_events.js:34:27
+data_events.0027	event		골드가 모자란다({0}G)	src/data_events.js:36:31;src/data_events.js:37:34
+data_events.0034	event		등짐이 산더미 같은 행상인이 성 안뜰에 짐을 풀었다. 장비 셋, 재료 둘, 별난 물건 하나를 늘어놓고 손을 비빈다.	src/data_events.js:44:39
+data_events.0039	event		버섯술이 없다(양조장)	src/data_events.js:47:44
+data_events.0041	event		버섯밭에 병이 돌았다	src/data_events.js:53:48
+data_events.0042	event		버섯밭 한쪽이 거뭇거뭇하다. 이대로 두면 번질 것 같다.	src/data_events.js:54:49
+data_events.0049	event		광맥 굴이 무너졌다	src/data_events.js:63:57
+data_events.0050	event		쿵 하는 소리와 함께 광맥 굴 한쪽이 주저앉았다. 무너진 틈으로 푸른 빛이 비친다.	src/data_events.js:64:58
+data_events.0053	event		돌이 모자란다(4개)	src/data_events.js:66:61
+data_events.0058	event		길드가 수첩을 들춰 보고 눈독을 들였다. 밤이 깊으면 도적 {0}명이 입구로 숨어든다 — 상자까지 가기 전에 집사가 뛰어가 쫓아내야 한다.	src/data_events.js:73:66
+data_events.0060	event		옥좌 쪽에서 훌쩍이는 소리가 난다. 「짐은… 짐은 무섭지 않도다…」 베개를 끌어안고 있다.	src/data_events.js:79:69
+data_events.0065	event		요리가 없다	src/data_events.js:82:74;src/data_events.js:148:142
+data_events.0070	event		신참 모험가 하나가 현관에서 이리저리 헤매고 있다. 아직 성이 마왕성인 줄 모르는 눈치다.	src/data_events.js:89:80
+data_events.0073	event		수첩에 적힌 것이 없다	src/data_events.js:91:83
+data_events.0078	event		신뢰를 올릴 이정표가 없다	src/data_events.js:93:88
+data_events.0081	event		세뇌실이 필요하다	src/data_events.js:94:91
+data_events.0084	event		{0} 입가에 부스러기를 묻힌 채 주방 쪽에서 나온다. 창고의 버섯이 또 줄었다.	src/data_events.js:100:94
+data_events.0092	event		굴착하던 벽에서 오래된 표식이 새겨진 돌이 나왔다. 누가 무엇을 묻어 둔 것 같다.	src/data_events.js:110:104
+data_events.0097	event		마왕님이 사라졌다	src/data_events.js:117:109
+data_events.0098	event		옥좌가 비어 있다. 멀리서 킥킥거리는 소리가 들린다. 「짐을 찾아보거라, 집사!」	src/data_events.js:118:110
+data_events.0104	event		손재주 좋은 {0} 설계도를 들고 온다. 「{1}을(를) 고쳐 보고 싶어요!」	src/data_events.js:127:117
+data_events.0107	event		철광석이 모자란다(5개)	src/data_events.js:129:121
+data_events.0109	event		{0} 요즘 부쩍 붙어 다닌다. 조금만 더 가까워지면 친구가 될 것 같다.	src/data_events.js:136:126
+data_events.0115	event		{0} 짐을 싸 들고 서성인다. 기분이 바닥이라 이틀째 일을 놓고 있다. 이대로 두면 다음 밤에 나간다.	src/data_events.js:145:135
+data_events.0118	event		골드가 모자란다(40G)	src/data_events.js:147:139
+data_events.0125	event		후드를 눌러쓴 사내가 속삭인다. 「오늘 밤만이오. 값은 싸게 쳐 드리지.」	src/data_events.js:155:147
+data_events.0128	event		풍년이다	src/data_events.js:163:153
+data_events.0129	event		흉년이다	src/data_events.js:163:154
+data_events.0130	event		버섯이 탐스럽게 올라온다. 이틀 동안 버섯이 +50%다.	src/data_events.js:164:155
+data_events.0131	event		버섯이 시들시들하다. 이틀 동안 버섯이 −30%다.	src/data_events.js:164:156
+data_events.0134	event		굴착 중에 정체 모를 알이 나왔다. 따뜻하다. 안에서 무언가 꿈틀거린다.	src/data_events.js:170:159
+data_events.0137	event		마석이 없다	src/data_events.js:172:162
+data_events.0144	event		훈련장에 사람이 몰려 허수아비 사이에서 {0} 팔을 다쳤다.	src/data_events.js:180:169
+data_events.0145	event		훈련장이 북적이는 통에 {0} 요령을 하나 더 익혔다(전투 숙련 +1).	src/data_events.js:180:171
+data_events.0147	event		술판이 벌어졌다	src/data_events.js:185:174
+data_events.0148	event		양조장의 버섯술 {0}통 냄새를 맡은 주민들이 슬금슬금 모였다. 곧 한바탕 벌어질 기세다.	src/data_events.js:186:175
+data_events.0155	event		{0} 바닥의 틈에서 보랏빛 기운이 새어 나온다. 지금 가면 담을 수 있다.	src/data_events.js:195:183
+data_events.0161	event		낮에 모험가가 흘리고 간 가방이 복도 한쪽에 놓여 있다. 묵직하다.	src/data_events.js:204:190
+data_events.0166	event		잔해가 쌓인 꼴을 못 보는 {0} 빗자루를 들고 서성인다.	src/data_events.js:213:197
+data_events.0170	event		내일은 승급전이다. 성 안이 조용하다. 다들 잠을 못 이루고 서성인다.	src/data_events.js:222:205
+data_events.0173	event		버섯이 모자란다(8개)	src/data_events.js:224:208
+mod_events.0001	event		지금부터 밤 시간 안에 집사가 직접 가야 한다. 화면 위에 남은 일이 뜬다.	src/mod/events.js:36:1
+mod_events.0002	event		가게 창이 열린다.	src/mod/events.js:36:2
+mod_events.0006	event		오늘 밤은 별다른 일이 없다.	src/mod/events.js:42:6
+mod_events.0007	event		도적이 보이면 곧장 뛰어가 부딪쳐 쫓아낸다. 놓치면 상자의 골드가 털린다.	src/mod/events.js:48:7
+mod_events.0008	event		이어서 {0}건 더 있다	src/mod/events.js:59:8
+mod_events.0017	event		와 있는 상인이 없다.	src/mod/events.js:149:17
+mod_events.0023	event		{0}개{1}재료{2}\n {3}개를 한꺼번에 판다.{4}	src/mod/events.js:160:23
+mod_events.0025	event		남는 요리·술을 넘긴다	src/mod/events.js:167:27
+mod_events.0026	event		팔 만한 요리·술이 없다.	src/mod/events.js:169:28
+mod_events.0035	event		{0}명이 골드를 들고 달아난다 — 쫓아가 붙잡아라	src/mod/events.js:239:37
+mod_events.0036	event		{0}명이 상자로 간다 — 먼저 가서 막아라	src/mod/events.js:239:38
+mod_events.0038	event		도둑이 도망간다	src/mod/events.js:259:40
+mod_events.0044	event		도적 {0}명이 입구로 숨어들었다 — 상자로 가기 전에 막아라	src/mod/events.js:371:46
+sys_events.0001	event		곰팡이 냄새가 좋다	src/sys/events.js:27:1
+sys_events.0003	event		친구와 함께 쉬었다	src/sys/events.js:29:3
+sys_events.0005	event		푹 잤다	src/sys/events.js:31:5
+sys_events.0006	event		팔을 다쳤다(2일)	src/sys/events.js:107:6
+sys_events.0007	event		다리를 다쳤다(3일)	src/sys/events.js:118:7
+sys_events.0018	event		도적이 밤에 숨어든다	src/sys/events.js:341:18
+sys_events.0019	event		정원이 찼다(경비실·연구로 늘린다)	src/sys/events.js:406:19
+sys_events.0020	event		이미 지난 사건이다	src/sys/events.js:428:20
+sys_events.0021	event		그런 선택은 없다	src/sys/events.js:438:21
+sys_events.0022	event		둘 다 어디론가 가 버렸다	src/sys/events.js:466:22
+sys_events.0023	event		{0}·{1}을 말린다	src/sys/events.js:469:23
+sys_events.0024	event		{0} 말리러 간다 — 60초 안에 곁에 서야 한다	src/sys/events.js:470:24
+sys_events.0026	event		{0} 편들었다 — {1} +6, {2} −8	src/sys/events.js:477:27
+sys_events.0027	event		주인공이 자리에 없다	src/sys/events.js:484:29
+sys_events.0028	event		{0}의 생일 잔치를 열었다 — 본인 +12, 모두 +3	src/sys/events.js:490:30
+sys_events.0029	event		{0} 선물을 줬다 +8	src/sys/events.js:495:31
+sys_events.0031	event		{0} 서운해한다 −4	src/sys/events.js:499:33
+sys_events.0033	event		{0} 아무 말 없이 넘어갔다	src/sys/events.js:501:35
+sys_events.0034	event		{0} 돌려보냈다	src/sys/events.js:505:37
+sys_events.0035	event		{0}에게 하루 일을 시켜 본다 — 내일 아침에 떠난다	src/sys/events.js:519:39
+sys_events.0036	event		{0} 식구가 되었다({1})	src/sys/events.js:519:40
+sys_events.0037	event		행상인을 돌려보냈다	src/sys/events.js:523:42
+sys_events.0038	event		버섯술 한 통으로 흥정했다 — 값이 20% 내렸다	src/sys/events.js:528:43
+sys_events.0039	event		행상인의 짐을 둘러본다	src/sys/events.js:530:44
+sys_events.0040	event		병든 버섯을 태웠다 — 오늘 밤은 수확이 없다	src/sys/events.js:536:45
+sys_events.0041	event		병든 버섯을 솎는다	src/sys/events.js:540:46
+sys_events.0042	event		병든 포기를 솎으러 간다 — 20초 안에 버섯밭에 서 있어야 한다	src/sys/events.js:541:47
+sys_events.0043	event		그냥 두었다 — 사흘 동안 버섯 수확이 절반이다	src/sys/events.js:547:48
+sys_events.0044	event		무너진 굴을 판다	src/sys/events.js:552:49
+sys_events.0045	event		곡괭이를 챙겨 굴로 간다 — 15초 동안 굴 안에 서서 판다	src/sys/events.js:553:50
+sys_events.0046	event		일꾼들이 파냈다 — 마석 +1. {0} 돌에 다리를 다쳤다	src/sys/events.js:559:51
+sys_events.0047	event		일꾼들이 무사히 파냈다 — 마석 +1	src/sys/events.js:561:53
+sys_events.0048	event		마왕님 곁에 있어 드린다	src/sys/events.js:568:54
+sys_events.0049	event		옥좌로 간다 — 20초 동안 곁에 서 있는다	src/sys/events.js:569:55
+sys_events.0050	event		따뜻한 수프를 드렸다 — 마왕님 기분 +30	src/sys/events.js:574:56
+sys_events.0051	event		그람몬에게 맡겼다 — 마왕님 기분 +10	src/sys/events.js:577:57
+sys_events.0052	event		조용히 내보냈다 — 소문 수첩에서 {0} 지워졌다	src/sys/events.js:582:58
+sys_events.0055	event		주머니를 털었다 — 골드 +{0}, 길드 경계도 반 눈금	src/sys/events.js:588:61
+sys_events.0056	event		거짓 길을 알려 줬다 — 이정표 하나의 신뢰 +1	src/sys/events.js:593:62
+sys_events.0058	event		붙잡아 묶었다 — 포로 1(세뇌실에서 동료로 만든다)	src/sys/events.js:596:64
+sys_events.0059	event		범인은 도망쳤다	src/sys/events.js:602:65
+sys_events.0060	event		{0} 혼냈다 −6 — 다시는 안 한다	src/sys/events.js:607:66
+sys_events.0061	event		웃어넘겼다 +4 — {0} 사흘 뒤 또 할지도 모른다	src/sys/events.js:612:68
+sys_events.0062	event		{0} 요리 당번을 맡겼다 — 요리 숙련 {1}	src/sys/events.js:616:70
+sys_events.0063	event		감정했다 — 낡은 금화 한 꾸러미, 골드 +80	src/sys/events.js:621:72
+sys_events.0064	event		감정했다 — 쓸 만한 옛 보석, 골드 +120	src/sys/events.js:627:73
+sys_events.0065	event		감정했다 — {0}! 가방이 가득 차 철광석 {1}개로 바꿨다	src/sys/events.js:630:74
+sys_events.0066	event		감정했다 — {0}을(를) 얻었다	src/sys/events.js:630:75
+sys_events.0067	event		내버려 뒀다 — 아침에 스스로 나올 것이다	src/sys/events.js:634:76
+sys_events.0069	event		단서 세 곳을 차례로 돈다 — 120초 안에 찾아야 한다	src/sys/events.js:643:78
+sys_events.0070	event		{0} 말렸다	src/sys/events.js:647:79
+sys_events.0071	event		{0} 개량됐다 — 장전이 10% 빨라진다(영구)	src/sys/events.js:652:81
+sys_events.0072	event		둘 다 자리에 없다	src/sys/events.js:658:83
+sys_events.0073	event		{0} 오늘 밤 함께 쉰다 — 친구가 되었다	src/sys/events.js:666:84
+sys_events.0074	event		일을 시켰다	src/sys/events.js:668:87
+sys_events.0075	event		벌써 떠났다	src/sys/events.js:673:88
+sys_events.0076	event		달래지 못했다	src/sys/events.js:677:89
+sys_events.0077	event		{0} 달랬다 — {1}	src/sys/events.js:680:90
+sys_events.0078	event		기분이 풀렸다	src/sys/events.js:680:92
+sys_events.0079	event		돌려보냈다	src/sys/events.js:684:93
+sys_events.0080	event		암상인이 후드를 걷는다	src/sys/events.js:687:94
+sys_events.0083	event		알을 품었다 — {0} 태어났다	src/sys/events.js:701:97
+sys_events.0084	event		알을 팔았다 — 골드 +150	src/sys/events.js:705:99
+sys_events.0085	event		알을 요리했다 — 모두 +6. 마왕님이 「짐은 반대다!」 하고 삐쳤다(기분 −10)	src/sys/events.js:709:100
+sys_events.0086	event		{0} 팔을 다쳤다	src/sys/events.js:717:101
+sys_events.0087	event		{0} 전투 숙련 {1}단계가 되었다	src/sys/events.js:722:103
+sys_events.0088	event		술통에 자물쇠를 달았다 — 당분간 술판은 없다	src/sys/events.js:729:105
+sys_events.0089	event		술판을 눈감아 줬다 — 버섯술 −2통, 모두 +5. 다음 낮 첫 30초는 비틀거린다	src/sys/events.js:734:106
+sys_events.0090	event		내버려 뒀다	src/sys/events.js:738:107
+sys_events.0091	event		마력 맥을 담는다	src/sys/events.js:740:108
+sys_events.0092	event		{0}로 간다 — 15초 동안 서서 담는다	src/sys/events.js:741:109
+sys_events.0093	event		가방을 그냥 두었다	src/sys/events.js:745:110
+sys_events.0094	event		미믹이었다! 가방이 입을 벌려 집사를 물었다 — 3초 기절	src/sys/events.js:751:111
+sys_events.0095	event		가방 속에는 금화 몇 닢뿐이었다 — 골드 +40	src/sys/events.js:763:112
+sys_events.0096	event		{0}! 가방이 가득 차 철광석 {1}개로 바꿨다	src/sys/events.js:766:113
+sys_events.0097	event		가방 속에서 {0} 나왔다	src/sys/events.js:766:114
+sys_events.0098	event		말렸다	src/sys/events.js:771:116
+sys_events.0099	event		{0} 잔해 {1}개를 말끔히 치웠다 — 돌 +{2}, 피로 +20	src/sys/events.js:777:117
+sys_events.0100	event		잔칫상을 차렸다 — 모두 +12	src/sys/events.js:784:119
+sys_events.0101	event		소박한 잔치를 열었다 — 모두 +12	src/sys/events.js:788:120
+sys_events.0102	event		훈시를 했다 — 모두 다음 낮 기력 15에서 시작	src/sys/events.js:794:121
+sys_events.0103	event		모두 푹 재웠다 — 피로가 모두 풀렸다	src/sys/events.js:800:122
+sys_events.0104	event		둘 다 씩씩대며 갈라섰다 −6. {0} 팔을 다쳤다	src/sys/events.js:816:123
+sys_events.0105	event		둘 다 씩씩대며 갈라섰다 −6	src/sys/events.js:819:125
+sys_events.0106	event		이미 샀다	src/sys/events.js:864:126
+sys_events.0107	event		골드가 모자란다	src/sys/events.js:867:127
+sys_events.0108	event		가방이 가득 찼다	src/sys/events.js:870:128
+sys_events.0109	event		{0}을(를) 샀다	src/sys/events.js:885:129
+sys_events.0110	event		(가방이 가득 차 철광석으로 바뀌었다)	src/sys/events.js:885:130
+sys_events.0111	event		{0}개를 샀다	src/sys/events.js:888:131
+sys_events.0118	event		팔 것이 없다	src/sys/events.js:908:143
+sys_events.0119	event		{0} 한 개를 {1}G에 팔았다	src/sys/events.js:918:144
+sys_events.0120	event		{0}의 싸움을 말렸다 — 사이가 +10	src/sys/events.js:936:145
+sys_events.0121	event		병든 포기를 솎아 냈다 — 오늘 수확 −30%	src/sys/events.js:942:147
+sys_events.0122	event		손이 모자랐다 — 병이 번졌다. 사흘 동안 수확 −50%	src/sys/events.js:945:148
+sys_events.0123	event		굴을 무사히 팠다 — 철광석 +10, 마석 +1	src/sys/events.js:951:149
+sys_events.0124	event		굴이 반쯤 메워졌지만 마석 하나는 건졌다 — 마석 +1	src/sys/events.js:954:150
+sys_events.0125	event		마왕님이 곁에서 잠드셨다 — 기분 +20	src/sys/events.js:959:151
+sys_events.0126	event		마왕님은 혼자 훌쩍이다 잠드셨다	src/sys/events.js:961:152
+sys_events.0127	event		마왕님을 찾았다! 「흥, 들켰도다.」 — 기분 +15, 숨겨 둔 골드 +{0}	src/sys/events.js:968:153
+sys_events.0128	event		끝내 못 찾았다 — 마왕님은 아침에 스스로 나올 것이다	src/sys/events.js:970:154
+sys_events.0129	event		마력 맥을 담았다 — 마력 +{0}	src/sys/events.js:975:155
+sys_events.0130	event		마력 맥이 닫혀 버렸다	src/sys/events.js:977:156
+sys_events.0131	event		해냈다	src/sys/events.js:989:157
+sys_events.0132	event		못 했다	src/sys/events.js:989:158
+sys_events.0134	event		도적이 상자를 털고 달아났다 — 골드 −{0}	src/sys/events.js:1104:161
+sys_events.0135	event		도적을 모두 쫓아냈다 — 전리품 +1	src/sys/events.js:1107:162
+sys_events.0136	event		막았다	src/sys/events.js:1109:163
+sys_events.0137	event		놓쳤다	src/sys/events.js:1109:164;src/sys/events.js:1227:165
+sys_events.0138	event		자는 사이 도적이 상자를 털었다 — 골드 −{0}	src/sys/events.js:1227:166;src/sys/events.js:1228:168
+sys_events.0139	event		도적은 빈손으로 돌아갔다	src/sys/events.js:1227:167
+sys_events.0140	event		도적이 다녀갔지만 털린 것은 없다	src/sys/events.js:1228:169
+sys_events.0141	event		{0} 하루 일을 마치고 길을 떠났다	src/sys/events.js:1277:170

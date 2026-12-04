@@ -1,0 +1,205 @@
+{
+  "_설명": "PM 작업 상태의 정본. 상태는 미통과 → 진행 → PM확인 → 통과. 통과는 「기준」을 만족하는 증거(파일·커밋·사용자 말)를 evidence에 적을 때만. PM확인 = PM 검수와 독립 QA는 끝났고 사용자 확인을 기다림. 한 번에 진행 3개 이하.",
+  "updated": "2026-11-24",
+  "milestone": "M0 핵심 재미 판 — 관문 = 사용자 「재밌다」. M1은 나란히, M0 침해 금지(Y-343)",
+  "items": [
+    {
+      "id": "m1-loop",
+      "status": "미통과",
+      "title": "새 M1 「고리 한 바퀴가 당긴다」(Y-371)",
+      "next": "사용자 플레이 판정 대기(cf4fc5ee 링크). 진행: 묶음 R(남은 것)·S(하루 끝 잔당 흐름 Y-376)·변수 설계(Y-375). 관문 = 승급 뒤에도 계속하고 싶다"
+    },
+    {
+      "id": "m0-gate",
+      "what": "M0 관문: 사용자가 「재밌다」 판정",
+      "criteria": "사용자 말",
+      "status": "미통과",
+      "evidence": null,
+      "next": "새 M1 「고리 한 바퀴」 판 cf4fc5ee 링크 줌(11-26 03시, 4461 ?play2=1, verify 694) → 사용자 플레이·「승급 뒤에도 계속하고 싶나」 판정 대기(Y-371 ③: 판정 = 1장 + 2장 첫 며칠)"
+    },
+    {
+      "id": "playtest2-A",
+      "what": "플레이2 묶음 A 불쾌함(함정 원클릭·집사 벽파기 끔·벽 설치 보임·등짐 가득·마왕 자율 돌격/깃발)",
+      "criteria": "PM 화면 확인 + 독립 QA + 사용자 지적 없음",
+      "status": "보관",
+      "evidence": "plan/PLAYTEST2_2026-11-23.md, Y-349; 시뮬 05542820(자율 돌격·깃발·집사 파기 0칸); 화면 70244bc9(PM 비교판 확인 C:/ArcaneScratch/playtest2a-1123/board_A.png, 함정 10개 클릭 18→12); 독립 QA 통과 C:/ArcaneScratch/tutor-qa-1123/pt2/QA_REPORT_pt2.md(치명·높음 0); QA 낮음 고침 2e8aec37(깃발 둘레·대사 중 돌격 예약, PM 판 확인 C:/ArcaneScratch/playtest2a-1123/board_qa_pt2.png)",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "playtest2-B",
+      "what": "플레이2 묶음 B 연구(자동 이동·인원 비례·대기열)·밭 옮기기/부수기/넣기",
+      "criteria": "PM 화면 확인 + 독립 QA + 사용자 지적 없음",
+      "status": "보관",
+      "evidence": "995ccb96(스위치 pt2b), 비교판 C:/ArcaneScratch/pt2b-1123/board/, 영상 C:/ArcaneScratch/pt2b-1123/vid/pt2b_research_field.mp4 — PM 판 확인; 52c8d2ab 길에 닿은 곳에만 놓기(PM 판 확인 C:/ArcaneScratch/pt2b-1123/rock/board_rock.png), 촬영 도구 cfg 겹침 고침; 독립 QA 통과 C:/ArcaneScratch/tutor-qa-1123/pt2/QA_REPORT_pt2.md(치명·높음 0); QA 고침 92265097(PM 판 확인 C:/ArcaneScratch/pt2b-1123/qa3/board_1_stored.png)",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "playtest2-C",
+      "what": "플레이2 묶음 C 경제·난이도(파기·재장전·템포·식량 쓸 곳·몬스터 소환·목표 한 줄)",
+      "criteria": "경제 표 + 봇 3종에서 「너무 쉬움·늘 MAX·할 것 없음」 아님 → 사람 플레이 1번 → 사용자",
+      "status": "보관",
+      "evidence": "e8bdfbae(스위치 econ), 표 docs/design/ECON2_TABLE_2026-11-23.md(게임 worktree), verify C:/ArcaneScratch/m0-overnight/e8bdfbae-20261123-175302-945 — 작물 가득 68%→0%, 진 날 여전히 0; 화면 8ebf8c3e(econ 스위치·heroCost·1일째 소환 탭, PM 판 확인 C:/ArcaneScratch/playtest2a-1123/board_econ.png); 「몬스터 소환」 단추 2e8aec37; 몬스터 소환 목록 단추·모자람 안내·첫 소환 TS 1630ab4d(PM 판 확인 C:/ArcaneScratch/playtest2a-1123/board_summon.png); 난이도 표 e7a04bd2(DIFFICULTY_SWEEP_2026-11-23.md, 거친 486판·좁힌 399판); Y-353 ea8abc43(lazy 6~7일째 하루 짐·good 버팀·몰빵 4종 0, C:/ArcaneScratch/difficulty-sweep/stage1y353-20261123-204754); PM 플레이 리뷰 11건 고침 dc473e41(C:/ArcaneScratch/tutor-1123/board_pmplay.png, ch0_play2fix.mp4); 11-24 묶음 1~13 → 56fbac5d 합침, 전수 재점검 qa-1124c 56/66 + 마무리 묶음, PM 직접 플레이 C:/ArcaneScratch/pm-play-1124/final/",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "ko-text",
+      "what": "화면 한국어 전체 정비(Y-351)",
+      "criteria": "검토 2종 → PM 판정 정본표 → 적용 → verify-pack 글 검사 통과 → 사용자 지적 없음",
+      "status": "보관",
+      "evidence": "C:/ArcaneScratch/text-audit-1123/strings.tsv(1,330개), BRIEF.md; 검토 Gemini 163줄·Astra 350줄(겹침 126), PM 정본표 docs/text/GLOSSARY_M0_2026-11-23.md + glossary_m0.json; 적용 ebf0ba42(369곳, 글 검사 verify-pack 줄, PM 판 확인 C:/ArcaneScratch/text-apply-1123/board_ko.png); 결산 다듬기 abad8374(결산+마력 문구+verify 동시 2)(PM 판 확인 C:/ArcaneScratch/text-apply-1123/board_summary2.png), 외래어 되돌림 e9d2cfde; 한꺼번 되돌림 888126f8",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "m0-firstplay-9",
+      "what": "사용자 첫 플레이 지적 10건 중 9건 고침(FIX_LIST M0 절)",
+      "criteria": "사용자가 다시 해 보고 지적 없음",
+      "status": "보관",
+      "evidence": "11ddeb6a·990ba115·054add06",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "walk-c5b",
+      "what": "집사 걷기 C5b 게임에 넣기(Y-345)",
+      "criteria": "독립 감사 통과 + 사용자가 게임에서 보고 지적 없음",
+      "status": "보관",
+      "evidence": "6e65a155·89f0dbb8, 독립 재감사 C:/ArcaneScratch/walk-audit-1123/r2/, 출발 판 C:/ArcaneScratch/walk-rig-1123/turn6/board_start.png, 보고 페이지 ①",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "light-na",
+      "what": "빛 (나) 3단 계단 묶음 1(Y-346)",
+      "criteria": "사용자가 보고 지적 없음",
+      "status": "보관",
+      "evidence": "595bcd60, C:/ArcaneScratch/art-m1b/595bcd60-20261123-1340/",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "tutor-sim",
+      "what": "튜토리얼 시뮬(day1guard·0장 판·releaseGroup·넘김)",
+      "criteria": "시험·결정성 통과, M0 지문 불변, 봇 6분 안·연쇄 2번 이상",
+      "status": "통과",
+      "evidence": "0f446a59, C:/ArcaneScratch/m0-overnight/0f446a59+dirty-20261123-133943-074",
+      "next": null
+    },
+    {
+      "id": "tutor-screen",
+      "what": "튜토리얼 화면(1장 안내·0장 「첫 침입」, Y-347·Y-348)",
+      "criteria": "설계서 품질 관문 5개 + 독립 QA 치명·높음 0 + 사용자 짜증 없음",
+      "status": "보관",
+      "evidence": "d44a9e72, 독립 재QA 통과 C:/ArcaneScratch/tutor-qa-1123/re/QA_REPORT_re.md(치명·높음 0), 영상 보고 페이지 ①; 후속 33c61f55(T12·Z7·Zc2·A1/A2 등, PM 판 확인 C:/ArcaneScratch/tutor-1123/board_reqa.png); T12 자리 1dc5ff96(PM 판 확인 C:/ArcaneScratch/tutor-1123/board_t12.png)",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "m1a",
+      "what": "M1-a 기지 켜기 — 밭 자동화·화덕은 이미 기본 판(config.mjs:274 ECON_FEATURES ⊃ M1A_FEATURES). 남은 범위(척추 4.3): 빈 일터 자동 채우기(M0 마무리 C로 당김)·운반 몸짓·바위 속 고리 밀도",
+      "criteria": "사용자 판정",
+      "status": "보관",
+      "evidence": "22565dea",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "design-docs",
+      "what": "설계 정비 3종(9장 뼈대·C→B 이관·ENDLESS 개정)",
+      "criteria": "사용자 확인",
+      "status": "보관",
+      "evidence": "24f6fd40",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "ego-upgrade",
+      "what": "ego lite 업데이트",
+      "criteria": "사용자 승인",
+      "status": "미통과",
+      "evidence": null,
+      "next": "사용자 승인 대기"
+    },
+    {
+      "id": "api-credit",
+      "what": "클로드3 API 크레딧 $200 11-25까지 소진(K-105)",
+      "criteria": "11-25까지 콘솔 사용량 $200 근접, 결과를 PM이 판정해 쓸모 있게 반영",
+      "status": "보관",
+      "evidence": "11-22 배치 4번 약 $33(C:/ArcaneScratch/claude3-api/out), 11-23 밤 Opus 코드 검토 배치 지시(리깅 레인); 11-23 밤: 키 파일 사라짐(1회용 비밀값 파일) → 배치 못 보냄. 준비 완료 C:/ArcaneScratch/claude3-api/make-codereview-batch.mjs(Opus 12묶음, 어림 최대 $25), READY.md; 11-23 밤 새 키 받아 사용자 환경변수 CLAUDE3_API_KEY에 영구 저장(값 출력 안 함). 새 키는 sk-ant-usr(워크스페이스 미지정) → anthropic-workspace-id 헤더 필요; Default 워크스페이스 키로 교체·환경변수 저장(200 확인), Opus 코드 검토 배치 msgbatch_015N4TpDXARYh4dohV7ffR1J 보냄(12요청, 요청당 입력 약 91만 토큰·캐시); 결과 받음 C:/ArcaneScratch/claude3-api/out/codereview-1123 (12묶음, 어림 $7.65 — 캐시로 쌈). PM 판정: 높음 2(res.dish NaN 다시 하기 — dayflow.mjs:186·stove.mjs:40 / 안내 끈 판 단추 잠김 — reveal.mjs:106·tutor/index.mjs:296), 중간 다수; 11-23 밤 구현 세션 48c7a854(고침 34, 시험 351); 11-24 14시 크레딧 소진(Credit balance is too low) — 구현 7회·QA·시뮬·코드검토 배치",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "trap-share",
+      "what": "함정 몫 — Y-182(함정이 대부분)와 Y-353(엑스트라 지나감) 부딪침",
+      "criteria": "사용자 결정",
+      "status": "보관",
+      "evidence": "docs/plan/TRAP_SHARE_2026-11-24.md, sim-1124 REPORT; 사용자 11-24 안 A 고름 → Y-354(피해량 딜미터로 잼, 쿨타임 감안); 구현 세션 4 fa6f2415(안 A·딜미터·하루 보고 카드 6장+상세·효율 표) — 함정 피해량 몫 1~3일 c62·g83·l69%, 기준 통과. PM 판정: 끈끈이·미는 판 0 표시, 집사가 31~44%로 몬스터 0% → 구현 세션 5 impl-1124d; Y-354~357 들어감, PM 플레이 1일째 함정 피해량 72%",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "boss-fun",
+      "what": "1장 보스(첫 승급전 신참 3인조)가 재밌고 뭘 할지 보이게 — 사용자 11-24 「이전 판 보스도 너무 재미없었다, 뭘 어떻게 해야 할지 모르겠더라」",
+      "criteria": "조사(진단+벤치마킹+안 3개) → 사용자가 안 고름(Y-278 바꿀지 포함) → 구현 → 사람 플레이 → 사용자",
+      "status": "보관",
+      "evidence": "C:/ArcaneScratch/research-1124/BOSS_RESEARCH.md(진단 3가설·벤치마킹·안 A/B/C); 사용자 11-24 안 A 고름 → Y-360; 4beb5d87·ea1dff74(3인조 세기 = 그날 정예×배율) 사용자 판 합침, PM 보스 날 직접 플레이 C:/ArcaneScratch/pm-play-1124/boss/, 보고 페이지 v11",
+      "next": "11-26 원칙 점검 A9: 새 M1 판(cf4fc5ee~)으로 묶임 → m1-loop 항목에서 사용자 플레이로 판정"
+    },
+    {
+      "id": "storage-late",
+      "what": "후반 창고 상한 — 12일째 창고 600 가득, 바닥 골드 8,000+ (넓어진 판에서 창고 키우기)",
+      "criteria": "설계 → 사람 플레이",
+      "status": "PM확인",
+      "evidence": "4646355e storegrow(승급 뒤 창고 600→1,350/개), seg-1124 REPORT, PM 플레이 C:/ArcaneScratch/pm-play-1124/after/PM_NOTES.md",
+      "next": "사용자 — 다만 쓸 곳이 얇아 2,700도 낮에 가득(기획 질문)"
+    },
+    {
+      "id": "segments",
+      "what": "구간 모듈화(Y-361) — 6구간 값 파일·dev 바로 가기·verify-pack --seg",
+      "criteria": "동작 그대로(지문 11판)·verify 전체·PM 화면 확인",
+      "status": "통과",
+      "evidence": "4cc467b6·48878e95, C:/ArcaneScratch/claude3-api/seg-1124/REPORT.md, verify m0-overnight/4646355e-20261124-211314-207, 사용자 판 합침",
+      "next": null
+    },
+    {
+      "id": "late-sinks",
+      "what": "경제·기지·건물 다시(Y-362) — 건물 종류 확장·가격 곡선·식량 상한 분리·골드로 몬스터도",
+      "criteria": "사용자 기획 결정(Y-362~Y-364) + 스위치 끈 판 지문 그대로 + PM 플레이",
+      "status": "PM확인",
+      "evidence": "C:/ArcaneScratch/pm-play-1124/after/03_report.png; 조사 C:/ArcaneScratch/research-1125/SINKS_RESEARCH.md(천장형 쓸 곳·매일 사슬 없음·안 1~3); 안 1 구현은 사용자 지적으로 취소·되돌림(패치 C:/ArcaneScratch/claude3-api/impl-1125a/); 설계안 V3 C:/ArcaneScratch/design-1125/ECON_BASE_V3.md(건물 18종·곡선·곡물 창고·훈련장) — 사용자 「외부 레퍼런스부터」; 레퍼런스 16개 해부 docs/research/ECON_REFS_2026-11-25.md; V4 docs/design/ECON_BASE_V4_2026-11-25.md(광산 탐사·올가미 포획·잡화상·자원 표·작물 상한 = 끼니 며칠치); 구현 econ4 스위치(api/impl-1124 → 사용자 판 m0/overnight-impl 9c2a46e5에 합침, 기본 꺼짐) 묶음 4개·셈표 C:/ArcaneScratch/claude3-api/impl-1125b/ECON_TABLE.md; PM 플레이 C:/ArcaneScratch/pm-play-1125/econ4/02_report.png(몬스터 성장 카드·Lv UP 정상); PM 14일째 넓어진 판 플레이 C:/ArcaneScratch/pm-play-1125/econ4-after/02_report.png(피해 함정 74·집사 21·몬스터 4%, 골드 +2,123/일 → 2,336/2,700, 식량 8 대 내일 115, 할 일 골드 제안이 「가시 233개」뿐)",
+      "next": "09:00 보고 큰 질문: econ4 기본 켜기·승급 전 창고 상한·포획선. 관찰: 넓어진 판 식량 늘 모자람(밭 수=플레이어 몫인지 사람 플레이로)·할 일 골드 제안이 가시뿐(훈련장·강화 안 고름 — 안 1 「쓸 곳 보이게」는 사용자가 물린 것이라 PM이 다시 넣지 않음, 보고에 적기)"
+    },
+    {
+      "id": "playtest3",
+      "what": "사용자 플레이 3(11-25) 9건 + 독립 감사 Astra 8건 = FIX_LIST M0b 17건",
+      "criteria": "FIX_LIST M0b 8건 고침 + PM 플레이 + 독립 QA",
+      "status": "미통과",
+      "evidence": "C:/ArcaneScratch/m0-overnight/playlogs/m0-play-20261125-084827-seed12846.json; docs/FIX_LIST.md M0b; 감사 C:/ArcaneScratch/qa-1125-astra/REPORT.md(치명 0·높음 1·중간 5·낮음 2)",
+      "next": "사용자 「일단 정리만」 → 고침 묶음 계획 제시·지시 대기. 관문 규칙 변경(맛 5칸 표) 제안 답 대기"
+    },
+    {
+      "id": "m0-finish",
+      "what": "M0 마무리 묶음 A~F(Y-365, plan/M0_FINISH_PLAN_2026-11-25.md) — V4 기본 켬·조작 불쾌함·모으기→키우기·가격 템포 V5·계속할 이유·마감",
+      "criteria": "묶음마다 PM 재현 판정 + 끝에 전체 verify·PM 완주·독립 감사 치명·높음 0·지적 전부 한 표",
+      "status": "PM확인",
+      "evidence": "docs/plan/M0_FINISH_PLAN_2026-11-25.md; A 1abfa34c·B c9f4ab45(전체 verify 통과 c9f4ab45-20261125-104824-923, 보고 C:/ArcaneScratch/claude3-api/m0-finish-AB/REPORT.md) — PM 캡처 판정 B4·B2 확인; C 0f30b98e·C덧붙임 02594526 커밋됨; C 0f30b98e·02594526, D abc5b7cb, E 4a78b293, 고침 ce130e19 — 전체 verify 4a78b293-20261125-114153-116 통과(시험 569), 보고 C:/ArcaneScratch/claude3-api/m0-finish-CDE/REPORT.md, PM 캡처 E-01·D-01 확인. 승급전 건 날 11일째·승급 12일째(good 봇); 덧붙임 1(일터 자동 채우기·천장 단계 함수·연구 사슬 장 안·함정 보상 틀) 32b8c4fc 전체 verify 통과(시험 576), PM 캡처 C-06 확인(박쥐가 광산 자동). 훈련장 자동은 PM 판정으로 뺌; F 32767cb3 전체 verify 통과(시험 588·화면 모듈 168 불러오기 점검 새로), PM 캡처 F2·F4 확인; 사용자 판 합침 4b647ea8. PM 플레이 C:/ArcaneScratch/pm-play-1125/gate/(키우기 하루·승급전·넓어진 판): 승급전 날 3인조 못 잡으면 결산이 「버팀」만(승급 안 됨이 안 보임)·자동 끔 뒤 손 놓은 날 수입 0·넓어진 판 식량 12 대 112; 독립 감사 2 C:/ArcaneScratch/qa-1125-astra2/REPORT.md — M0b 해결 17·부분 4, 새 6(높음 2); G 5c0bffe7 합침(전체 verify 통과 시험 595), PM 캡처 G1·G2 확인. 지적 전부 한 표 = 보고 페이지 v13 https://claude.ai/artifact/DTEsVScNphvgt22p4Afy9u (예전 AnxXCX 링크는 계정 바뀌어 사라짐)",
+      "next": "사용자 플레이 → 관문 표(막기·모으기·키우기·보기·지키기·다음이 궁금한가)"
+    },
+    {
+      "id": "price-v5",
+      "what": "가격·템포 V5 — 연구·함정 사기·n개째 할증·강화 단계·연구 시간 사슬(「너무 싸고 쉬워서 목표가 없다」)",
+      "criteria": "사용자 질문 2(Y-290 다듬기·Y-288 새 함정 기본 Lv 값) 답 + 구현 뒤 사람 판에서 손 놓은 날 없어짐",
+      "status": "PM확인",
+      "evidence": "docs/design/PRICE_TEMPO_V5_2026-11-25.md; 근거 C:/ArcaneScratch/design-1125/v5work/(기록 재생: 함정 기본 Lv 연구 720골드로 71개 전부 Lv3 = 개별 강화 약 5,000의 대체, 8일째부터 손 놓음, 수입의 38%만 씀)",
+      "next": "사용자 답 → M0 마무리 묶음 D로 구현(econ4/price.mjs·grow·after 구간 파일)"
+    },
+    {
+      "id": "spine",
+      "what": "진행 척추(1~9장 열리는 것)·계속할 이유 3겹·M1~M6 다시 잇기",
+      "criteria": "사용자 큰 결정 4개 답 + V5 칸 채움 + ROADMAP 반영",
+      "status": "PM확인",
+      "evidence": "docs/design/PROGRESSION_SPINE_2026-11-25.md(2판: V5 칸·어긋남 11줄 2.4절·M1-a 범위 4.3절)",
+      "next": "Y-366으로 결정 끝. 2장 뒤 숫자(마력 문턱·Lv6 위 배율·방 값)는 M2에서 하루 수입 재고 채움"
+    },
+    {
+      "id": "combat-depth",
+      "what": "전투 깊이 V2 — 「함정 깔아서 팍팍 잡으면 끝」 넘어서(Y-368): 무리 박자·직업 약점 하나·몬스터 막이(벽 함정 재사격)·다음 무리 예고, 로드맵 M1-c 「막는 맛 깊이」",
+      "criteria": "사용자 큰 질문 3 답 + 로드맵 반영",
+      "status": "PM확인",
+      "evidence": "docs/design/COMBAT_DEPTH_V2_2026-11-25.md(레퍼런스 8종 해부·기록 1~4일째 진단: 재장전 한 번도 안 걸림·맞는 수 97.5%가 1명·가시 줄 피해 = 전사 체력 3.8배)",
+      "next": "사용자 질문 3(전사 가시 반감·몰빵=함정 축 전체·다음 무리 예고) → M1-c 묶음으로 로드맵"
+    }
+  ]
+}

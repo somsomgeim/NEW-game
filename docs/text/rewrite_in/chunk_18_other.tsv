@@ -1,0 +1,203 @@
+key	kind	speaker	text	ids
+mod_resident_pages.0297	other		부탁드려요, 집사님.	src/mod/resident_pages.js:850:381
+mod_resident_pages.0313	other		가출 예고 — {0}일 안에 달래지 못하면 짐을 싸서 나간다	src/mod/resident_pages.js:885:398
+mod_resident_pages.0314	other		태업 중 — 기분이 20을 넘기면 다시 일한다	src/mod/resident_pages.js:887:399
+mod_resident_pages.0320	other		보너스를 준다	src/mod/resident_pages.js:898:407
+mod_resident_pages.0324	other		요리 한 접시를 먹인다	src/mod/resident_pages.js:899:411
+mod_resident_pages.0326	other		밤 일을 쉰다 · 기분 +12	src/mod/resident_pages.js:900:415
+mod_resident_pages.0327	other		쓰다듬는다	src/mod/resident_pages.js:901:416
+mod_resident_pages.0336	other		결과는 「생각」으로 남아 며칠 동안 기분에 듣는다	src/mod/resident_pages.js:915:426
+mod_resident_pages.0338	other		별일 없다	src/mod/resident_pages.js:936:434
+mod_resident_pages.0367	other		고용한 몬스터는 매일 월급을 받는다 · 성격 특성은 데려온 뒤에 드러난다	src/mod/resident_pages.js:976:463
+mod_resident_pages.0382	other		포로가 없다. 세뇌실 바닥 위에서 쓰러뜨리면 잡힌다.	src/mod/resident_pages.js:1002:475;src/ui/screens.js:330:226
+mod_resident_ui.0015	other		보너스를 줬다	src/mod/resident_ui.js:517:15
+mod_resident_ui.0016	other		요리를 먹였다	src/mod/resident_ui.js:517:16
+mod_resident_ui.0017	other		오늘 밤 휴가를 줬다	src/mod/resident_ui.js:517:17
+mod_resident_ui.0018	other		요구를 들어줬다	src/mod/resident_ui.js:517:18
+mod_resident_ui.0019	other		요구를 거절했다	src/mod/resident_ui.js:517:19
+mod_resident_ui.0020	other		쓰다듬어 줬다	src/mod/resident_ui.js:517:20
+mod_resident_ui.0022	other		들어줬다	src/mod/resident_ui.js:536:22
+mod_resident_ui.0026	other		{0} 가출하려 한다	src/mod/resident_ui.js:707:28
+mod_resident_ui.0027	other		{0}일 안에 달래지 못하면 짐을 싸서 나간다. 면담으로 달래자.	src/mod/resident_ui.js:708:30
+mod_route.0002	other		 (바뀐다)	src/mod/route.js:213:2
+mod_route.0010	other		낙석 — {0}일째에 무너진다	src/mod/route.js:437:11
+mod_route.0032	other		횃불을 껐다	src/mod/route.js:601:35
+mod_route.0033	other		횃불을 켰다	src/mod/route.js:601:36
+mod_saves.0010	other		저장 공간이 모자란다 — 안 쓰는 칸을 지우거나 파일로 내보낸 뒤 지워 보자	src/mod/saves.js:122:15
+mod_saves.0011	other		저장하지 못했다	src/mod/saves.js:122:16
+mod_saves.0018	other		비어 있는 칸이다	src/mod/saves.js:299:24
+mod_saves.0019	other		읽을 수 없는 칸이다	src/mod/saves.js:299:25;src/mod/saves_ui.js:58:13;src/mod/saves_ui.js:73:28
+mod_saves.0021	other		빈 수동 칸이 없다 — 칸을 지운 뒤 다시 가져오자	src/mod/saves.js:358:27
+mod_saves_ui.0012	other		여기에 저장할 수 있다	src/mod/saves_ui.js:55:10
+mod_saves_ui.0013	other		저장된 것이 없다	src/mod/saves_ui.js:55:11;src/mod/saves_ui.js:73:27
+mod_saves_ui.0014	other		{0}\n {1}이 칸만 못 쓴다. 다른 칸은 멀쩡하다. {2}	src/mod/saves_ui.js:58:12
+mod_saves_ui.0015	other		다음 자동 저장이 이 칸을 덮어쓴다.	src/mod/saves_ui.js:59:14
+mod_saves_ui.0016	other		삭제하면 비운다.	src/mod/saves_ui.js:59:15
+mod_saves_ui.0017	other		자동 저장 칸에는 직접 저장하지 않는다 — 번호 칸이나 빠른 저장을 쓰자	src/mod/saves_ui.js:65:16
+mod_saves_ui.0018	other		{0} 덮어쓴다.\n지금 들어 있는 {1}은 사라진다.	src/mod/saves_ui.js:66:17
+mod_saves_ui.0023	other		덮어쓴다	src/mod/saves_ui.js:68:23
+mod_saves_ui.0028	other		{0} 불러온다.\n지금 하던 판에서 저장하지 않은 진행은 사라진다.	src/mod/saves_ui.js:74:29
+mod_saves_ui.0030	other		불러온다	src/mod/saves_ui.js:74:32;src/mod/saves_ui.js:221:68
+mod_saves_ui.0039	other		{0} 지운다.\n되돌릴 수 없다.	src/mod/saves_ui.js:80:39
+mod_saves_ui.0041	other		지운다	src/mod/saves_ui.js:80:42
+mod_saves_ui.0045	other		자동 저장은 밤 시작 · 아침 · 정산 뒤에 3칸을 돌려 쓴다. F5 빠른 저장 · F9 빠른 불러오기.	src/mod/saves_ui.js:105:47
+mod_saves_ui.0063	other		빠른 저장을 불러온다.\n지금 하던 판에서 저장하지 않은 진행은 사라진다.	src/mod/saves_ui.js:221:67
+mod_settings.0027	other		음소거|켜면 모든 소리를 끈다. 음량 값은 그대로 둔다.	src/mod/settings.js:134:33
+mod_settings.0029	other		창이 가려지면|다른 창을 보거나 탭을 옮기면 소리를 낮춘다.	src/mod/settings.js:134:35
+mod_settings.0031	other		버튼 올림 소리|마우스를 버튼에 올리면 작은 소리를 낸다.	src/mod/settings.js:134:37
+mod_settings.0038	other		글자 크기|열리는 창과 알림 글을 키운다. 화면에 안 들어가는 큰 창은 들어갈 만큼만 커진다.	src/mod/settings.js:140:43
+mod_settings.0041	other		화면 흔들림|맞거나 부서질 때의 흔들림 세기. 0이면 흔들리지 않는다.	src/mod/settings.js:141:46
+mod_settings.0043	other		번쩍임 줄이기|맞을 때 하얗게 번쩍이는 것과 경보 테두리의 깜빡임을 줄인다.	src/mod/settings.js:141:48
+mod_settings.0052	other		길 표시 빈도|낮에 모험가들이 가려는 길을 저절로 보여 주는 간격. 「끔」이어도 V 키로는 볼 수 있다.	src/mod/settings.js:143:59
+mod_settings.0055	other		낮 기본 배속|낮이 시작될 때의 빠르기. 낮에는 배속 키로 바꾼다.	src/mod/settings.js:147:62
+mod_settings.0057	other		자동 저장|밤 시작·아침·정산 뒤에 자동 칸 3개를 돌려 쓴다. 끄면 직접 저장해야 한다.	src/mod/settings.js:147:64
+mod_settings.0098	other		정말 지울까요?	src/mod/settings.js:276:109
+mod_settings.0099	other		저장 칸을 전부 비운다.\n이 선택은 되돌릴 수 없다.	src/mod/settings.js:276:110
+mod_settings.0100	other		전부 지운다	src/mod/settings.js:276:111
+mod_shell.0007	other		{0}소녀가 되어 버린 마왕님을 지키며,{1}집사 라카즈엘이 던전을 다시 일으킨다.{2}v{3}	src/mod/shell.js:92:9;src/ui/screens.js:58:17
+mod_shell.0016	other		타이틀로 돌아간다.\n저장하지 않은 진행은 사라진다.\n(밤 시작·아침·정산 뒤의 자동 저장은 남아 있다.)	src/mod/shell.js:122:21
+mod_shell.0017	other		돌아간다	src/mod/shell.js:122:22;src/ui/screens.js:143:69
+mod_shell.0029	other		키는 설정 → 조작에서 바꿀 수 있다.	src/mod/shell.js:166:43
+mod_tension.0041	other		모자라다	src/mod/tension.js:238:40
+mod_tension.0053	other		문이 열린다! {0}초	src/mod/tension.js:392:59
+mod_tension.0055	other		{0}모든 무리가 쫓는다 — 납치범을 쓰러뜨리거나 흔들어라{1}	src/mod/tension.js:393:61
+mod_tension.0057	other		옥좌 방 침입!{0}마왕님이 위험하다{1}	src/mod/tension.js:396:63
+mod_tension.0059	other		— {0} 떼쓰기로 밀쳐 내라	src/mod/tension.js:396:65
+mod_tension.0060	other		 — 몬스터를 모아 막아라	src/mod/tension.js:396:66
+mod_tension.0064	other		일찍 불렀다	src/mod/tension.js:406:70
+mod_tension.0067	other		적 {0}명이 옥좌 방에 들어왔다	src/mod/tension.js:419:73
+mod_tension.0068	other		마왕님이 납치된다	src/mod/tension.js:424:74
+mod_tension.0069	other		납치범을 쓰러뜨리거나 흔들어라	src/mod/tension.js:424:75
+mod_tension.0071	other		척후가 돌아오지 않자 본대가 증원을 불렀다	src/mod/tension.js:428:77
+mod_tension.0073	other		본대가 {0}명을 더 보냈다	src/mod/tension.js:429:79
+mod_tension.0075	other		{0}명이 나가떨어졌다{1}	src/mod/tension.js:433:81
+mod_tension.0076	other		· 금화 {0}G를 되찾았다	src/mod/tension.js:433:82
+mod_tension.0081	other		{0}초 동안 탄이 쏟아진다	src/mod/tension.js:452:87
+mod_tension_pages.0002	other		정예가 한 명 더 낀다	src/mod/tension_pages.js:28:4
+mod_tension_pages.0003	other		토벌대가 올 수 있다	src/mod/tension_pages.js:29:5
+mod_tension_pages.0004	other		경계도가 등급을 {0}칸 밀어 올렸다	src/mod/tension_pages.js:30:6
+mod_tension_pages.0006	other		한 칸 올렸다	src/mod/tension_pages.js:31:8
+mod_tension_pages.0007	other		한 칸 내렸다	src/mod/tension_pages.js:31:9
+mod_tension_pages.0013	other		첫 평가는 오늘 낮이 끝나면 나온다.	src/mod/tension_pages.js:35:11
+mod_tension_pages.0020	other		{0} 뒤쪽 무리에 섭니다. {1} 예고 줄이 뜨면 몬스터를 비켜 세우십시오.	src/mod/tension_pages.js:119:21
+mod_tension_pages.0021	other		마왕님의 기분이 낮습니다. 길이 길수록 더 떨어지니, 옥좌 앞을 두텁게 하십시오.	src/mod/tension_pages.js:122:23
+mod_tension_pages.0022	other		위험 등급이 {0}입니다. 적이 많고 수확도 큽니다. 마력 폭주({1})를 연쇄에 맞춰 터뜨리십시오.	src/mod/tension_pages.js:126:24
+mod_tension_pages.0028	other		의뢰서를 붙이지 않았다. 엑스트라만 온다.	src/mod/tension_pages.js:149:30;src/ui/screens.js:567:339
+mod_tension_pages.0029	other		토벌대가 온다.{0} 전사·성직자 위주의 강한 파티다. 막으면 경계도가 한 칸 내려간다.	src/mod/tension_pages.js:152:31;src/ui/screens.js:570:340
+mod_tension_pages.0030	other		돌발 — 길드에 들키지 않은 무리가 낮 끝에 끼어든다.	src/mod/tension_pages.js:155:32;src/ui/screens.js:573:341
+mod_tension_pages.0034	other		모험가 Lv{0} 안팎 · {1}명 · {2}번에 나눠 온다	src/mod/tension_pages.js:169:36
+mod_tension_pages.0045	other		아직 평가가 없다.	src/mod/tension_pages.js:191:46
+mod_tension_pages.0050	other		마왕님의 기분이 {0} 떨어졌다.	src/mod/tension_pages.js:232:51
+mod_tension_pages.0053	other		{0}에게 마왕님을 빼앗겼다	src/mod/tension_pages.js:250:54
+mod_tension_pages.0054	other		{0}번째 무리 · 이 무리가 옥좌까지 닿는 동안 막지 못했다	src/mod/tension_pages.js:250:55
+mod_tension_pages.0056	other		곁에서 {0}를 길게 누르면 낮에도 채운다(철광석 2배). 밤에 미리 채워 두면 값이 반이다	src/mod/tension_pages.js:255:57
+mod_tension_pages.0058	other		막을 손이 모자랐다 — 무리를 옥좌 앞에 모으거나(집결) 손으로 옮겨라	src/mod/tension_pages.js:258:59
+mod_tension_pages.0059	other		떼쓰기 게이지가 찼는데 쓰지 않았다	src/mod/tension_pages.js:261:60
+mod_tension_pages.0060	other		{0}로 터뜨리면 업힌 마왕님도 떨어뜨린다	src/mod/tension_pages.js:261:61
+mod_tension_pages.0061	other		떼쓰기를 한 번도 못 썼다	src/mod/tension_pages.js:263:62
+mod_tension_pages.0062	other		옥좌 방에 적이 들어오거나 마왕님·몬스터가 맞으면 게이지가 찬다	src/mod/tension_pages.js:263:63
+mod_tension_pages.0063	other		{0} 길에서 뚫렸다	src/mod/tension_pages.js:275:64
+mod_tension_pages.0064	other		입구가 뚫렸다	src/mod/tension_pages.js:275:65
+mod_tension_pages.0065	other		{0}업힌 마왕님은 손으로 못 뺏는다. 납치범을 쓰러뜨리거나 {1}함정·충격파·내려꽂기{2}로 흔들어야 떨어진다. 떼쓰기({3})는 가장 확실하다.	src/mod/tension_pages.js:276:66
+mod_tension_pages.0066	other		마왕님이 납치됐다…	src/mod/tension_pages.js:279:67;src/ui/screens.js:675:395
+sys_skill.0005	other		가장 많이 때렸다	src/sys/skill.js:1213:16
+sys_skill.0006	other		가장 많이 쓰러뜨렸다	src/sys/skill.js:1213:17
+sys_skill.0007	other		가장 많이 버텼다	src/sys/skill.js:1213:18
+sys_skill.0008	other		가장 많이 살렸다	src/sys/skill.js:1213:19
+ui_hud.0003	other		쓰러뜨린 모험가에게서 얻는다. 연구·승급전·정제에 쓴다.	src/ui/hud.js:52:3
+ui_hud.0004	other		함정·방·고용·월급에 쓴다. 보물상자가 털리면 줄어든다.	src/ui/hud.js:53:4
+ui_hud.0005	other		몬스터가 매일 먹는다. 요리와 공물의 재료.	src/ui/hud.js:54:5
+ui_hud.0006	other		칸막이·다리·메우기에 쓴다. 굴착한 자리의 잔해에서 나온다.	src/ui/hud.js:55:6
+ui_hud.0007	other		함정 재장전·강화, 방 올리기에 쓴다.	src/ui/hud.js:56:7
+ui_hud.0008	other		높은 단계 강화·진화·비밀문에 쓴다.	src/ui/hud.js:57:8
+ui_hud.0009	other		팔거나(뒷골목), 녹이거나(대장간), 미끼로 놓는다.	src/ui/hud.js:58:9
+ui_hud.0013	other		가득 찼다 — 더 얻어도 버려진다	src/ui/hud.js:93:13
+ui_hud.0022	other		마왕님 기분|모험가가 성 안에 있는 동안 떨어진다. 낮아지면 옥좌를 떠나 돌아다닌다.	src/ui/hud.js:192:21
+ui_hud.0024	other		집사 체력|0이 되면 잠깐 기절한다.	src/ui/hud.js:193:23
+ui_hud.0025	other		손(집기)|왼쪽 클릭으로 집어 옮긴다. 쓴 칸은 {0}초에 하나씩 찬다.	src/ui/hud.js:194:25
+ui_hud.0039	other		밤 시계|다 되면 밤일을 더 못 한다. 설계 중에는 멈춘다.	src/ui/hud.js:208:38
+ui_hud.0041	other		등짐|거둔 것을 지고 다닌다. 옥좌 방의 수레에 내려야 자원이 된다.	src/ui/hud.js:209:40
+ui_hud.0066	other		수레(옥좌 방)에서 내린다	src/ui/hud.js:290:65
+ui_hud.0069	other		먹이|몬스터가 매일 먹는 버섯(가진 것 / 필요한 것). 모자라면 굶는다.	src/ui/hud.js:295:68
+ui_hud.0072	other		빈 함정|하루 횟수를 다 쓴 함정. 밤에 곁을 지나가면 철광석으로 채운다.	src/ui/hud.js:299:72
+ui_hud.0074	other		부서짐|부서진 장치·방. 곁에 서 있으면 고친다(돌·철광석).	src/ui/hud.js:301:74
+ui_hud.0076	other		잔해|굴착한 자리에 남은 돌. 지나가며 줍는다.	src/ui/hud.js:304:76
+ui_hud.0078	other		지친 몬스터|피로 70 이상. 낮에 약하다 — 밤 일을 「쉬기」로.	src/ui/hud.js:307:78
+ui_hud.0080	other		요리|무리에게 먹이거나(몬스터 화면) 공물로 바친다.	src/ui/hud.js:310:80
+ui_hud.0082	other		연구실이 없다 — 빈 터에 지어야 한다	src/ui/hud.js:318:83
+ui_hud.0083	other		대장간이 없다 — 빈 터에 지어야 한다	src/ui/hud.js:321:84
+ui_hud.0087	other		마력 {0} 걸고 {1}일 뒤 낮에 승급전을 연다.\n걸고 나면 되돌릴 수 없다.	src/ui/hud.js:334:88
+ui_hud.0089	other		건다	src/ui/hud.js:337:91
+ui_hud.0093	other		방을 넓히고(굴착) 칸막이로 길을 꺾는다. 다리는 이웃한 두 터 사이에 놓는다. 입구에서 옥좌로 가는 길을 완전히 막을 수는 없다.	src/ui/hud.js:344:95
+ui_hud.0094	other		밟으면 작동한다. 미는 판의 도착 칸에 구덩이·가시·벽을 두면 이어진다. 도적은 바로 앞의 함정 하나를 알아채 멈춘다.	src/ui/hud.js:345:96
+ui_hud.0095	other		칸을 차지해 길을 막고, 바라보는 쪽으로 작동한다. 마법사는 보이는 장치를 부순다(칸막이로 가린다). 공병은 장치·칸막이를 부순다.	src/ui/hud.js:346:97
+ui_hud.0096	other		미끼 더미는 보물 사냥꾼의 길을 꺾는다. 순찰 지점을 주면 무리가 그 사이를 돈다. 가까이 둔 몬스터끼리 한 무리가 된다.	src/ui/hud.js:347:98
+ui_hud.0105	other		{0}장 연구 「{1}」을 마쳐야 한다	src/ui/hud.js:388:105
+ui_hud.0107	other		길을 막아 꺾는다	src/ui/hud.js:392:109
+ui_hud.0108	other		값이 모자란다	src/ui/hud.js:396:110
+ui_hud.0124	other		연구 「비밀문」을 마쳐야 한다	src/ui/hud.js:418:124
+ui_loader.0001	other		미는 판의 도착 칸에 가시를 두면 「밀어 꿰기」 — 함정은 이어 놓을수록 세다.	src/ui/loader.js:7:1
+ui_loader.0002	other		도적은 바로 앞의 함정 하나를 알아챈다. 함정을 둘 이상 이어 놓자.	src/ui/loader.js:8:2
+ui_loader.0003	other		설계(B) 중에는 밤 시계가 멈춘다. 길은 천천히 짜도 된다.	src/ui/loader.js:9:3
+ui_loader.0004	other		성직자는 쓰러진 동료를 일으킨다. 성직자부터 쓰러뜨리자.	src/ui/loader.js:10:4
+ui_loader.0005	other		가까이 둔 몬스터끼리 한 무리가 된다. 한 마리가 맞으면 무리 전체가 달려든다.	src/ui/loader.js:11:5
+ui_loader.0006	other		칸막이로 길을 꺾으면 화살 발사대의 줄 안에 오래 머문다.	src/ui/loader.js:12:6
+ui_loader.0007	other		마왕님이 납치되면 끝이다. 왕관 표시 모험가를 먼저 막자.	src/ui/loader.js:13:7
+ui_loader.0008	other		지친 몬스터는 낮에 약하다. 밤 일을 「쉬기」로 바꿔 주자.	src/ui/loader.js:14:8
+ui_screens.0006	other		 data-confirm-title="새 게임" data-confirm="새로 시작하면 자동 저장을 덮어쓴다.\n이어서 하던 판은 번호 칸에 저장해 둔 것만 남는다." data-confirm-yes="새로 시작"	src/ui/screens.js:51:11
+ui_screens.0018	other		소재를 뜯긴 몬스터를 놓치면 잃는다.	src/ui/screens.js:93:33
+ui_screens.0019	other		소재를 뜯긴 몬스터는 다치기만 한다.	src/ui/screens.js:93:34
+ui_screens.0022	other		첫 사흘은 할 일을 한 줄씩 알려 준다. 메뉴(Esc)에서 끌 수 있다.	src/ui/screens.js:96:37
+ui_screens.0023	other		이전 판의 저장이라 읽을 수 없다	src/ui/screens.js:111:41
+ui_screens.0024	other		{0}을 덮어쓴다.\n지금 들어 있는 저장은 사라진다.	src/ui/screens.js:118:43
+ui_screens.0025	other		{0}을 불러온다.\n지금 하던 판에서 저장하지 않은 진행은 사라진다.	src/ui/screens.js:118:44
+ui_screens.0030	other		저장은 밤에만 할 수 있다. 자동 저장은 매일 밤이 시작될 때 된다.	src/ui/screens.js:124:55
+ui_screens.0031	other		자동 저장은 매일 밤이 시작될 때 된다.	src/ui/screens.js:124:56;src/ui/screens.js:144:71
+ui_screens.0035	other		타이틀로 돌아간다.\n저장하지 않은 진행은 사라진다(자동 저장은 이번 밤이 시작될 때의 것이다).	src/ui/screens.js:143:68
+ui_screens.0036	other		{0}낮 기본 배속{1}낮이 시작될 때의 빠르기. 낮에는 T 로 바꾼다.	src/ui/screens.js:150:72
+ui_screens.0042	other		{0}작은 지도를 누르면 그곳을 본다.{1}밤 {2}초 동안 걸어 다니며 {3}함정 재장전{4}(철광석), {5}수리{6}, {7}버섯{8}, {9}광맥{10}, {11}잔해(돌){12}, {13}요리{14}를 한다. 다 못 한다 — 고른다. 설계(B)는 시간이 멈춘다.	src/ui/screens.js:163:88
+ui_screens.0045	other		충격파 — 주변을 민다(낮). 마법 탄은 저절로 나간다	src/ui/screens.js:164:92
+ui_screens.0056	other		설계 열기·닫기(시간이 멈춘다)	src/ui/screens.js:167:105
+ui_screens.0065	other		모험가는 {0}값이 싼 길{1}로 온다. 방을 넓히고 칸막이로 꺾어 길을 길게, 함정 앞으로 지나가게 만든다. 길을 완전히 막을 수는 없다.{2}함정{3}종류{4}하는 일{5}한 모험가가 {6}초 안에 걸린 {7}서로 다른 것{8}의 수(가시·밀기·벽꽝·구덩이·꿰임·불…)가 단계다. 단계마다 {9}받는 피해 +{10}%{11}, 쓰러질 때 수확은 2단 ×1.5 · 3단 ×2 · 4단 ×2.5 · 5단 ×3. 그래서 함정은 흩어 놓기보다 {12}이어 놓는 쪽{13}이 세다. 추락은 구덩이로만 일어나고 다시 올라온다.{14}장치{15}는 줄 안에 적이 머무는 동안 계속 작동한다 — 칸막이로 길을 꺾어 {16}줄을 따라 오래 걷게{17} 만들면 여러 번 맞는다.	src/ui/screens.js:176:121
+ui_screens.0066	other		설계 화면에서 서로 가까이(2칸 반) 둔 몬스터끼리 한 무리다. 선으로 이어 보인다.	src/ui/screens.js:183:124
+ui_screens.0068	other		한 마리가 적을 보거나 맞으면 무리 전체가 달려든다. 가까운 다른 무리도 2초 뒤 지원 온다.	src/ui/screens.js:184:126
+ui_screens.0072	other		체력이 35% 아래로 내려가면 뒤로 빠져 숨을 돌리고 성한 동료가 나선다.	src/ui/screens.js:186:130
+ui_screens.0074	other		쓰러진 동료 곁의 적부터 치고, 정리되면 일으켜 세운다.	src/ui/screens.js:187:132
+ui_screens.0076	other		순찰 지점을 주면 그 사이를 돈다. 낮에 손으로 하나를 옮기면 무리 전체가 따라온다. {0} = 전원 옥좌로.	src/ui/screens.js:188:134
+ui_screens.0078	other		마법사의 화염구는 한꺼번에 맞는 수가 많을수록 아프다(넷이 맞으면 각자 2.2배). 마법사가 오는 날은 둘씩 나누거나 뒤에서 덮친다. 한 곳에 모으면 다른 갈래가 빈다.	src/ui/screens.js:189:136
+ui_screens.0085	other		처음 만들면 마력을 얻는다 · 찾은 것 {0}/{1}	src/ui/screens.js:213:145
+ui_screens.0088	other		이렇게 이으면 된다	src/ui/screens.js:216:148
+ui_screens.0090	other		승급전에서 이기면 얻는다 · 얻은 것 {0}/{1}	src/ui/screens.js:218:150
+ui_screens.0109	other		고용한 몬스터는 매일 월급을 받는다	src/ui/screens.js:307:214
+ui_screens.0131	other		더 올릴 단계가 없다	src/ui/screens.js:395:259
+ui_screens.0132	other		설비를 놓을 자리가 모자란다 — 「굴착」으로 방을 넓히면 저절로 놓인다.	src/ui/screens.js:397:260
+ui_screens.0133	other		부서져 있다 — 밤에 집사가 이 방 안에 서 있으면 고친다.	src/ui/screens.js:400:261
+ui_screens.0135	other		지은 값 절반을 돌려받는다. 판 칸·함정은 남는다	src/ui/screens.js:405:264
+ui_screens.0145	other		방을 지으면 가운데 3×3칸이 파인다. 그다음 굴착·칸막이·다리로 짠다	src/ui/screens.js:431:275
+ui_screens.0148	other		살림 방을 모험가 길 위에 두면 약탈꾼이 든다. 길에서 떨어뜨리려면 다리를 따로 놓는다.	src/ui/screens.js:433:278
+ui_screens.0156	other		{0}내일은 승급전이다 — {1}의뢰서는 붙이지 않는다. 이기면 마왕 힘이 {2}단계가 된다.{3}	src/ui/screens.js:469:287
+ui_screens.0158	other		연달아 붙여 식었다 −30%	src/ui/screens.js:478:289
+ui_screens.0172	other		{0}장물아비{1}가진 전리품 {2}개{3}전리품을 산다. 값은 늘 같다.{4}마물 구인{5}오늘 고용할 수 있는 몬스터 {6}마리{7}고용한 몬스터는 매일 월급을 받는다.{8}전리품은 세 갈래로 쓴다: 팔기(골드) · 대장간에서 녹이기(철광석) · 미끼로 놓기(길 꺾기).	src/ui/screens.js:492:302
+ui_screens.0176	other		살수록 오늘 밤 값이 오른다	src/ui/screens.js:496:307
+ui_screens.0178	other		무리 하나를 내보내면 내일 밤에 자원을 들고 돌아온다. {0}그 무리는 내일 낮에 없다.	src/ui/screens.js:504:310
+ui_screens.0184	other		보낼 무리가 없다	src/ui/screens.js:521:317
+ui_screens.0185	other		먹이가 모자란다({0}/{1})	src/ui/screens.js:529:318
+ui_screens.0186	other		월급이 모자란다({0})	src/ui/screens.js:532:319
+ui_screens.0189	other		길드 게시판에 숨어들어 내일 올 파티를 고른다	src/ui/screens.js:538:322
+ui_screens.0207	other		아무도 쓰러뜨리지 못했다	src/ui/screens.js:588:351
+ui_screens.0209	other		연쇄가 없었다 — 미는 판·갈고리의 도착 칸에 다른 함정을 두자	src/ui/screens.js:594:353
+ui_screens.0217	other		미끼 {0}개를 가져갔다	src/ui/screens.js:612:362
+ui_screens.0219	other		설비가 부서진 방 {0}곳 — 밤에 들러 고치자	src/ui/screens.js:620:364
+ui_screens.0220	other		빈 함정 {0}개 · 부서진 것 {1}개 — 밤에 곁을 지나가면 채우고 고친다(철광석·돌)	src/ui/screens.js:623:365
+ui_screens.0221	other		잃었다 — {0} · 소재를 뜯긴 채 놓쳤다	src/ui/screens.js:626:366
+ui_screens.0225	other		들어줬다 — 기분 +40	src/ui/screens.js:634:370
+ui_screens.0226	other		못 들어줬다	src/ui/screens.js:634:371
+ui_screens.0229	other		토벌대를 다 쓰러뜨렸다 — 경계도 한 칸 내려감	src/ui/screens.js:641:374
+ui_screens.0230	other		토벌대를 놓쳤다 — 며칠 뒤 토벌대가 다시 온다	src/ui/screens.js:644:375
+ui_screens.0231	other		마왕님이 방을 {0}번 나갔다{1}	src/ui/screens.js:647:376
+ui_screens.0232	other		· {0}번 쓰러졌다	src/ui/screens.js:647:377
+ui_screens.0234	other		공병이 바위 {0}칸을 뚫었다 — 밤에 메울 수 있다	src/ui/screens.js:650:379
+ui_screens.0235	other		빨간 길이 무언가를 들고 빠져나간 모험가의 길이다	src/ui/screens.js:653:380
+ui_screens.0236	other		{0} 다 쓰러뜨리지 못했다{1}내일 다시 온다. 다시 올 때마다 체력 −15% (지금 {2}번째).	src/ui/screens.js:657:381
+ui_screens.0243	other		납치범이 입구를 빠져나갔다. {0}왕관 표시{1} 모험가를 먼저 막자.{2}업힌 마왕님은 손으로 못 뺏는다. 납치범을 쓰러뜨리거나 {3}함정·충격파·내려꽂기{4}로 흔들어야 떨어진다.	src/ui/screens.js:672:394
+ui_screens.0246	other		마왕성 탈환!{0}일 만에 마왕 힘을 6단계까지 되찾았다.{1}	src/ui/screens.js:683:398

@@ -1,0 +1,221 @@
+key	kind	speaker	text	ids
+content.0001	toast		연구 「되살리기」가 필요하다	src/content.js:12:1
+content.0002	toast		처치실이 필요하다	src/content.js:15:2
+content.0003	toast		정원이 찼다	src/content.js:18:3;src/content.js:60:9;src/state.js:1429:90;src/state.js:1458:93
+content.0004	toast		시체 1 · 마력 30이 필요하다	src/content.js:21:4
+content.0006	toast		보육실이 필요하다	src/content.js:51:6;src/state.js:1426:89
+content.0008	toast		연구 「망자의 서」가 필요하다	src/content.js:57:8
+content.0009	toast		재료가 모자란다	src/content.js:63:10;src/state.js:920:50;src/state.js:1193:72;src/state.js:1250:79;src/sys/equip.js:485:41;src/sys/equip.js:705:58;src/sys/facility.js:617:50
+content.0011	toast		세뇌실 3단계가 필요하다	src/content.js:88:12
+content.0013	toast		마력 {0}이 필요하다	src/content.js:94:14
+data_items.0201	toast		모든 무리의 손이 빨라진다.	src/data_items.js:204:204
+flow.0001	toast		집사가 숨겨 둔 비상금 +80G (「…못 본 걸로 해 주십시오.」)	src/flow.js:412:1;src/flow.js:456:8
+flow.0002	toast		월급을 다 못 줬다({0}/{1}G) — 이번에는 넘어가 준다	src/flow.js:418:2
+flow.0004	toast		{0} 월급을 못 받았다 ({1}일 밀림) — 기분이 나빠진다	src/flow.js:430:4
+flow.0008	toast		빈 함정 {0}개 · 부서진 것 {1}개를 그대로 두고 잤다	src/flow.js:461:9
+flow.0009	toast		원정대({0})가 떠나 있다 — 오늘 낮에는 없다	src/flow.js:464:10
+main.0051	toast		내일 낮이 승급전이다	src/main.js:420:51
+main.0052	toast		살림을 하고, 길을 짜자	src/main.js:420:52
+main.0053	toast		채우고, 고치고, 길을 짜자	src/main.js:420:53
+main.0056	toast		메인 파티가 온다	src/main.js:493:56
+main.0057	toast		침공이 시작된다	src/main.js:493:57
+main.0058	toast		배치 틀 {0}번에 지금 함정 배치를 저장했다	src/main.js:784:58
+main.0059	toast		배치 틀 {0}번: {1}/{2}개를 놓았다	src/main.js:790:59
+main.0060	toast		셋이 하나로 합쳐졌다!	src/main.js:816:60
+main.0061	toast		요리를 먹였다 — 그 무리는 다음 낮 동안 든든하다	src/main.js:826:61
+main.0062	toast		{0} 태어났다!	src/main.js:836:62
+main.0063	toast		{0} 동료가 됐다 — 길드 경계도가 올랐다	src/main.js:848:64
+main.0064	toast		원정대가 떠났다 — 내일 낮에는 그 무리가 없다	src/main.js:892:66
+main.0065	toast		{0} 바꿨다	src/main.js:910:67
+main.0067	toast		{0} 들어왔다 — 설계 화면에서 자리를 정하자	src/main.js:981:69
+main.0068	toast		진화했다!	src/main.js:1004:71
+main.0070	toast		새 방은 아직 떨어져 있다 — 「길 짜기 → 다리」로 이웃 터와 잇자	src/main.js:1026:73
+main.0071	toast		 설비 자리가 모자란다 — 방을 넓히자	src/main.js:1038:74
+main.0072	toast		「흥, 받아 주마.」 — 마왕님 기분이 좋아졌다	src/main.js:1048:75
+main.0076	toast		순찰 지점 {0}곳을 정했다 — 무리가 그 사이를 돈다	src/main.js:1181:79
+main.0077	toast		순찰을 풀었다	src/main.js:1181:80
+main.0081	toast		{0}: 앞서 치운 것의 {1}를 이어받았다(밤에 채우고 고친다)	src/main.js:1266:84
+main.0084	toast		바닥이다 — 우클릭하면 메운다	src/main.js:1311:87
+main.0085	toast		넓힌 자리에 설비 {0}개를 더 놓았다	src/main.js:1324:88
+main.0088	toast		이 방은 바꿀 수 없다(칸막이·함정은 놓을 수 있다)	src/main.js:1391:91
+main.0090	toast		손이 아직 안 찼다	src/main.js:1478:93
+main.0120	toast		낚았다!	src/main.js:1831:144
+main.0122	toast		{0} 다 썼다	src/main.js:1839:146
+main.0123	toast		함정은 하루 쓸 수 있는 횟수가 있다. 밤에 철광석으로 다시 채운다	src/main.js:1842:147
+main.0124	toast		방패로 막았다!	src/main.js:1847:148
+main.0125	toast		전사는 정면에서 오는 화살을 막는다 — 옆이나 뒤에서 쏘게 놓자	src/main.js:1851:149
+main.0130	toast		지원 간다!	src/main.js:1881:155
+main.0133	toast		일으킨다…	src/main.js:1896:158
+main.0134	toast		{0} 일어났다!	src/main.js:1899:159
+main.0135	toast		함정을 들췄다!	src/main.js:1905:160
+main.0136	toast		비밀문을 들켰다!	src/main.js:1910:161
+main.0137	toast		도적이 비밀문을 찾았다 — 오늘은 모험가도 그 길을 쓴다	src/main.js:1911:162
+main.0138	toast		벽이 뚫렸다!	src/main.js:1922:163
+main.0139	toast		공병이 바위를 뚫어 지름길을 냈다 — 밤에 「굴착 → 우클릭」으로 메울 수 있다	src/main.js:1923:164
+main.0140	toast		벽을 뚫는다! 막아라!	src/main.js:1929:165
+main.0141	toast		부순다! 막아라!	src/main.js:1929:166
+main.0142	toast		공병이 칸막이·장치를 부숴 지름길을 낸다. 맞으면 끊긴다	src/main.js:1932:167
+main.0143	toast		일으킨다! 끊어라!	src/main.js:1941:168
+main.0144	toast		성직자가 쓰러진 동료를 일으킨다. 그 틈에 맞으면 실패한다 — 성직자부터!	src/main.js:1944:169
+main.0145	toast		다시 일어났다!	src/main.js:1948:170
+main.0147	toast		기술을 끊었다!	src/main.js:1973:172
+main.0149	toast		{0}의 체력이 절반 — 기술이 빨라지고 새 기술을 쓴다	src/main.js:1980:174
+main.0151	toast		{0} 축복으로 다시 일어났다 — 성녀부터 쓰러뜨려야 한다	src/main.js:1985:176
+main.0152	toast		미끼를 물었다!	src/main.js:1988:178
+main.0153	toast		소재를 되찾았다!	src/main.js:1991:179
+main.0154	toast		묶였다!	src/main.js:1994:180
+main.0156	toast		제자리로 돌아간다	src/main.js:1997:182
+main.0157	toast		불바다!	src/main.js:2006:183
+main.0164	toast		꿈쩍도 안 한다!	src/main.js:2043:190
+main.0166	toast		함정을 멈추는 중… 쳐라!	src/main.js:2050:192
+main.0167	toast		도적은 바로 앞의 함정 하나를 알아채 멈춘다. 그 틈에 맞으면 실패한다 — 함정은 둘 이상 이어 놓자	src/main.js:2053:193
+main.0168	toast		장치를 노린다!	src/main.js:2057:194
+main.0169	toast		마법사가 보이는 장치를 멀리서 부수려 한다. 맞으면 끊긴다 — 칸막이로 시야를 가릴 수도 있다	src/main.js:2060:195
+main.0170	toast		끊었다!	src/main.js:2064:196
+main.0177	toast		새 조합 「{0}」 — 도감에 남았다(마력 보상)	src/main.js:2116:203
+main.0179	toast		포로로 잡았다	src/main.js:2121:205
+main.0180	toast		되찾았다 +{0}G	src/main.js:2132:206
+main.0181	toast		{0} 쓰러뜨렸다!	src/main.js:2135:207
+main.0183	toast		−{0}G 털렸다!	src/main.js:2141:209;src/mod/events.js:381:49
+main.0184	toast		{0}G 를 들고 나갔다	src/main.js:2147:210
+main.0185	toast		소재를 들고 나갔다!	src/main.js:2150:211
+main.0186	toast		뜯긴 몬스터를 잃었다…	src/main.js:2151:212
+main.0187	toast		뜯긴 몬스터가 다쳤다	src/main.js:2151:213
+main.0188	toast		소재를 뜯는다! 막아라!	src/main.js:2156:214
+main.0189	toast		사냥꾼이 쓰러진 몬스터의 소재를 뜯는다. 들고 빠져나가면 그 몬스터를 잃는다 — 나가기 전에 쓰러뜨리면 되찾는다	src/main.js:2159:215
+main.0190	toast		{0} 소재를 뜯겼다 — 사냥꾼을 입구 전에 잡아라!	src/main.js:2163:216
+main.0191	toast		설비를 부순다!	src/main.js:2167:218
+main.0192	toast		{0} 부서졌다{1}	src/main.js:2172:219
+main.0194	toast		「심심하도다. 구경 간다!」	src/main.js:2213:222
+main.0195	toast		마왕님이 옥좌를 떠났다. 눌러서 집어 옥좌 근처에 놓자	src/main.js:2217:223
+main.0197	toast		마왕님이 쓰러졌다!	src/main.js:2224:225
+main.0198	toast		마왕님을 되찾았다!	src/main.js:2235:226
+main.0202	toast		다시 일어났다	src/main.js:2251:230
+main.0203	toast		해가 졌다 — 남은 모험가가 돌아간다	src/main.js:2259:231
+main.0207	toast		다 캤다!	src/main.js:2280:235
+main.0210	toast		고쳤다!	src/main.js:2304:238;src/main.js:2314:240
+main.0211	toast		채웠다!	src/main.js:2314:241
+main.0212	toast		재료가 없다(돌·철광석)	src/main.js:2320:242
+main.0213	toast		철광석이 없다	src/main.js:2320:243
+main.0214	toast		고치면 길이 막힌다	src/main.js:2324:244
+main.0215	toast		이 칸막이를 고치면 입구에서 옥좌로 가는 길이 막힌다 — 설계에서 다른 칸막이를 먼저 치우자	src/main.js:2325:245
+main.0245	toast		밀 곳이 없다	src/main.js:2505:277
+main.0246	toast		여기 떨어진다	src/main.js:2520:279
+main.0247	toast		줄 전체를 민다	src/main.js:2526:280
+main.0248	toast		앞이 막혔다	src/main.js:2540:281
+main.0249	toast		여기로 끌려온다	src/main.js:2544:282
+main.0251	toast		무리 {0}마리가 따라온다	src/main.js:2635:284
+main.0288	toast		막아 냈다!	src/main.js:3017:324
+main.0290	toast		입구에서 문을 연다! {0}초	src/main.js:3031:326
+main.0291	toast		마왕님이 납치된다! 납치범을 쓰러뜨리거나 함정·충격파·내려꽂기로 흔들어라	src/main.js:3031:327
+main.0292	toast		밤이 끝났다 — 게시판을 보고 잠들자	src/main.js:3047:328
+mod_battle_hud.0039	toast		관전 카메라 켬 — 싸움이 큰 곳을 따라간다 (X: 끄기)	src/mod/battle_hud.js:461:35
+mod_battle_hud.0040	toast		관전 카메라 끔 — 집사를 따라간다	src/mod/battle_hud.js:461:36
+mod_content.0003	toast		줄을 끊는다!	src/mod/content.js:41:3
+mod_content.0004	toast		매달렸다!	src/mod/content.js:41:4
+mod_content.0010	toast		돌무더기가 길을 막았다	src/mod/content.js:82:10
+mod_content.0012	toast		창살이 올라간다	src/mod/content.js:101:12
+mod_content.0013	toast		땡땡땡! 무리 {0}개가 달려온다	src/mod/content.js:107:13
+mod_content.0018	toast		{0}: 해골 병사가 일어섰다	src/mod/content.js:189:19
+mod_content.0019	toast		{0}이(가) 태어났다	src/mod/content.js:199:20
+mod_content.0020	toast		타락 기사로 승급했다	src/mod/content.js:208:21
+mod_equip.0134	toast		{0} 낄 수 없다 — {1}	src/mod/equip.js:559:143
+mod_equip.0136	toast		{0}의 장비 {1}개를 벗겼다	src/mod/equip.js:605:145
+mod_equip.0137	toast		장비 {0}칸을 바꿔 끼었다	src/mod/equip.js:614:146
+mod_equip.0138	toast		{0}의 장비 {1}칸을 바꿔 끼었다	src/mod/equip.js:614:147
+mod_equip.0139	toast		더 나은 장비가 없다	src/mod/equip.js:616:148
+mod_equip.0140	toast		{0} +{1}이 되었다	src/mod/equip.js:625:149
+mod_equip.0141	toast		{0} 분해했다 — 철광석 +{1}	src/mod/equip.js:638:151
+mod_equip.0143	toast		{0} 만들었다	src/mod/equip.js:655:154
+mod_events.0010	toast		고를 수 없다	src/mod/events.js:74:10
+mod_events.0043	toast		도적이다!	src/mod/events.js:369:45
+mod_events.0045	toast		붙잡았다! +{0}G 되찾음	src/mod/events.js:375:47
+mod_events.0046	toast		쫓아냈다!	src/mod/events.js:375:48
+mod_events.0047	toast		{0}G를 들고 달아났다	src/mod/events.js:386:50
+mod_events.0048	toast		달아났다	src/mod/events.js:386:51
+mod_events.0050	toast		됐다	src/mod/events.js:393:53
+mod_events.0051	toast		해냈다!	src/mod/events.js:398:54
+mod_events.0052	toast		못 했다…	src/mod/events.js:398:55
+mod_facility.0091	toast		놓을 수 없다	src/mod/facility.js:399:87;src/mod/facility.js:523:110
+mod_info_tutor.0136	toast		단계 안내를 처음부터 다시 켰다 — 이미 해 본 단계는 건너뛴다	src/mod/info_tutor.js:552:142
+mod_lower.0009	toast		먼저 몬스터를 누른다	src/mod/lower.js:275:9;src/mod/lower.js:388:18
+mod_lower.0016	toast		아랫길은 {0}장에 열린다	src/mod/lower.js:382:17;src/sys/lower.js:38:1
+mod_lower.0017	toast		{0}: 세울 틈 칸(아래 바닥)을 누른다	src/mod/lower.js:392:19
+mod_lower.0019	toast		앞서 치운 같은 함정의 쓴 횟수를 이어받았다(밤마다 아래 일꾼이 채운다)	src/mod/lower.js:431:21
+mod_lower.0020	toast		아래로 떨어졌다	src/mod/lower.js:457:23
+mod_lower.0021	toast		사다리로 올라왔다	src/mod/lower.js:472:24;src/sys/lower.js:464:19
+mod_lower.0023	toast		굴 파기 분대가 아랫길로 들어왔다 — 가장 가까운 사다리로 올라온다	src/mod/lower.js:482:26
+mod_lower.0024	toast		아랫길이 열렸다 — 구덩이에 빠진 적은 아래 바닥을 걸어 사다리로 올라온다. 설계 팔레트 「아랫길」 탭	src/mod/lower.js:492:27
+mod_notify.0010	toast		새 알림이 없다	src/mod/notify.js:131:11
+mod_notify.0012	toast		갈 곳이 정해지지 않은 알림이다	src/mod/notify.js:143:13
+mod_notify.0020	toast		아직 받은 알림이 없다.	src/mod/notify.js:169:20
+mod_notify.0021	toast		「{0}」 알림이 없다.	src/mod/notify.js:169:21
+mod_notify.0023	toast		모두 읽었다	src/mod/notify.js:172:24
+mod_notify.0024	toast		최근 {0}개까지 남는다. 저장하면 함께 저장된다.	src/mod/notify.js:175:25
+mod_notify.0027	toast		마왕님이 쓰러졌다	src/mod/notify.js:238:31
+mod_notify.0028	toast		낮의 싸움이 끝나기 전에 막아야 한다.	src/mod/notify.js:238:32
+mod_notify.0029	toast		집사가 쓰러졌다	src/mod/notify.js:239:33
+mod_notify.0030	toast		잠깐 일어나지 못한다.	src/mod/notify.js:239:34
+mod_notify.0031	toast		다음 날 부상이 남을 수 있다. 밤에 주민 현황을 보자.	src/mod/notify.js:240:36
+mod_notify.0032	toast		마왕님을 되찾았다	src/mod/notify.js:241:37
+mod_notify.0033	toast		납치범을 막아 냈다.	src/mod/notify.js:241:38
+mod_resident.0009	toast		칭찬해 줬다 +6	src/mod/resident.js:366:11
+mod_resident_ui.0005	toast		{0}명의 근무표를 바꿨다	src/mod/resident_ui.js:280:5
+mod_resident_ui.0006	toast		지금은 화면에 없다	src/mod/resident_ui.js:301:6
+mod_resident_ui.0007	toast		이름을 한 글자 이상 적어 주세요	src/mod/resident_ui.js:377:7
+mod_resident_ui.0008	toast		같은 이름의 주민이 이미 있다	src/mod/resident_ui.js:381:8
+mod_resident_ui.0009	toast		{0}의 이름을 {1}(으)로 바꿨다	src/mod/resident_ui.js:401:9
+mod_resident_ui.0010	toast		{0}: 칭찬해 줬다(기분 +6)	src/mod/resident_ui.js:431:10
+mod_resident_ui.0011	toast		{0}: 간식을 먹었다(배고픔 −15)	src/mod/resident_ui.js:443:11
+mod_resident_ui.0012	toast		{0}: 맛있는 요리를 먹었다	src/mod/resident_ui.js:455:12
+mod_resident_ui.0013	toast		{0}을(를) 내보냈다	src/mod/resident_ui.js:475:13
+mod_resident_ui.0014	toast		장비 화면을 열 수 없다	src/mod/resident_ui.js:489:14
+mod_resident_ui.0021	toast		지금은 안 된다	src/mod/resident_ui.js:531:21
+mod_route.0005	toast		문을 잠갔다	src/mod/route.js:376:5
+mod_route.0006	toast		문을 열었다	src/mod/route.js:376:6;src/mod/route.js:567:32
+mod_route.0007	toast		문이 부서졌다!	src/mod/route.js:384:7
+mod_route.0023	toast		터를 누른다	src/mod/route.js:480:24;src/mod/route.js:596:34
+mod_route.0030	toast		문을 잠갔다 — 신중·탐욕 파티는 돌아간다	src/mod/route.js:567:31
+mod_route.0034	toast		길이 바뀌었다 — B(설계)를 누르면 내일 파티마다 갈 길이 보인다	src/mod/route.js:608:37
+mod_saves.0009	toast		이 브라우저는 저장소를 쓸 수 없다	src/mod/saves.js:115:14
+mod_saves.0012	toast		게임을 시작해야 저장할 수 있다	src/mod/saves.js:150:17;src/mod/saves.js:166:22
+mod_saves.0013	toast		밤이 시작되면 저장할 수 있다	src/mod/saves.js:154:18
+mod_saves.0014	toast		낮에는 저장할 수 없다 — 침공이 끝나 정산을 마치면 저장할 수 있다	src/mod/saves.js:160:19
+mod_saves.0015	toast		쓰러진 직후에는 저장할 수 없다 — 아침이나 밤으로 돌아간 뒤에 저장하자	src/mod/saves.js:162:20
+mod_saves.0016	toast		엔딩 화면에서는 저장할 수 없다	src/mod/saves.js:164:21
+mod_saves_ui.0032	toast		내보낼 저장이 없다	src/mod/saves_ui.js:77:34
+mod_saves_ui.0036	toast		비어 있는 칸이다	src/mod/saves_ui.js:79:37
+mod_saves_ui.0050	toast		{0}저장했다	src/mod/saves_ui.js:141:51
+mod_saves_ui.0053	toast		저장하지 못했다	src/mod/saves_ui.js:144:54;src/mod/saves_ui.js:210:63
+mod_saves_ui.0054	toast		{0} 불러왔다	src/mod/saves_ui.js:153:55
+mod_saves_ui.0055	toast		{0} 파일로 내보냈다	src/mod/saves_ui.js:174:57
+mod_saves_ui.0056	toast		저장 {0}칸을 가져왔다({1}){2}	src/mod/saves_ui.js:186:59
+mod_saves_ui.0057	toast		— {0}칸은 건너뛰었다	src/mod/saves_ui.js:186:60
+mod_saves_ui.0058	toast		가져오지 못했다 — {0}	src/mod/saves_ui.js:190:61
+mod_saves_ui.0059	toast		빠른 저장을 했다	src/mod/saves_ui.js:207:62
+mod_saves_ui.0060	toast		빠른 저장이 없다 — F5 로 먼저 저장하자	src/mod/saves_ui.js:218:64
+mod_saves_ui.0061	toast		빠른 저장을 읽을 수 없다	src/mod/saves_ui.js:218:65
+mod_saves_ui.0064	toast		빠른 저장을 불러왔다	src/mod/saves_ui.js:225:69
+mod_settings.0095	toast		전체 화면으로 바꾸지 못했다 — 브라우저의 F11 을 써 보자	src/mod/settings.js:249:106
+mod_settings.0096	toast		설정을 처음 값으로 돌렸다	src/mod/settings.js:259:107
+mod_settings.0097	toast		모든 저장을 파일로 내보냈다	src/mod/settings.js:271:108
+mod_settings.0101	toast		저장을 모두 지웠다	src/mod/settings.js:280:112
+mod_tension.0042	toast		떼쓰기 게이지가 아직 안 찼다({0}%). 옥좌 방에 적이 있거나 마왕님·몬스터가 맞으면 찬다	src/mod/tension.js:256:41
+mod_tension.0043	toast		지금은 쓸 수 없다	src/mod/tension.js:256:42
+mod_tension.0044	toast		마력 폭주가 이미 타오르고 있다	src/mod/tension.js:270:43
+mod_tension.0045	toast		마력 폭주 게이지가 아직 안 찼다({0}%). 적을 쓰러뜨리고 연쇄를 이으면 찬다	src/mod/tension.js:270:44
+mod_tension.0065	toast		일찍 불렀다! 수확 +{0}%	src/mod/tension.js:415:71
+mod_tension.0078	toast		게이지가 찼다 — {0}로 터뜨린다	src/mod/tension.js:443:84
+mod_tension.0084	toast		 채웠다!	src/mod/tension.js:468:91
+mod_tension.0085	toast		철광석이 모자란다	src/mod/tension.js:476:92
+mod_tension.0086	toast		{0} 다시 일어난다!	src/mod/tension.js:483:93
+mod_tension.0090	toast		{0}의 쓸 수 있는 횟수가 떨어졌다 — 곁에서 {1}를 길게 눌러 채우자	src/mod/tension.js:506:100
+state.0001	toast		{0}에서 옥좌로 가는 길이 막힌다	src/state.js:454:1
+state.0002	toast		{0}에서 보물상자로 가는 길이 막힌다	src/state.js:457:2
+state.0003	toast		{0}의 자리가 갇힌다	src/state.js:463:3
+state.0004	toast		순찰 지점이 갇힌다	src/state.js:467:4
+state.0005	toast		집사의 자리가 갇힌다	src/state.js:472:5
+state.0006	toast		{0}의 설비에 닿을 수 없다	src/state.js:478:6
+state.0007	toast		미끼가 갇힌다	src/state.js:484:7
+state.0008	toast		먼저 이 터에 방을 짓는다	src/state.js:505:8
+state.0009	toast		터 안에서만 팔 수 있다	src/state.js:505:9

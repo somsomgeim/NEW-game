@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>마계 투기장 구단 — Demon Arena Club</title>
+  <link rel="stylesheet" href="/web/arena/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- 상단 구단 헤더 -->
+    <header id="top-header">
+      <div class="header-left">
+        <div class="club-title-row">
+          <span class="bel-crown-dot" aria-hidden="true">♛</span>
+          <span id="hdr-club-name" class="club-name">벨의 마계 구단</span>
+          <span id="hdr-division-badge" class="badge badge-div">4부</span>
+        </div>
+        <div class="club-sub-row">
+          <span id="hdr-season-week" class="season-week">S1 · W1/30</span>
+          <span id="hdr-modifier-pill" class="badge badge-mod hidden"></span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="res-pill res-gold" title="골드">
+          <span class="res-ico">G</span>
+          <span id="hdr-gold">1,500</span>
+        </div>
+        <div class="res-pill res-renown" title="명성">
+          <span class="res-ico">★</span>
+          <span id="hdr-renown">100</span>
+        </div>
+        <div class="res-pill res-tome" title="육성서">
+          <span class="res-ico">책</span>
+          <span id="hdr-tomes">0</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <!-- 첫 실행 벨 & 라카즈엘 2줄 인트로 배너 (비강제, 즉시 닫기 가능) -->
+    <section id="intro-banner" class="intro-banner hidden" aria-label="스토리 인트로">
+      <div class="intro-avatars">
+        <span class="avatar-chip avatar-bel">벨</span>
+        <span class="avatar-chip avatar-rak">라카즈엘</span>
+      </div>
+      <div class="intro-copy">
+        <p class="intro-line"><strong>마왕 벨:</strong> “빼앗긴 마왕성… 4부 지하 투기장 구단부터 전부 쓸어 담아 되찾겠다!”</p>
+        <p class="intro-line"><strong>집사 라카즈엘:</strong> “초기 6인 편성을 마쳤습니다. 아래 데뷔전 버튼으로 바로 출전하시죠.”</p>
+      </div>
+      <button id="btn-dismiss-intro" class="intro-close-btn" type="button">닫기 ✕</button>
+    </section>
+
+    <!-- 메인 탭 콘텐츠 -->
+    <main id="main-content">
+      <!-- 1. 경기 탭 -->
+      <section id="tab-match" class="tab-panel active" aria-label="경기">
+        <div class="card brief-card">
+          <div class="brief-badge">라카즈엘 브리핑</div>
+          <p id="match-brief-text" class="brief-text"></p>
+        </div>
+
+        <div class="card opponent-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">다음 상대 스카우트</span>
+              <h2 id="opp-name" class="card-title">-</h2>
+            </div>
+            <div class="opp-meta">
+              <span id="opp-style" class="badge badge-style">-</span>
+              <span id="opp-power" class="power-pill">전투력 0</span>
+            </div>
+          </div>
+          <div id="opp-preview-grid" class="mini-formation-grid" aria-label="상대 진형 미리보기"></div>
+          <div id="opp-ace-line" class="opp-ace-line"></div>
+        </div>
+
+        <div class="match-actions-grid">
+          <button id="btn-play-league" class="btn btn-primary btn-cta-main" type="button">
+            <span class="cta-title">W1 데뷔전 출전!</span>
+            <span class="cta-sub">정규 5v5 · 승리 750G</span>
+          </button>
+
+          <div class="match-sub-grid">
+            <button id="btn-play-league8" class="btn btn-match-sub" type="button">
+              <span class="sub-title">8v8 대항전</span>
+              <span id="sub-league8-desc" class="sub-meta">W8·12·16·20·23·25</span>
+            </button>
+            <button id="btn-play-academy" class="btn btn-match-sub" type="button">
+              <span class="sub-title">3v3 아카데미</span>
+              <span id="sub-academy-desc" class="sub-meta">폼 소모 0 · 육성서+2</span>
+            </button>
+            <button id="btn-play-cup" class="btn btn-match-sub" type="button">
+              <span class="sub-title">챔피언스 컵</span>
+              <span id="sub-cup-desc" class="sub-meta">W26~30 상위 8팀</span>
+            </button>
+            <button id="btn-play-special" class="btn btn-match-sub" type="button">
+              <span class="sub-title">무료 특별대회</span>
+              <span id="sub-special-desc" class="sub-meta">W5·13·21</span>
+            </button>
+            <button id="btn-open-draft" class="btn btn-match-sub" type="button">
+              <span class="sub-title">드래프트 컵</span>
+              <span id="sub-draft-desc" class="sub-meta">공유 풀 픽 토너먼트</span>
+            </button>
+            <button id="btn-play-mirror" class="btn btn-match-sub" type="button">
+              <span class="sub-title">모의전 (Mirror)</span>
+              <span class="sub-meta">전술 테스트</span>
+            </button>
+          </div>
+
+          <button id="btn-advance-week" class="btn btn-advance-week" type="button">
+            다음 주로 진행 →
+          </button>
+        </div>
+
+        <div class="card calendar-card">
+          <div class="card-head compact">
+            <h3 class="section-title">시즌 30주 달력</h3>
+            <span id="cal-legend" class="muted-xs">● 8v8 · ◆ 특별 · ★ 컵</span>
+          </div>
+          <div id="week-calendar-bar" class="week-calendar-bar"></div>
+        </div>
+
+        <div class="card standings-card">
+          <div class="card-head compact">
+            <h3 class="section-title">순위표</h3>
+            <div class="seg-mini">
+              <button id="btn-standings-5" class="seg-btn active" type="button">정규 5v5</button>
+              <button id="btn-standings-8" class="seg-btn" type="button">8v8 리그</button>
+            </div>
+          </div>
+          <div id="standings-table-wrap" class="table-wrap"></div>
+        </div>
+
+        <div class="card logs-card">
+          <div class="card-head compact">
+            <h3 class="section-title">구단 최근 소식</h3>
+          </div>
+          <ul id="recent-logs-list" class="recent-logs"></ul>
+        </div>
+      </section>
+
+      <!-- 2. 선수단 탭 -->
+      <section id="tab-squad" class="tab-panel" aria-label="선수단">
+        <button id="btn-growth-inbox" class="growth-inbox-banner hidden" type="button">
+          <span class="growth-pulse">✦</span>
+          <span id="growth-inbox-label">성장 선택 0건 대기 중 — 탭하여 카드 고르기</span>
+          <span class="growth-arrow">›</span>
+        </button>
+
+        <div class="card lineup-card">
+          <div class="card-head compact">
+            <div>
+              <h2 class="section-title">출전 진형 (3×5)</h2>
+              <p id="lineup-hint" class="muted-xs">칸 또는 선수를 탭한 뒤 놓을 칸을 탭하세요 (탭-투-스왑)</p>
+            </div>
+            <div class="seg-mini">
+              <button class="seg-btn lineup-mode-btn active" data-mode="league5" type="button">5v5</button>
+              <button class="seg-btn lineup-mode-btn" data-mode="league8" type="button">8v8</button>
+              <button class="seg-btn lineup-mode-btn" data-mode="academy3" type="button">3v3</button>
+            </div>
+          </div>
+
+          <div class="formation-labels">
+            <span>전열 (적과 가까운 앞줄)</span>
+            <span id="lineup-count-label">0 / 5명</span>
+          </div>
+          <div id="formation-grid" class="formation-grid"></div>
+          <div class="formation-labels bottom">
+            <span>후열 (지원·원거리)</span>
+            <button id="btn-clear-slot-sel" class="link-btn hidden" type="button">선택 해제</button>
+          </div>
+
+          <div id="opening-action-bar" class="opening-action-bar hidden">
+            <div class="opening-bar-head">
+              <span id="opening-unit-name" class="opening-title">오프닝 2.5초 행동</span>
+              <button id="btn-remove-from-lineup" class="btn-xs btn-danger-outline" type="button">벤치로</button>
+            </div>
+            <div id="opening-chips" class="chip-row"></div>
+          </div>
+        </div>
+
+        <div class="squad-toolbar">
+          <h3 class="section-title">전체 로스터 (<span id="roster-count">0</span>)</h3>
+          <button id="btn-auto-optimize-relics" class="btn-xs btn-accent-outline" type="button">유물 일괄 최적화</button>
+        </div>
+
+        <div id="roster-list" class="roster-list"></div>
+      </section>
+
+      <!-- 3. 시장 탭 -->
+      <section id="tab-market" class="tab-panel" aria-label="시장">
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-market="players" type="button">선수 매물</button>
+          <button class="subtab-btn" data-market="relics" type="button">유물 상점</button>
+          <button class="subtab-btn" data-market="staff" type="button">스태프 시장</button>
+        </div>
+
+        <div id="market-players-pane" class="market-pane">
+          <div class="market-filter-row">
+            <span class="muted-xs">스카우트 감정(250G)으로 숨은 포텐(D~S) 공개</span>
+            <button id="btn-filter-watch" class="chip-btn" type="button">★ 관심만</button>
+          </div>
+          <div id="market-candidates-list" class="market-list"></div>
+        </div>
+
+        <div id="market-relics-pane" class="market-pane hidden">
+          <div class="market-filter-row">
+            <span class="muted-xs">보유 유물: <strong id="market-relic-bag-count">0</strong>개</span>
+          </div>
+          <div id="market-relics-list" class="market-list"></div>
+        </div>
+
+        <div id="market-staff-pane" class="market-pane hidden">
+          <div class="market-filter-row">
+            <span class="muted-xs">일회 고용료(주급 0) · 최대 3슬롯 배정</span>
+          </div>
+          <div id="market-staff-list" class="market-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. 구단 탭 -->
+      <section id="tab-club" class="tab-panel" aria-label="구단">
+        <div class="card story-card">
+          <div class="card-head compact">
+            <span class="eyebrow">마왕성 탈환 로드맵</span>
+            <span id="story-stage-badge" class="badge badge-gold">Stage 1</span>
+          </div>
+          <h2 id="story-title" class="card-title">-</h2>
+          <p id="story-goal" class="story-goal">-</p>
+          <div class="division-ladder">
+            <span class="lad-step" data-div="4">4부 지하</span>
+            <span class="lad-step" data-div="3">3부 변경</span>
+            <span class="lad-step" data-div="2">2부 사천왕</span>
+            <span class="lad-step" data-div="1">1부 마왕성</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <h3 class="section-title">구단 시설 (Lv 1~4)</h3>
+            <span class="muted-xs">2k · 10k · 20k · 35kG</span>
+          </div>
+          <div id="facilities-grid" class="facilities-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <h3 class="section-title">고용 스태프 (<span id="club-staff-count">0</span>/3)</h3>
+          </div>
+          <div id="club-staff-list" class="club-staff-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <h3 class="section-title">주간 재정표 &amp; 변주 스위치</h3>
+          </div>
+          <div id="finance-table" class="finance-table"></div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">변주 스위치: 주급 모드 (weeklyWages)</div>
+              <div class="muted-xs">OFF = 에슬라봉 원작(주급 0) · ON = 주급 지출 활성</div>
+            </div>
+            <button id="btn-toggle-wages" class="switch-btn" type="button" aria-pressed="false">OFF</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <h3 class="section-title">사운드 · 저장 · 로그</h3>
+          </div>
+          <div class="volume-row">
+            <label for="rng-volume" class="muted-xs">효과음 음량</label>
+            <input id="rng-volume" type="range" min="0" max="100" value="70" />
+            <span id="lbl-volume" class="muted-xs">70%</span>
+          </div>
+          <div class="club-save-grid">
+            <button id="btn-save-local" class="btn-xs" type="button">로컬 저장</button>
+            <button id="btn-load-local" class="btn-xs" type="button">불러오기</button>
+            <button id="btn-save-playlog" class="btn-xs btn-accent-outline" type="button">플레이로그 저장</button>
+            <button id="btn-new-campaign" class="btn-xs btn-danger-outline" type="button">새 구단 시작</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 하단 4대 메인 탭 -->
+    <nav id="bottom-nav" aria-label="주 메뉴">
+      <button class="nav-btn active" data-tab="match" type="button">
+        <span class="nav-ico">⚔</span>
+        <span class="nav-txt">경기</span>
+      </button>
+      <button class="nav-btn" data-tab="squad" type="button">
+        <span class="nav-ico">🛡</span>
+        <span class="nav-txt">선수단</span>
+        <span id="nav-growth-badge" class="nav-badge hidden">0</span>
+      </button>
+      <button class="nav-btn" data-tab="market" type="button">
+        <span class="nav-ico">⚖</span>
+        <span class="nav-txt">시장</span>
+      </button>
+      <button class="nav-btn" data-tab="club" type="button">
+        <span class="nav-ico">🏰</span>
+        <span class="nav-txt">구단</span>
+      </button>
+    </nav>
+
+    <!-- 실시간 전투 오버레이 (상단 55% 투기장 + 하단 45% 지휘 패널) -->
+    <section id="battle-view" class="battle-view hidden" aria-label="전투 화면">
+      <div class="battle-arena-wrap">
+        <div class="battle-hud-top">
+          <div class="battle-title-group">
+            <span id="battle-mode-title" class="battle-title">정규 5v5</span>
+            <span id="battle-opp-name" class="battle-opp">vs 라이벌</span>
+          </div>
+          <div class="battle-timer-group">
+            <span id="battle-order-buff" class="battle-buff-pill hidden"></span>
+            <span id="battle-sudden-badge" class="sudden-badge hidden">연장</span>
+            <span id="battle-timer" class="battle-timer">45.0s</span>
+            <button id="btn-battle-mute" class="icon-btn-sm" type="button" aria-label="음소거">🔊</button>
+          </div>
+        </div>
+
+        <div id="battle-chain-banner" class="chain-banner hidden">3연쇄 처치!</div>
+
+        <div id="canvas-stage" class="canvas-stage">
+          <canvas id="arena-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- C36 준수: 아래 3개 컨테이너(#battle-unit-grid, #battle-orders-row, #battle-controls-row)는
+           전투 시작 시 1회만 DOM을 생성하고 매 프레임 제자리 갱신만 수행한다 -->
+      <div id="battle-command-panel" class="battle-command-panel">
+        <div id="battle-unit-grid" class="battle-unit-grid"></div>
+        <div id="battle-orders-row" class="battle-orders-row"></div>
+        <div id="battle-controls-row" class="battle-controls-row"></div>
+      </div>
+    </section>
+
+    <!-- 모달/바텀시트 백드롭 -->
+    <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+
+    <!-- 경기 결과 모달 -->
+    <div id="modal-battle-result" class="modal-dialog hidden" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span id="res-mode-label" class="eyebrow">경기 결과</span>
+          <h2 id="res-winner-title" class="modal-title">승리!</h2>
+        </div>
+        <span id="res-mvp-badge" class="badge badge-gold">MVP -</span>
+      </div>
+      <div id="res-highlight-box" class="highlight-box"></div>
+      <div id="res-rewards-row" class="rewards-row"></div>
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>선수</th>
+              <th>피해</th>
+              <th>치유</th>
+              <th>피격</th>
+              <th>CC</th>
+              <th>킬</th>
+            </tr>
+          </thead>
+          <tbody id="res-stats-tbody"></tbody>
+        </table>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-res-continue" class="btn btn-primary full-width" type="button">계속하기</button>
+      </div>
+    </div>
+
+    <!-- 성장 선택 일괄 대기함 모달 -->
+    <div id="modal-growth" class="modal-dialog hidden" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">라카즈엘 성장 보고서</span>
+          <h2 id="growth-modal-title" class="modal-title">성장 선택 (0건)</h2>
+        </div>
+        <button id="btn-close-growth" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="growth-auto-bar">
+        <span id="growth-unit-sub" class="muted-xs">대기 중인 성장을 확인하세요</span>
+        <button id="btn-growth-auto-all" class="btn-xs btn-gold-outline" type="button">라카즈엘 일괄 자동 선택</button>
+      </div>
+      <div id="growth-cards-stage" class="growth-cards-stage"></div>
+      <div id="growth-modal-foot" class="modal-foot split">
+        <button id="btn-growth-reroll" class="btn btn-ghost" type="button">리롤</button>
+        <button id="btn-growth-later" class="btn btn-ghost" type="button">나중에</button>
+      </div>
+    </div>
+
+    <!-- 선수 상세 바텀시트 -->
+    <div id="sheet-unit" class="bottom-sheet hidden" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div id="sheet-unit-header" class="sheet-head"></div>
+      <div class="subtab-bar compact">
+        <button class="subtab-btn unit-sub-btn active" data-usub="stats" type="button">능력·스킬</button>
+        <button class="subtab-btn unit-sub-btn" data-usub="tactics" type="button">전술 AI</button>
+        <button class="subtab-btn unit-sub-btn" data-usub="adv" type="button">유물·전직</button>
+        <button class="subtab-btn unit-sub-btn" data-usub="career" type="button">통산 기록</button>
+      </div>
+      <div id="sheet-unit-body" class="sheet-body"></div>
+    </div>
+
+    <!-- 드래프트 컵 모달 -->
+    <div id="modal-draft" class="modal-dialog hidden" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">공유 풀 드래프트 컵</span>
+          <h2 id="draft-title" class="modal-title">드래프트 컵</h2>
+        </div>
+        <button id="btn-close-draft" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="draft-body" class="draft-body"></div>
+    </div>
+
+    <!-- 시장 맞교환/임대/스카우트 복권 모달 -->
+    <div id="modal-market-action" class="modal-dialog hidden" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="mkt-modal-title" class="modal-title">시장 활동</h2>
+        <button id="btn-close-mkt-modal" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="mkt-modal-body" class="mkt-modal-body"></div>
+    </div>
+
+    <!-- 전투 중 선수 실시간 상세 팝업 -->
+    <div id="modal-battle-unit" class="modal-dialog hidden" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="bu-title" class="modal-title">선수 상세</h2>
+        <button id="btn-close-bu" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="bu-body" class="bu-body"></div>
+      <div class="modal-foot">
+        <button id="btn-resume-from-bu" class="btn btn-primary full-width" type="button">닫고 전투 재개</button>
+      </div>
+    </div>
+
+    <!-- 시즌 결산 모달 (W30) -->
+    <div id="modal-season" class="modal-dialog hidden" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">30주 시즌 종료</span>
+          <h2 id="season-modal-title" class="modal-title">시즌 결산</h2>
+        </div>
+      </div>
+      <div id="season-modal-body" class="season-modal-body"></div>
+      <div class="modal-foot">
+        <button id="btn-close-season" class="btn btn-primary full-width" type="button">다음 시즌 시작</button>
+      </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/web/arena/app.js"></script>
+</body>
+</html>

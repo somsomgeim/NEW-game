@@ -1,0 +1,8 @@
+key	kind	speaker	text	ids
+sys_resident.0001	log		{0}와(과) 친구가 되었다	src/sys/resident.js:262:1
+sys_resident.0002	log		{0}와(과) 앙숙이 되었다	src/sys/resident.js:269:2
+sys_resident.0007	log		요구를 들어줬다: {0}	src/sys/resident.js:552:10
+sys_resident.0008	log		요구가 무시당했다: {0}	src/sys/resident.js:560:11
+sys_resident.0034	log		친구가 끌려갔다	src/sys/resident.js:837:43
+sys_resident.0040	log		{0} 부상이 나았다	src/sys/resident.js:1137:50
+sys_resident.0043	log		{0}(으)로 진화했다	src/sys/resident.js:1182:54

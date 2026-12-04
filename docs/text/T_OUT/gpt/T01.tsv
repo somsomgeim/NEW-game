@@ -1,0 +1,407 @@
+b.bel.enemy_near.1	짐 앞까지 오겠느냐!
+b.bel.enemy_near.2	한 발 더 와 보거라!
+b.bel.enemy_near.3	네놈, 겁도 없구나!
+b.bel.enemy_near.4	옥좌는 넘보지 마라!
+b.bel.hit.1	따갑지도 않구나!
+b.bel.hit.2	그게 다냐!
+b.bel.hit.3	짐은 끄떡없느니라!
+b.bel.low_hp.1	아직 서 있지 않느냐!
+b.bel.low_hp.2	다리가 잠깐 떨릴 뿐!
+b.bel.low_hp.3	집사, 오지 않아도 된다!
+b.bel.kidnapped.1	감히 짐을 업느냐!
+b.bel.kidnapped.2	출구로 가지 말거라!
+b.bel.kidnapped.3	이 발길질도 받아라!
+b.bel.rescued.1	짐이 봐준 줄 알거라!
+b.bel.rescued.2	제법 빨리 왔구나!
+b.bel.rescued.3	고맙다는 말은 안 한다!
+b.bel.carried_rak.1	집사, 고개를 들거라!
+b.bel.carried_rak.2	짐이 길을 보아 주마!
+b.bel.carried_rak.3	좀 더 빨리 가거라!
+b.bel.attack_fist.1	작은 주먹을 얕보느냐!
+b.bel.attack_fist.2	한 대 더 받아라!
+b.bel.attack_fist.3	마력 없이도 때려 주마!
+b.bel.attack_sword.1	칼이 좀 길 뿐이니라!
+b.bel.attack_sword.2	그람몬, 꽉 잡혀 있거라!
+b.bel.attack_sword.3	짐의 칼을 받거라!
+b.bel.wave_start.1	또 문을 넘는구나!
+b.bel.wave_start.2	들어온 걸 후회하거라!
+b.bel.wave_start.3	짐이 직접 맞아 주마!
+b.bel.wave_clear.1	보았느냐, 짐의 승리!
+b.bel.wave_clear.2	모두 짐 덕이니라!
+b.bel.wave_clear.3	옥좌 근처도 못 왔구나!
+b.bel.combo.1	저기서 또 터지는구나!
+b.bel.combo.2	다음 것도 밟아 보거라!
+b.bel.combo.3	집사, 한 번 더 해 보거라!
+b.bel.monster_down.1	감히 짐의 부하를!
+b.bel.monster_down.2	일어나거라, 아직이다!
+b.bel.new_monster.1	네 이름은 짐이 짓겠다!
+b.bel.new_monster.2	새 부하가 왔구나!
+b.bel.idle.1	집사, 짐 좀 보거라!
+b.bel.idle.2	할 일이 왜 없느냐!
+b.bel.idle.3	옥좌에만 앉아 있으라고?
+b.bel.idle.4	네놈은 안 심심하냐?
+b.bel.idle.5	짐도 데려가거라!
+b.bel.hungry.1	버섯 말고는 없느냐!
+b.bel.hungry.2	배에서 소리가 나는구나!
+b.bel.hungry.3	다른 걸 내오거라!
+b.bel.nightfall.1	주먹이 단단해졌구나!
+b.bel.nightfall.2	짐의 발이 가벼워졌도다!
+b.bel.dawn.1	여신이 또 눈을 떴구나!
+b.bel.dawn.2	햇빛 따위 치워 버려라!
+b.bel.whim_ok.1	짐의 말을 잘 들었구나!
+b.bel.whim_ok.2	오늘은 마음에 드는구나!
+b.bel.whim_fail.1	짐이 뭐라 하였느냐!
+b.bel.whim_fail.2	흥, 이제 말도 안 하겠다!
+b.bel.throne_breach.1	옥좌에서 떨어지거라!
+b.bel.throne_breach.2	누구 허락으로 왔느냐!
+b.bel.throne_breach.3	여기는 짐의 방이다!
+b.bel.power_up.1	뿔도 다시 커지겠지?
+b.bel.power_up.2	이제 좀 돌아오는구나!
+b.rak.grab.1	잠시 옮겨 드리죠
+b.rak.grab.2	손 위에 올라오십시오
+b.rak.grab.3	다른 자리로 가시죠
+b.rak.grab.4	흔들리지 않게 잡겠습니다
+b.rak.drop_fight.1	이쪽을 맡아 주십시오
+b.rak.drop_fight.2	일손을 잠시 빌리죠
+b.rak.drop_fight.3	밀리기 전에 막으시죠
+b.rak.drop_work.1	여기서 일해 주십시오
+b.rak.drop_work.2	자원을 모아 두시죠
+b.rak.drop_work.3	쉬셨으면 시작하시죠
+b.rak.enemy_spot.1	문에 모험가가 보입니다
+b.rak.enemy_spot.2	새 파티가 들어오는군요
+b.rak.enemy_spot.3	입구를 살펴보십시오
+b.rak.bel_danger.1	마왕님, 적 쪽입니다!
+b.rak.bel_danger.2	그 발걸음은 멈추십시오!
+b.rak.bel_danger.3	제 쪽으로 오십시오!
+b.rak.kidnap_alarm.1	출구로 업고 갑니다!
+b.rak.kidnap_alarm.2	마왕님을 내려놓으시죠!
+b.rak.kidnap_alarm.3	업고 달리는 적을 막으세요!
+b.rak.rescue.1	이제 내려오셔도 됩니다
+b.rak.rescue.2	마왕님, 다친 곳은요?
+b.rak.rescue.3	제 곁으로 모시겠습니다
+b.rak.combo.1	설계한 순서대로군요
+b.rak.combo.2	다음 함정도 맞았군요
+b.rak.combo.3	발 디딜 곳을 잘 골랐죠
+b.rak.gather.1	직접 캐 보겠습니다
+b.rak.gather.2	이쪽부터 두드려 보죠
+b.rak.gather.3	자원을 챙길 시간이군요
+b.rak.carry_max.1	등짐을 비우고 오죠
+b.rak.carry_max.2	더 쌓으면 쏟아지겠군요
+b.rak.unlock_res.1	새 재료를 쓸 수 있겠군요
+b.rak.unlock_res.2	이 자원도 모아 두시죠
+b.rak.nightfall.1	걸음이 한결 가볍군요
+b.rak.nightfall.2	밤일을 서두르겠습니다
+b.rak.dawn.1	해가 떴으니 대비하시죠
+b.rak.dawn.2	낮 동안은 버텨야겠군요
+b.rak.tired.1	잠시 숨을 고르겠습니다
+b.rak.tired.2	다리가 꽤 무겁군요
+b.rak.low_hp.1	한 대 더 맞으면 곤란하죠
+b.rak.low_hp.2	상처부터 살펴야겠군요
+b.rak.low_hp.3	잠깐 뒤로 빠지겠습니다
+b.rak.down.1	마왕님은 무사하십니까…
+b.rak.down.2	옥좌 쪽을 부탁합니다…
+b.rak.leak.1	출구로 빠져나갔군요
+b.rak.leak.2	놓친 적이 있습니다
+b.rak.leak.3	뒤쫓기엔 늦었군요
+b.rak.wave_start.1	웨이브를 막아 보시죠
+b.rak.wave_start.2	각자 자리를 지키십시오
+b.rak.wave_clear.1	이번 파티는 다 막았군요
+b.rak.wave_clear.2	(함정은 제가 놓았습니다)
+b.rak.wave_clear.3	마왕님, 이제 나오셔도 됩니다
+b.rak.monster_down.1	빈자리를 메우겠습니다
+b.rak.monster_down.2	다음 몬스터를 보내시죠
+b.rak.shockwave.1	뒤로 밀어 드리죠
+b.rak.shockwave.2	길을 좀 비워 주십시오
+b.rak.seal_loose.1	봉인이 잠시 풀렸군요
+b.rak.seal_loose.2	지금이라면 쏠 수 있습니다
+b.gram.attack.1	주인, 끝까지 휘둘러라!
+b.gram.attack.2	손목을 더 틀어 보거라!
+b.gram.attack.3	내 칼날은 아직 멀쩡하다!
+b.gram.warn_side.1	왼쪽에서 온다, 주인!
+b.gram.warn_side.2	오른쪽 적을 보거라!
+b.gram.warn_side.3	뒤돌아라, 적이 있다!
+b.gram.warn_side.4	발밑 함정을 피하거라!
+b.gram.warn_kidnap.1	저놈이 주인을 업는다!
+b.gram.warn_kidnap.2	집사, 출구부터 막아라!
+b.gram.warn_kidnap.3	주인, 등에 매달리지 마라!
+b.gram.boss_appear.1	저놈은 이름값 좀 하겠군!
+b.gram.boss_appear.2	주인, 만만한 적이 아니다!
+b.gram.bel_low.1	주인, 무릎이 꺾이는구나!
+b.gram.bel_low.2	집사를 부르라니까!
+b.gram.bel_low.3	고집 말고 뒤로 빠져라!
+b.gram.win.1	내 칼날을 잘 보았느냐!
+b.gram.win.2	주인과 내가 다 막았구나!
+b.gram.idle.1	손바닥이 자꾸 비는구나!
+b.gram.idle.2	주인, 손이 더 안 크느냐?
+b.gram.idle.3	나를 놓치지만 말거라!
+b.gram.nightfall.1	밤이니 더 휘둘러 보아라!
+b.gram.nightfall.2	해가 졌구나, 내 차례다!
+b.gram.jab_rak.1	참모, 거긴 너무 벌어졌다!
+b.gram.jab_rak.2	그 배치로 막겠느냐?
+b.sh.shizuka.first.1	주군 곁을 맡겠습니다
+b.sh.shizuka.first.2	시즈카, 배치받았습니다
+b.sh.shizuka.skill.1	검을 받아라!
+b.sh.shizuka.skill.2	물러설 틈은 없다!
+b.sh.shizuka.skill.3	그 자리에서 막아라!
+b.sh.shizuka.down.1	주군, 송구합니다…
+b.sh.shizuka.down.2	손에 힘이 안 들어갑니다…
+b.sh.shizuka.down.3	더 버티지 못했습니다…
+b.sh.shizuka.near.1	주군께 다가가지 마라!
+b.sh.shizuka.near.2	거기서 발을 멈춰라!
+b.sh.shizuka.near.3	옥좌 앞은 내가 막는다!
+b.sh.shizuka.grabbed.1	옮길 곳을 알려 주십시오
+b.sh.shizuka.grabbed.2	검은 제가 잡겠습니다
+b.sh.shizuka.grabbed.3	참모께 맡기겠습니다
+b.sh.shizuka.drop_work.1	맡긴 일부터 마치겠습니다
+b.sh.shizuka.drop_work.2	손을 쉬지 않겠습니다
+b.sh.shizuka.drop_fight.1	이 길을 지키겠습니다
+b.sh.shizuka.drop_fight.2	다가오는 적부터 베겠습니다
+b.sh.shizuka.drop_fight.3	주군께는 못 간다!
+b.sh.shizuka.idle.1	다음 명을 기다립니다
+b.sh.shizuka.idle.2	검을 내려놓지는 않겠습니다
+b.sh.shizuka.idle.3	주군, 부르셨습니까?
+b.sh.shizuka.hungry.1	식사 후 복귀하겠습니다
+b.sh.shizuka.hungry.2	빈속으로는 오래 못 버팁니다
+b.sh.shizuka.tired.1	잠깐 앉겠습니다
+b.sh.shizuka.tired.2	눈을 쉬어야겠습니다
+b.sh.shizuka.levelup.1	검이 더 가볍게 움직입니다
+b.sh.shizuka.levelup.2	이제 더 버틸 수 있습니다
+b.sh.shizuka.revive.1	다시 검을 들겠습니다
+b.sh.shizuka.revive.2	주군께 복귀합니다
+b.sh.shizuka.win.1	통로를 지켜 냈습니다
+b.sh.shizuka.win.2	넘어온 적은 없습니다
+b.sh.shizuka.nightfall.1	밤에는 검이 빠릅니다
+b.sh.shizuka.nightfall.2	본래 손놀림이 돌아옵니다
+b.sh.shizuka.boss_meet.1	내 검부터 넘어라!
+b.sh.shizuka.boss_meet.2	네 상대는 나다!
+b.sh.brongar.first.1	대장 곁에 서겠소!
+b.sh.brongar.first.2	여기가 내 자리구려!
+b.sh.brongar.skill.1	이번엔 밀어붙이겠소!
+b.sh.brongar.skill.2	발을 단단히 딛으시오!
+b.sh.brongar.skill.3	버틸 테면 버텨 보시오!
+b.sh.brongar.down.1	나까지 넘어졌구려…
+b.sh.brongar.down.2	대장, 잠시 누워 있겠소…
+b.sh.brongar.down.3	다리에 힘이 풀렸소…
+b.sh.brongar.near.1	대장께 붙지 마시오!
+b.sh.brongar.near.2	내 몸부터 넘어야 하오!
+b.sh.brongar.near.3	이쪽으로 오시오, 이쪽!
+b.sh.brongar.grabbed.1	참모 양반, 제법이오!
+b.sh.brongar.grabbed.2	나까지 번쩍 드는구려!
+b.sh.brongar.grabbed.3	손이 안 떨리시오?
+b.sh.brongar.drop_work.1	힘쓰는 일이라면 좋소!
+b.sh.brongar.drop_work.2	참모 양반, 바로 하겠소!
+b.sh.brongar.drop_fight.1	앞줄은 내게 맡기시오!
+b.sh.brongar.drop_fight.2	여기서 한 발도 안 빼겠소!
+b.sh.brongar.drop_fight.3	몰려와도 받아 주겠소!
+b.sh.brongar.idle.1	대장, 부를 일 없소?
+b.sh.brongar.idle.2	몸이 근질거리는구려!
+b.sh.brongar.idle.3	참모 양반은 안 쉬시오?
+b.sh.brongar.hungry.1	배부터 채워야겠소!
+b.sh.brongar.hungry.2	식사할 때가 됐구려!
+b.sh.brongar.tired.1	어깨 좀 풀고 하겠소
+b.sh.brongar.tired.2	다리를 쉬게 해 주시오
+b.sh.brongar.levelup.1	주먹이 더 묵직해졌소!
+b.sh.brongar.levelup.2	몸이 단단해졌구려!
+b.sh.brongar.revive.1	다시 서니 훤하구려!
+b.sh.brongar.revive.2	대장, 아직 쓸 만하오!
+b.sh.brongar.win.1	다 막았으니 웃으시오!
+b.sh.brongar.win.2	통로가 훤해졌구려!
+b.sh.brongar.nightfall.1	밤바람에 몸이 풀리오!
+b.sh.brongar.nightfall.2	해가 지니 팔팔하구려!
+b.sh.brongar.boss_meet.1	제법 버티게 생겼구려!
+b.sh.brongar.boss_meet.2	자, 서로 밀어 봅시다!
+b.sh.mirage.first.1	제 자리도 있었네요?
+b.sh.mirage.first.2	이쪽에 서면 되겠죠?
+b.sh.mirage.skill.1	눈을 어디에 두셨어요?
+b.sh.mirage.skill.2	칼날은 여기 있네요?
+b.sh.mirage.skill.3	늦게 돌아보셨네요?
+b.sh.mirage.down.1	바닥에서 뵙게 됐네요…
+b.sh.mirage.down.2	발을 잘못 디뎠나요…
+b.sh.mirage.down.3	이번엔 제가 누울 차례네요…
+b.sh.mirage.near.1	마왕님께 너무 가까운데요?
+b.sh.mirage.near.2	그 발은 치워 주시겠어요?
+b.sh.mirage.near.3	저부터 보셔야 하지 않나요?
+b.sh.mirage.grabbed.1	라카즈엘 님, 어디로요?
+b.sh.mirage.grabbed.2	이렇게 데려가시네요?
+b.sh.mirage.grabbed.3	손을 빌려 주신 건가요?
+b.sh.mirage.drop_work.1	저도 일을 해야겠네요?
+b.sh.mirage.drop_work.2	시키셨으니 해 볼까요?
+b.sh.mirage.drop_fight.1	저쪽이 비어 있네요?
+b.sh.mirage.drop_fight.2	싸움에 저만 빠질 수 있나요?
+b.sh.mirage.drop_fight.3	누구부터 볼까요?
+b.sh.mirage.idle.1	라카즈엘 님, 한가하세요?
+b.sh.mirage.idle.2	저를 찾고 계셨나요?
+b.sh.mirage.idle.3	눈이 마주쳤네요?
+b.sh.mirage.hungry.1	빈속은 못 숨기겠네요
+b.sh.mirage.hungry.2	먹을 건 남겨 두셨죠?
+b.sh.mirage.tired.1	잠깐 눈을 감아도 될까요?
+b.sh.mirage.tired.2	발걸음이 무거워졌네요
+b.sh.mirage.levelup.1	칼이 한결 잘 움직이네요
+b.sh.mirage.levelup.2	전보다 빠르지 않나요?
+b.sh.mirage.revive.1	누워만 있을 줄 아셨나요?
+b.sh.mirage.revive.2	다시 눈이 마주쳤네요?
+b.sh.mirage.win.1	더 올 분은 없나요?
+b.sh.mirage.win.2	들어올 땐 씩씩하셨는데요?
+b.sh.mirage.nightfall.1	밤에는 더 잘 보셔야 해요
+b.sh.mirage.nightfall.2	해가 지니 몸이 풀리네요
+b.sh.mirage.boss_meet.1	이름은 들어 봤는데요?
+b.sh.mirage.boss_meet.2	직접 뵈니 반갑네요?
+b.npc.peddler.arrive.1	밤손님을 맞아 주시죠!
+b.npc.peddler.arrive.2	등짐 서랍 열겠습죠!
+b.npc.peddler.arrive.3	딸랑, 물건 보러 오시죠!
+b.npc.peddler.buy.1	잘 골라 가십니다!
+b.npc.peddler.buy.2	다음에도 찾아 주시죠!
+b.npc.peddler.buy.3	손님 손에 딱 맞겠습죠!
+b.npc.peddler.nobuy.1	눈으로만 사셔도 됩죠
+b.npc.peddler.nobuy.2	다시 열어 드리면 되죠
+b.npc.peddler.leave.1	서랍 닫고 가겠습죠
+b.npc.peddler.leave.2	다음 밤에 또 뵙습죠
+b.pair.bel_rak.1	짐이 왜 작아 보이느냐? / 가까이 계셔도 작으십니다
+b.pair.bel_rak.2	집사도 왕관을 쓰거라 / 제겐 모자가 있습니다
+b.pair.bel_rak.3	짐이 길을 안내하마! / 출구로 가고 계십니다
+b.pair.bel_rak.4	옥좌를 더 높여라! / 내려오실 때 부르시겠죠
+b.pair.bel_rak.5	짐은 낮잠 따위 안 잔다! / 눈부터 뜨시지요
+b.pair.bel_rak.6	모두 짐을 보게 하거라! / 우선 일부터 마치겠습니다
+b.pair.gram_bel.1	주인, 손이 헐거우니라 / 네 손잡이가 굵은 게다!
+b.pair.gram_bel.2	들고만 있으니 심심하구나 / 칼이 말도 많구나!
+b.pair.gram_bel.3	내가 너무 길어 보이느냐? / 짐이 곧 커질 것이니라!
+b.pair.brongar_rak.1	참모 양반, 말이 길구려! / 끝까지 듣고 움직이십시오
+b.pair.brongar_rak.2	이 정도면 됐지 않소? / 한 번 더 살펴보시죠
+b.pair.brongar_rak.3	내가 먼저 가겠소! / 길은 알고 가시는 겁니까?
+b.pair.mirage_rak.1	라카즈엘 님, 놀라셨어요? / 발소리부터 내 주십시오
+b.pair.mirage_rak.2	제 쪽을 자꾸 보시네요? / 어디 가시는지 보아야죠
+b.pair.shizuka_bel.1	주군의 명을 따르겠습니다 / 역시 말귀가 밝구나!
+b.pair.shizuka_bel.2	옥좌 앞을 지키겠습니다 / 짐의 부하다운 말이로다!
+b.boss.toby.appear.1	얘들아, 내 뒤를 따라와!
+b.boss.toby.appear.2	동굴 입구는 익숙하지!
+b.boss.toby.appear.3	오늘은 앞에서 안 넘어져!
+b.boss.toby.skill.1	검을 꽉 잡고 간다!
+b.boss.toby.skill.2	한꺼번에 밀고 들어가!
+b.boss.toby.skill.3	길 비켜, 멈출 수 없어!
+b.boss.toby.half.1	붕대만 감으면 괜찮아!
+b.boss.toby.half.2	이 정도로 돌아갈까 봐?
+b.boss.toby.defeat.1	다음엔 꼭 지나간다…
+b.boss.toby.defeat.2	새 검도 안 통하네…
+b.boss.greta.appear.1	마왕부터 찾아볼까
+b.boss.greta.appear.2	작은 발자국도 놓치지 마
+b.boss.greta.appear.3	빈손으로는 안 돌아가
+b.boss.greta.skill.1	연기 속을 잘 봐
+b.boss.greta.skill.2	장치는 잠깐 쉬어
+b.boss.greta.skill.3	멈췄을 때 지나간다
+b.boss.greta.half.1	이 정도론 안 놔줘
+b.boss.greta.half.2	수고가 꽤 드는군
+b.boss.greta.defeat.1	오늘은 여기까지군…
+b.boss.greta.defeat.2	출구가 저쪽이었지…
+b.boss.nina.appear.1	이번엔 뭘 챙겨 갈까?
+b.boss.nina.appear.2	마검이 또 떠드네!
+b.boss.nina.appear.3	칸막이가 좀 낮지 않아?
+b.boss.nina.skill.1	눈 깜빡이면 놓쳐!
+b.boss.nina.skill.2	어느 쪽을 막을 건데?
+b.boss.nina.skill.3	넘어가는 건 금방이지!
+b.boss.nina.half.1	아직 빠져나갈 길은 있어
+b.boss.nina.half.2	값비싼 칼 좀 써 볼까!
+b.boss.nina.defeat.1	칼까지 놓치겠네…
+b.boss.nina.defeat.2	아야, 발이 꼬였어!
+b.boss.garet.appear.1	후배들, 내가 먼저 간다!
+b.boss.garet.appear.2	직접 와 보니 다르구나!
+b.boss.garet.appear.3	초보들에겐 좀 벅차겠네!
+b.boss.garet.skill.1	방패 놓치지 말고 따라와!
+b.boss.garet.skill.2	칸막이째 밀어 주마!
+b.boss.garet.skill.3	돌아가는 칼을 조심해라!
+b.boss.garet.half.1	이제 몸이 좀 풀렸구나!
+b.boss.garet.half.2	후배들 보는 앞인데!
+b.boss.garet.defeat.1	내 방패도 넘어가는군…
+b.boss.garet.defeat.2	보고서를 고쳐야겠어…
+b.boss.ortia.appear.1	작은 마왕을 찾으러 왔어
+b.boss.ortia.appear.2	축복은 잘 받았니?
+b.boss.ortia.appear.3	숨겨도 내가 알아보지
+b.boss.ortia.skill.1	천장도 막아 뒀니?
+b.boss.ortia.skill.2	모여 있으니 편하네
+b.boss.ortia.skill.3	장치까지 같이 맞겠네
+b.boss.ortia.half.1	이렇게까지 막을 줄이야
+b.boss.ortia.half.2	나도 더 써 봐야겠네
+b.boss.ortia.defeat.1	내 계산이 틀렸네…
+b.boss.ortia.defeat.2	다음엔 안 놓칠 거야…
+b.boss.hester.appear.1	보고서부터 대조하죠
+b.boss.hester.appear.2	함정 위치는 알고 왔어요
+b.boss.hester.appear.3	통로를 확인하겠습니다
+b.boss.hester.skill.1	표시한 곳에 모이세요
+b.boss.hester.skill.2	저 지점을 노리세요
+b.boss.hester.skill.3	지도대로 움직이세요
+b.boss.hester.half.1	암살자들을 보내세요
+b.boss.hester.half.2	추가 인원이 필요하군요
+b.boss.hester.defeat.1	심사부터 다시 해야겠군요
+b.boss.hester.defeat.2	지도도 고쳐야겠어요
+b.boss.dorgan.appear.1	계약대로 데려가겠다!
+b.boss.dorgan.appear.2	몸값만큼 버텨 보아라!
+b.boss.dorgan.appear.3	용병들, 길을 열어라!
+b.boss.dorgan.skill.1	도끼가 지나간다!
+b.boss.dorgan.skill.2	칸막이째 부숴 주마!
+b.boss.dorgan.skill.3	내 뒤에서 밀어라!
+b.boss.dorgan.half.1	돈 더 줄 테니 일어나!
+b.boss.dorgan.half.2	누워 있을 때가 아니다!
+b.boss.dorgan.defeat.1	계약금을 다시 따져야겠군…
+b.boss.dorgan.defeat.2	이 일은 너무 비싸구나…
+b.boss.arto.appear.1	검을 맞대러 왔습니다!
+b.boss.arto.appear.2	이번엔 끝까지 겨뤄요!
+b.boss.arto.appear.3	마왕님을 뵙고 싶습니다!
+b.boss.arto.skill.1	제 칼을 받아 주세요!
+b.boss.arto.skill.2	옆으로 물러나십시오!
+b.boss.arto.skill.3	곧장 베어 가겠습니다!
+b.boss.arto.half.1	아직 검을 들 수 있어요!
+b.boss.arto.half.2	끝까지 상대해 주십시오!
+b.boss.arto.defeat.1	이번엔 제가 졌네요…
+b.boss.arto.defeat.2	검을 놓치고 말았군요…
+b.boss.seraphina.appear.1	칼부터 내려 주시겠어요?
+b.boss.seraphina.appear.2	다치신 분은 없나요?
+b.boss.seraphina.appear.3	기도를 드리러 왔어요
+b.boss.seraphina.skill.1	여신님, 굽어봐 주세요
+b.boss.seraphina.skill.2	제 곁에서 쉬어 가세요
+b.boss.seraphina.skill.3	손을 모아 주세요
+b.boss.seraphina.half.1	기도를 멈추지 않겠어요
+b.boss.seraphina.half.2	아직 눈을 감을 수 없어요
+b.boss.seraphina.defeat.1	손이 자꾸 풀리네요…
+b.boss.seraphina.defeat.2	더는 서 있기가 어렵네요…
+b.boss.garet.final.1	이번엔 함께 간다!
+b.boss.garet.final.2	지난번처럼 안 넘어져!
+b.boss.ortia.final.1	다 같이 오니 반갑지?
+b.boss.ortia.final.2	저번 계산은 고쳤어
+b.boss.arto.final.1	다시 검을 청하겠습니다!
+b.boss.arto.final.2	동료들과 함께 왔습니다!
+b.boss.seraphina.final.1	함께 기도하러 왔어요
+b.boss.seraphina.final.2	이번에도 다치지 마세요
+b.boss.toby.return.1	이번 장비는 더 튼튼해!
+b.boss.toby.return.2	검부터 고쳐 왔지!
+b.boss.toby.return.3	또 왔다고 놀라지 마!
+b.named.momo.appear.1	주문은 외워 왔어요!
+b.named.momo.appear.2	토비, 천천히 가요!
+b.named.momo.appear.3	저도 뒤에서 따라갈게요!
+b.named.momo.skill.1	첫 구절이 뭐였죠?
+b.named.momo.skill.2	외웠는데 입이 꼬여요!
+b.named.momo.skill.3	다시, 처음부터 할게요!
+b.named.momo.down.1	안경이 자꾸 미끄러져…
+b.named.momo.down.2	토비, 먼저 가요…
+b.named.dunk.appear.1	짐은 내가 들어 줄게
+b.named.dunk.appear.2	토비, 천천히 둘러보자
+b.named.dunk.appear.3	빈손으로 나가긴 싫어
+b.named.dunk.treasure.1	반짝이는 게 여기 있어!
+b.named.dunk.treasure.2	가방에 들어갈까?
+b.named.dunk.treasure.3	저것까지 담아 가자!
+b.named.dunk.down.1	가방 좀 받아 줘…
+b.named.dunk.down.2	으으, 짐이 너무 무거워…
+b.named.otto.appear.1	일마, 내 뒤를 따르게
+b.named.otto.appear.2	발밑부터 살펴보겠네
+b.named.otto.appear.3	숨겨 둔 것을 보세
+b.named.otto.skill.1	가려진 바닥을 비추게
+b.named.otto.skill.2	저 함정을 확인하게
+b.named.otto.skill.3	불빛을 이쪽으로 들게
+b.named.otto.down.1	일마, 물러서게…
+b.named.otto.down.2	이런 함정을 놓쳤군…
+b.named.ilma.appear.1	스승님을 따르겠습니다
+b.named.ilma.appear.2	스승님, 길을 살피겠습니다
+b.named.ilma.appear.3	명령대로 움직이겠습니다
+b.named.ilma.skill.1	움직임을 막겠습니다
+b.named.ilma.skill.2	지금 묶어 두겠습니다
+b.named.ilma.skill.3	여기서 멈추십시오
+b.named.ilma.down.1	스승님, 늦었습니다…
+b.named.ilma.down.2	봉인을 놓쳤습니다…

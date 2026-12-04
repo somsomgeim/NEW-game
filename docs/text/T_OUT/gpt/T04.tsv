@@ -1,0 +1,403 @@
+b.adv.thief.appear.1	밧줄부터 챙겼지!
+b.adv.thief.appear.2	금화 소문 듣고 왔어
+b.adv.thief.appear.3	함정은 내가 볼게
+b.adv.thief.appear.4	발 디딜 곳부터 살펴
+b.adv.thief.down.1	밧줄을 못 잡았네…
+b.adv.thief.down.2	금화도 못 챙겼는데…
+b.adv.thief.down.3	손이 먼저 풀렸어…
+b.adv.thief.treasure.1	저 반짝임은 내 차지!
+b.adv.thief.treasure.2	뚜껑부터 조심히 보자
+b.adv.thief.treasure.3	값이 얼마나 나갈까?
+b.adv.thief.trap.1	확인하고 밟았어야지!
+b.adv.thief.trap.2	밧줄 좀 내려 줘!
+b.adv.thief.trap.3	해제할 틈도 없었네!
+b.adv.thief.kidnap.1	업었으니 길을 비켜!
+b.adv.thief.kidnap.2	이 꼬마부터 데려간다!
+b.adv.warrior.appear.1	방패는 꽉 잡았어!
+b.adv.warrior.appear.2	뒤에서 따라와 줄 거지?
+b.adv.warrior.appear.3	화살은 내가 받아 볼게
+b.adv.warrior.appear.4	서, 선두는 이쪽 맞지?
+b.adv.warrior.down.1	방패가 너무 무거워…
+b.adv.warrior.down.2	먼저 쓰러져서 미안…
+b.adv.warrior.down.3	손이 끝내 풀렸네…
+b.adv.warrior.treasure.1	보물 앞에도 방패 들까?
+b.adv.warrior.treasure.2	저걸 가져가도 되나?
+b.adv.warrior.treasure.3	반짝이는 게 눈에 띄네
+b.adv.warrior.trap.1	바닥까진 못 막았어!
+b.adv.warrior.trap.2	방패 아래서 터졌잖아!
+b.adv.warrior.trap.3	발을 어디에 둬야 해?!
+b.adv.warrior.kidnap.1	업고도 방패 들 수 있나?
+b.adv.warrior.kidnap.2	꼬마를 업었어, 엄호해!
+b.adv.cleric.appear.1	뒤에서 치료할게요
+b.adv.cleric.appear.2	넘어지면 불러 주세요
+b.adv.cleric.appear.3	여기서 손을 모을게요
+b.adv.cleric.appear.4	저, 다 함께 가요
+b.adv.cleric.down.1	제가 먼저 누웠네요…
+b.adv.cleric.down.2	손을 못 뻗겠어요…
+b.adv.cleric.down.3	동료들은 괜찮나요…
+b.adv.cleric.treasure.1	저 상자는 괜찮을까요?
+b.adv.cleric.treasure.2	챙기실 동안 기다릴게요
+b.adv.cleric.treasure.3	반짝이는 게 있네요
+b.adv.cleric.trap.1	앗, 발을 못 빼겠어요!
+b.adv.cleric.trap.2	저도 치료가 필요해요!
+b.adv.cleric.trap.3	여긴 밟지 마세요!
+b.adv.cleric.kidnap.1	업혀 계세요, 나갈게요
+b.adv.cleric.kidnap.2	놓치지 않게 잡을게요
+b.adv.archer.appear.1	뒤에서 활을 겨눌게
+b.adv.archer.appear.2	사냥감과 거리를 둬
+b.adv.archer.appear.3	통로가 곧아서 좋군
+b.adv.archer.appear.4	멀리서부터 살펴보자
+b.adv.archer.down.1	활을 당길 힘이 없어…
+b.adv.archer.down.2	거리를 못 벌렸군…
+b.adv.archer.down.3	시위를 놓쳤어…
+b.adv.archer.treasure.1	소재 말고 보물도 있군
+b.adv.archer.treasure.2	활은 놓지 말고 챙기자
+b.adv.archer.treasure.3	저걸 팔면 꽤 받겠어
+b.adv.archer.trap.1	바닥은 못 피했군!
+b.adv.archer.trap.2	물러설 곳에도 함정이!
+b.adv.archer.trap.3	활을 들 틈도 없네!
+b.adv.archer.kidnap.1	활 대신 꼬마를 업었군
+b.adv.archer.kidnap.2	출구까지 거리를 벌려!
+b.adv.sapper.appear.1	지도 낼 길부터 파자
+b.adv.sapper.appear.2	곡괭이 날은 멀쩡해
+b.adv.sapper.appear.3	칸막이는 부수면 그만이지
+b.adv.sapper.appear.4	바위를 뚫어 가자고
+b.adv.sapper.down.1	내 몸이 먼저 꺾였네…
+b.adv.sapper.down.2	자루를 더 못 쥐겠군…
+b.adv.sapper.down.3	파던 길도 못 끝냈네…
+b.adv.sapper.treasure.1	돌 사이에 보물이 있네
+b.adv.sapper.treasure.2	땅 파다 이런 것도 보네
+b.adv.sapper.treasure.3	일단 꺼내 놓고 보자
+b.adv.sapper.trap.1	단단한 바닥인 줄 알았지!
+b.adv.sapper.trap.2	곡괭이로 빠져나갈까!
+b.adv.sapper.trap.3	이걸 먼저 부쉈어야 했네!
+b.adv.sapper.kidnap.1	업었으니 뚫은 길로 간다
+b.adv.sapper.kidnap.2	꼬마 데리고 빠져나가자
+b.adv.mage.appear.1	장치부터 살펴보겠어
+b.adv.mage.appear.2	학회에 보낼 게 많겠군
+b.adv.mage.appear.3	뭉쳐 있으면 맞히기 쉽지
+b.adv.mage.appear.4	많이 걷게 하진 말아 줘
+b.adv.mage.down.1	너무 가까이 왔잖아…
+b.adv.mage.down.2	주문이 끊겨 버렸어…
+b.adv.mage.down.3	다리에 힘이 안 남았네…
+b.adv.mage.treasure.1	연구할 만한 물건일까?
+b.adv.mage.treasure.2	저것도 가져가 볼까?
+b.adv.mage.treasure.3	상자 열기 전에 살펴봐
+b.adv.mage.trap.1	장치가 발밑에 있었어!
+b.adv.mage.trap.2	후드가 눈을 가렸잖아!
+b.adv.mage.trap.3	이 배치를 놓쳤다니!
+b.adv.mage.kidnap.1	무겁진 않아서 다행이네
+b.adv.mage.kidnap.2	업었으니 빨리 나가자
+b.adv.hero.appear.1	오늘 내 이름을 알려 주지!
+b.adv.hero.appear.2	용사가 될 검을 봐라!
+b.adv.hero.appear.3	여럿이 와도 베어 넘긴다!
+b.adv.hero.appear.4	선두는 나한테 맡겨!
+b.adv.hero.down.1	방금 건 기록하지 마…
+b.adv.hero.down.2	아직 이름도 못 알렸어…
+b.adv.hero.down.3	용사도 넘어질 수 있지…
+b.adv.hero.treasure.1	내 첫 보물로 삼겠어!
+b.adv.hero.treasure.2	이것도 내 공으로 쳐 줘!
+b.adv.hero.treasure.3	상자 앞에서 잘 봐 둬!
+b.adv.hero.trap.1	함정 따윈… 으아악!
+b.adv.hero.trap.2	검으로 막는 게 아니었네!
+b.adv.hero.trap.3	이건 못 본 걸로 해!
+b.adv.hero.kidnap.1	마왕을 업은 건 나야!
+b.adv.hero.kidnap.2	출구에서 내 이름 외쳐 줘!
+b.adv.assassin.appear.1	표적까지 곧장
+b.adv.assassin.appear.2	발소리 낮춰
+b.adv.assassin.appear.3	시선 밖으로 이동
+b.adv.assassin.appear.4	가까이 갈 때까지 숨는다
+b.adv.assassin.down.1	접근 실패…
+b.adv.assassin.down.2	발이 멎었군…
+b.adv.assassin.down.3	표적을 놓쳤어…
+b.adv.assassin.treasure.1	상자는 나중에
+b.adv.assassin.treasure.2	보물에 멈출 시간 없어
+b.adv.assassin.treasure.3	목표는 저쪽
+b.adv.assassin.trap.1	발밑을 놓쳤군!
+b.adv.assassin.trap.2	숨은 자리에도 함정이!
+b.adv.assassin.trap.3	여기서 발이 묶이다니!
+b.adv.assassin.kidnap.1	표적 확보, 출구로
+b.adv.assassin.kidnap.2	업었으니 빠져나간다
+b.adv.alchemist.appear.1	녹여 볼 게 많네!
+b.adv.alchemist.appear.2	병마개는 다 잠갔나?
+b.adv.alchemist.appear.3	독 묻으면 내게 와!
+b.adv.alchemist.appear.4	장치 재료가 궁금한걸!
+b.adv.alchemist.down.1	병들이 굴러가네…
+b.adv.alchemist.down.2	산은 쏟으면 안 되는데…
+b.adv.alchemist.down.3	일단 나부터 세워 줘…
+b.adv.alchemist.treasure.1	어떤 재료일까?
+b.adv.alchemist.treasure.2	병에 조금 담아 갈까?
+b.adv.alchemist.treasure.3	보물도 연구할 수 있지!
+b.adv.alchemist.trap.1	해독제부터 찾아야지!
+b.adv.alchemist.trap.2	끈끈이를 녹여 볼까!
+b.adv.alchemist.trap.3	병마개가 안 열리네!
+b.adv.alchemist.kidnap.1	병 말고 꼬마를 업었네!
+b.adv.alchemist.kidnap.2	등은 잡되 병은 잡지 마!
+b.adv.ram.appear.1	통나무 높이 맞춰!
+b.adv.ram.appear.2	문까지 같이 달려!
+b.adv.ram.appear.3	둘 다 꽉 잡았지?
+b.adv.ram.appear.4	앞사람, 발 좀 맞춰!
+b.adv.ram.down.1	둘이 같이 넘어졌네…
+b.adv.ram.down.2	통나무가 굴러간다…
+b.adv.ram.down.3	네 손부터 힘이 풀렸어…
+b.adv.ram.treasure.1	저건 둘이 들자!
+b.adv.ram.treasure.2	보물 무게는 얼마나 될까?
+b.adv.ram.treasure.3	통나무부터 내려놓자!
+b.adv.ram.trap.1	앞발 멈춰, 함정이야!
+b.adv.ram.trap.2	같이 빠지면 어떡해!
+b.adv.ram.trap.3	뒤에서 밀지 말라니까!
+b.adv.ram.kidnap.1	꼬마 업었으니 앞 좀 봐!
+b.adv.ram.kidnap.2	통나무 말고 이쪽 도와!
+b.adv.bard.appear.1	노래하며 들어가겠소~
+b.adv.bard.appear.2	발걸음에 곡을 붙이리다!
+b.adv.bard.appear.3	모험담 한 곡 얻으러 왔소!
+b.adv.bard.appear.4	박자부터 들어 보시오!
+b.adv.bard.down.1	노래가 끊겼구려…
+b.adv.bard.down.2	손이 줄을 못 잡겠소…
+b.adv.bard.down.3	이 대목은 빼겠소…
+b.adv.bard.treasure.1	금화 소리가 곱구려!
+b.adv.bard.treasure.2	이 상자도 노래에 넣겠소!
+b.adv.bard.treasure.3	보물을 챙기며 부르리다!
+b.adv.bard.trap.1	엇박자로 넘어졌소!
+b.adv.bard.trap.2	발끝에 함정이 있구려!
+b.adv.bard.trap.3	이런 박자는 처음이오!
+b.adv.bard.kidnap.1	꼬마 업고 행진하겠소!
+b.adv.bard.kidnap.2	출구까지 노래는 짧게!
+b.adv.paladin.appear.1	빛을 들고 나아갑니다!
+b.adv.paladin.appear.2	동료들 앞을 지키겠습니다!
+b.adv.paladin.appear.3	숨은 적부터 살피겠습니다!
+b.adv.paladin.appear.4	대신전의 검을 들었습니다!
+b.adv.paladin.down.1	다시 일어서겠습니다…
+b.adv.paladin.down.2	검을 아직 놓지 않겠습니다…
+b.adv.paladin.down.3	동료들, 물러서십시오…
+b.adv.paladin.treasure.1	먼저 안전을 살피십시오
+b.adv.paladin.treasure.2	보물 곁도 확인하겠습니다
+b.adv.paladin.treasure.3	상자는 뒤에 챙기십시오
+b.adv.paladin.trap.1	발이 묶여도 버티겠습니다!
+b.adv.paladin.trap.2	이 바닥은 피하십시오!
+b.adv.paladin.trap.3	함정을 밟았습니다!
+b.adv.paladin.kidnap.1	업고 출구로 가겠습니다!
+b.adv.paladin.kidnap.2	꼬마를 단단히 잡았습니다!
+b.adv.inquisitor.appear.1	바닥부터 확인하자
+b.adv.inquisitor.appear.2	상자도 믿지 마라
+b.adv.inquisitor.appear.3	등불로 구석을 비춰라
+b.adv.inquisitor.appear.4	비밀문을 찾아내겠다
+b.adv.inquisitor.down.1	확인을 놓쳤군…
+b.adv.inquisitor.down.2	손에서 등불이 빠진다…
+b.adv.inquisitor.down.3	봉인부터 했어야 했어…
+b.adv.inquisitor.treasure.1	상자인지 먼저 보겠다
+b.adv.inquisitor.treasure.2	다가가기 전에 비춰라
+b.adv.inquisitor.treasure.3	보물처럼 보일 뿐이다!
+b.adv.inquisitor.trap.1	내 눈을 피한 함정인가!
+b.adv.inquisitor.trap.2	뒤따르는 자는 멈춰라!
+b.adv.inquisitor.trap.3	발을 먼저 빼야겠군!
+b.adv.inquisitor.kidnap.1	마왕을 업었으니 물러서라
+b.adv.inquisitor.kidnap.2	등불 들어 출구를 비춰라!
+b.adv.houndmaster.appear.1	문 밑부터 살펴보자!
+b.adv.houndmaster.appear.2	목줄은 느슨하게 잡자
+b.adv.houndmaster.appear.3	둘 다 내 소리 들어라!
+b.adv.houndmaster.appear.4	숨은 마물 냄새를 찾자!
+b.adv.houndmaster.down.1	개들은 다치지 않았나…
+b.adv.houndmaster.down.2	목줄을 놓치겠어…
+b.adv.houndmaster.down.3	얘들아, 뒤로 돌아가…
+b.adv.houndmaster.treasure.1	보물 냄새도 맡았니?
+b.adv.houndmaster.treasure.2	상자 곁은 내가 볼게
+b.adv.houndmaster.treasure.3	착하지, 찾아냈구나!
+b.adv.houndmaster.trap.1	얘들아, 여기 밟지 마!
+b.adv.houndmaster.trap.2	목줄 당기지 말고 기다려!
+b.adv.houndmaster.trap.3	내 발이 걸렸구나!
+b.adv.houndmaster.kidnap.1	꼬마 업었으니 앞을 찾아!
+b.adv.houndmaster.kidnap.2	얘들아, 출구로 안내해!
+b.adv.porter.appear.1	등을 비우고 왔어유
+b.adv.porter.appear.2	쌓을 자리 넉넉해유
+b.adv.porter.appear.3	짐 나르는 건 맡겨유
+b.adv.porter.appear.4	천천히 뒤따라갈게유
+b.adv.porter.down.1	등짐부터 받아 줘유…
+b.adv.porter.down.2	무릎이 풀렸네유…
+b.adv.porter.down.3	다 흘리고 말았어유…
+b.adv.porter.treasure.1	차곡차곡 담으면 돼유
+b.adv.porter.treasure.2	저것도 싣고 나가유
+b.adv.porter.treasure.3	가방 안쪽에 넣어유
+b.adv.porter.trap.1	등짐이 기울어유!
+b.adv.porter.trap.2	발부터 빼 줘유!
+b.adv.porter.trap.3	짐까지 빠지겠네유!
+b.adv.porter.kidnap.1	꼬마는 조심히 업어유
+b.adv.porter.kidnap.2	이대로 출구로 가유
+b.adv.pickpocket.appear.1	헤헤, 등짐이 넘치네!
+b.adv.pickpocket.appear.2	저 위에 하나만 집을까?
+b.adv.pickpocket.appear.3	손만 뻗으면 닿겠어!
+b.adv.pickpocket.appear.4	빈 주머니로는 못 나가지
+b.adv.pickpocket.down.1	돌려줄 테니 좀 세워 줘…
+b.adv.pickpocket.down.2	발이 꼬이면 안 되는데…
+b.adv.pickpocket.down.3	손에 든 게 다 떨어졌네…
+b.adv.pickpocket.treasure.1	주머니에 쏙 들어가겠다!
+b.adv.pickpocket.treasure.2	이만한 건 들고 뛰기 좋지!
+b.adv.pickpocket.treasure.3	먼저 잡는 사람이 임자!
+b.adv.pickpocket.trap.1	발목 잡는 건 반칙이야!
+b.adv.pickpocket.trap.2	손보다 발이 먼저 걸렸네!
+b.adv.pickpocket.trap.3	여기서는 못 달아나잖아!
+b.adv.pickpocket.kidnap.1	꼬마도 업으면 되잖아!
+b.adv.pickpocket.kidnap.2	무거워도 뛰면 그만이지!
+b.adv.forager.appear.1	바구니 가득 담아 가자
+b.adv.forager.appear.2	광석도 남기면 아깝지
+b.adv.forager.appear.3	버섯밭부터 찾아보자
+b.adv.forager.appear.4	들키기 전에 부지런히!
+b.adv.forager.down.1	바구니를 놓쳤어…
+b.adv.forager.down.2	주운 걸 다 흘렸네…
+b.adv.forager.down.3	버섯부터 받아 줘…
+b.adv.forager.treasure.1	보물도 담을 자리는 있어
+b.adv.forager.treasure.2	저건 빈틈에 넣으면 되지
+b.adv.forager.treasure.3	주울 게 또 생겼네
+b.adv.forager.trap.1	버섯 옆에 함정이라니!
+b.adv.forager.trap.2	바구니가 뒤집히겠어!
+b.adv.forager.trap.3	소리 내면 들키는데!
+b.adv.forager.kidnap.1	꼬마 업고 나가야겠네
+b.adv.forager.kidnap.2	바구니보다 잘 붙들자!
+b.adv.lancer.appear.1	간격 맞추고 들어가라
+b.adv.lancer.appear.2	창끝을 나란히 둬라
+b.adv.lancer.appear.3	앞줄의 걸음을 맞춰라
+b.adv.lancer.appear.4	밀어낼 길을 확인해라
+b.adv.lancer.down.1	창을 더 못 들겠군…
+b.adv.lancer.down.2	내 자리가 비었어…
+b.adv.lancer.down.3	발을 맞추지 못했군…
+b.adv.lancer.treasure.1	대열을 벗어나지 마라
+b.adv.lancer.treasure.2	보물은 나중에 옮겨라
+b.adv.lancer.treasure.3	창을 내리고 줍지 마라
+b.adv.lancer.trap.1	창끝으로는 못 막았군!
+b.adv.lancer.trap.2	뒤에선 이곳을 피해라!
+b.adv.lancer.trap.3	앞줄이 함정에 걸렸다!
+b.adv.lancer.kidnap.1	창 대신 꼬마를 업겠다
+b.adv.lancer.kidnap.2	대열로 출구까지 감싸라!
+b.adv.torchbearer.appear.1	불 꺼지지 않게 따라와요
+b.adv.torchbearer.appear.2	어두운 데는 제가 볼게요
+b.adv.torchbearer.appear.3	횃불 가까이 와 주세요
+b.adv.torchbearer.appear.4	앞길은 제가 비출게요
+b.adv.torchbearer.down.1	횃불 좀 받아 주세요…
+b.adv.torchbearer.down.2	불보다 제가 먼저 꺼지네요…
+b.adv.torchbearer.down.3	팔을 못 들겠어요…
+b.adv.torchbearer.treasure.1	빛을 대면 잘 보이겠죠?
+b.adv.torchbearer.treasure.2	보물부터 비춰 볼게요
+b.adv.torchbearer.treasure.3	상자 안까지 봐야 해요
+b.adv.torchbearer.trap.1	비췄는데도 못 봤어요!
+b.adv.torchbearer.trap.2	발이 걸리면 불도 흔들려요!
+b.adv.torchbearer.trap.3	여긴 건너뛰세요!
+b.adv.torchbearer.kidnap.1	꼬마 업었으니 불 좀 들어요
+b.adv.torchbearer.kidnap.2	어두우니 천천히 나갈게요
+b.adv.summoner.appear.1	종이를 먼저 접을게요
+b.adv.summoner.appear.2	앞길은 정령에게 맡겨요
+b.adv.summoner.appear.3	바닥부터 시험해 볼까요?
+b.adv.summoner.appear.4	종이 한 장이면 되겠네요
+b.adv.summoner.down.1	제가 먼저 넘어졌네요…
+b.adv.summoner.down.2	손이 안 접혀요…
+b.adv.summoner.down.3	종이만 날아가네요…
+b.adv.summoner.treasure.1	정령이 먼저 가 볼까요?
+b.adv.summoner.treasure.2	상자 둘레부터 살펴요
+b.adv.summoner.treasure.3	천천히 열어도 되겠죠?
+b.adv.summoner.trap.1	종이보다 먼저 밟았네요!
+b.adv.summoner.trap.2	정령을 앞세웠어야 했어요!
+b.adv.summoner.trap.3	발을 잘못 놓았네요!
+b.adv.summoner.kidnap.1	종이 대신 꼬마를 업네요
+b.adv.summoner.kidnap.2	정령아, 출구로 가 보렴
+b.adv.cartographer.appear.1	갈림길을 빠짐없이 그릴게요!
+b.adv.cartographer.appear.2	벽 길이부터 확인할게요!
+b.adv.cartographer.appear.3	지도 그릴 틈 좀 주세요!
+b.adv.cartographer.appear.4	함정도 표시해야 하거든요!
+b.adv.cartographer.down.1	아직 다 못 그렸는데…
+b.adv.cartographer.down.2	지도부터 받아 주세요…
+b.adv.cartographer.down.3	선이 삐뚤어졌어요…
+b.adv.cartographer.treasure.1	보물 위치도 그릴게요
+b.adv.cartographer.treasure.2	상자 있는 곳에 표시!
+b.adv.cartographer.treasure.3	이것도 지도에 남겨야죠
+b.adv.cartographer.trap.1	여기 함정 표시 추가요!
+b.adv.cartographer.trap.2	직접 밟아 확인했네요!
+b.adv.cartographer.trap.3	지도에 없던 장치예요!
+b.adv.cartographer.kidnap.1	꼬마 업고 그린 길로 가요
+b.adv.cartographer.kidnap.2	출구는 지도대로면 돼요
+b.adv.berserker.appear.1	묶어도 뚫고 간다!
+b.adv.berserker.appear.2	크하, 단단히 막아 봐라!
+b.adv.berserker.appear.3	아픈 만큼 되갚아 주마!
+b.adv.berserker.appear.4	기다리지 말고 달려들어!
+b.adv.berserker.down.1	더 치고 싶은데…
+b.adv.berserker.down.2	팔이 멈춰 버렸네…
+b.adv.berserker.down.3	이 몸이 먼저 쓰러지다니…
+b.adv.berserker.treasure.1	부수지 말고 열어 볼까!
+b.adv.berserker.treasure.2	내가 들고 나가 주지!
+b.adv.berserker.treasure.3	싸운 다음 챙겨라!
+b.adv.berserker.trap.1	묶였어도 금방 푼다!
+b.adv.berserker.trap.2	이 정도론 안 멈춰!
+b.adv.berserker.trap.3	발 아프니 더 달린다!
+b.adv.berserker.kidnap.1	꼬마 업고도 달릴 수 있어!
+b.adv.berserker.kidnap.2	막으면 업은 채로 뚫는다!
+b.adv.exorcist.appear.1	보라 완장을 살펴보리라
+b.adv.exorcist.appear.2	뼈로 선 자들을 찾으리라
+b.adv.exorcist.appear.3	방울을 들고 들어가노라
+b.adv.exorcist.appear.4	그림자도 그냥 못 지나간다
+b.adv.exorcist.down.1	손에서 방울이 미끄러지네…
+b.adv.exorcist.down.2	되돌려 놓아야 하거늘…
+b.adv.exorcist.down.3	끝까지 못 흔들겠구나…
+b.adv.exorcist.treasure.1	보물보다 사람을 살펴라
+b.adv.exorcist.treasure.2	상자는 나중에 열어라
+b.adv.exorcist.treasure.3	금빛에 눈을 돌리지 마라
+b.adv.exorcist.trap.1	방울 아래 함정이 있었군!
+b.adv.exorcist.trap.2	발을 붙잡혔구나!
+b.adv.exorcist.trap.3	이 길은 피해 가거라!
+b.adv.exorcist.kidnap.1	마왕을 업고 나가리라
+b.adv.exorcist.kidnap.2	출구까지 방울을 울려라!
+b.adv.shieldman.appear.1	옆 방패와 붙어
+b.adv.shieldman.appear.2	앞줄 간격 확인
+b.adv.shieldman.appear.3	방패 높이 맞춰
+b.adv.shieldman.appear.4	뒤쪽도 틈없이
+b.adv.shieldman.down.1	방패가 내려간다…
+b.adv.shieldman.down.2	왼쪽 자리가 빈다…
+b.adv.shieldman.down.3	더는 못 버틴다…
+b.adv.shieldman.treasure.1	상자는 뒤로 넘겨
+b.adv.shieldman.treasure.2	대열 유지, 보물은 나중
+b.adv.shieldman.treasure.3	방패부터 들고 있어
+b.adv.shieldman.trap.1	바닥 함정, 정지!
+b.adv.shieldman.trap.2	서로 밀지 마!
+b.adv.shieldman.trap.3	방패 밑이 뚫렸어!
+b.adv.shieldman.kidnap.1	업었다, 옆을 막아
+b.adv.shieldman.kidnap.2	출구까지 밀착해
+b.adv.crossbowman.appear.1	석궁 준비 완료
+b.adv.crossbowman.appear.2	먼 거리에서 겨냥
+b.adv.crossbowman.appear.3	일렬로 선 적 확인
+b.adv.crossbowman.appear.4	사격할 길을 비워
+b.adv.crossbowman.down.1	석궁을 놓친다…
+b.adv.crossbowman.down.2	손가락이 안 움직여…
+b.adv.crossbowman.down.3	다음 발은 못 쏜다…
+b.adv.crossbowman.treasure.1	보물 위로 조준
+b.adv.crossbowman.treasure.2	상자는 시야 밖으로
+b.adv.crossbowman.treasure.3	사격 뒤에 회수
+b.adv.crossbowman.trap.1	조준이 흔들린다!
+b.adv.crossbowman.trap.2	발밑 함정 확인!
+b.adv.crossbowman.trap.3	석궁부터 건져!
+b.adv.crossbowman.kidnap.1	꼬마 업고 철수
+b.adv.crossbowman.kidnap.2	석궁 대신 등짐 확보
+b.adv.medic.appear.1	치료할 자리를 비우세요!
+b.adv.medic.appear.2	다친 동료부터 확인합니다!
+b.adv.medic.appear.3	약 가방을 들고 왔습니다!
+b.adv.medic.appear.4	앞줄 뒤에서 기다리겠습니다!
+b.adv.medic.down.1	제 가방을 가져가십시오…
+b.adv.medic.down.2	치료를 이어 주십시오…
+b.adv.medic.down.3	손이 말을 안 듣습니다…
+b.adv.medic.treasure.1	물건보다 부상자부터!
+b.adv.medic.treasure.2	가방과 섞지 마십시오
+b.adv.medic.treasure.3	보물은 동료에게 맡기세요
+b.adv.medic.trap.1	치료가 끊겼습니다!
+b.adv.medic.trap.2	제 발이 묶였습니다!
+b.adv.medic.trap.3	이쪽 바닥을 피하세요!
+b.adv.medic.kidnap.1	꼬마를 업고 나가겠습니다
+b.adv.medic.kidnap.2	등에서 떨어지지 마십시오
+b.adv.bannerman.appear.1	군기를 높이 들어라!
+b.adv.bannerman.appear.2	깃대 아래로 모여라!
+b.adv.bannerman.appear.3	뒤따르는 군을 맞아라!
+b.adv.bannerman.appear.4	전열에 깃발을 세워라!
+b.adv.bannerman.down.1	깃대가 기운다…
+b.adv.bannerman.down.2	나 대신 깃발을 들어라…
+b.adv.bannerman.down.3	손에서 군기가 빠진다…
+b.adv.bannerman.treasure.1	보물은 군기 뒤로!
+b.adv.bannerman.treasure.2	금화보다 대열을 보라!
+b.adv.bannerman.treasure.3	깃발에서 멀어지지 마라!
+b.adv.bannerman.trap.1	함정이다, 군기를 보라!
+b.adv.bannerman.trap.2	깃대가 흔들려도 모여라!
+b.adv.bannerman.trap.3	발밑을 피해 집결해라!

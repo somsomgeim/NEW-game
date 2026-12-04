@@ -1,0 +1,74 @@
+key	new_text	flag	note
+data.0501	짐은 마왕이다! 무릎을 꿇어라!	same	벨 말투
+data.0502	…지금은 소녀이십니다, 마왕님.	same	라카즈엘 정중체
+data.0503	시끄럽다! 어서 짐의 성을 지켜라, 집사!	same	벨 말투
+data.0506	오늘이야말로 이 동굴을 턴다! 가자, 얘들아!	same	토비 대사
+data.0507	또 왔군요. 세 번째입니다.	same	라카즈엘 대사
+data.0509	보았느냐! 짐의 위엄을!	same	벨 말투
+data.0510	(함정이 다 했습니다만.)	same	라카즈엘 속말
+data.0513	봉인된 사이 5년이 지났습니다. 세상이 바뀌었습니다.		라카즈엘 합쇼체 통일
+data.0514	흥. 그럼 다시 바꾸면 될 일.	same	벨 말투
+data.0515	연구실과 대장간을 지을 수 있습니다. 성직자가 늘었으니 먼저 치셔야 합니다.	same	라카즈엘 대사
+data.0518	「마왕이 살아 있다」… 그 소문, 내가 확인하지.	same	그레타 대사
+data.0519	함정을 멈추면서 옵니다. 무리로 막아야 합니다!		라카즈엘 합쇼체 통일
+data.0521	쳇… 진짜였잖아. 길드에 알려야겠어.	same	그레타 대사
+data.0522	알려라! 짐이 돌아왔다고!	same	벨 말투
+data.0523	(알리면 곤란한데요.)	same	라카즈엘 속말
+data.0526	새 터가 열렸습니다. 길을 둘로 가를 수도 있습니다.		라카즈엘 합쇼체 통일
+data.0527	길이 둘이면 구경할 것도 둘이로구나!	same	벨 말투
+data.0528	…부디 옥좌에 계셔 주십시오.	same	라카즈엘 캐릭터 시트 말투
+data.0531	어머, 귀여운 마왕님이네? 그 왕관, 내가 가져갈게.	same	니나 대사
+data.0532	저, 저것은 짐의 마검?! 내놓아라!	same	벨 말투
+data.0534	아야야… 알았어, 이 칼은 돌려줄게!	same	니나 대사
+data.0535	그람몬! 짐의 마검!	same	벨 말투
+data.0536	(이제 직접 싸우시겠군요. 더 돌아다니시겠고.)	same	라카즈엘 속말
+data.0539	보아라, 짐의 마검이다! 이제 짐이 직접 벤다!	same	벨 말투
+data.0540	(기쁜 소식이자 나쁜 소식입니다.)	same	라카즈엘 대사
+data.0541	처치실과 세뇌실을 연구할 수 있습니다. 대가는 길드의 눈입니다.	same	라카즈엘 대사
+data.0544	니나가 당했다고? 그럼 우리 차례군.	same	가렛 대사
+data.0545	방패는 밀리지 않고, 마법사는 함정을 부숩니다. 뒷줄부터!	same	라카즈엘 대사
+data.0548	…물러난다. 궁정이 알아야 할 일이군.	same	보스 대사
+data.0549	가서 전하라! 마왕 녹스벨리온이 돌아왔다!	same	벨 말투
+data.0552	길드와 궁정이 움직입니다. 다음은 용사가 올 겁니다.	same	라카즈엘 대사
+data.0553	오라지! 짐은 준비됐다!	same	벨 말투
+data.0554	옛 마왕성을 복원할 수 있게 됐습니다. (저는 아직 준비가 안 됐습니다만.)	same	라카즈엘 대사
+data.0557	마왕… 정말 소녀가 됐군. 그래도 벤다.	same	보스 대사
+data.0558	흥! 5년 전의 빚을 갚아 주마!	same	벨 말투
+data.0561	…졌다. 축복이, 저주였던 건가.	same	보스 대사
+data.0562	짐의 성으로 돌아간다! 앞장서라, 집사!	same	벨 말투
+data.0563	분부대로, 마왕님.	same	라카즈엘 대사
+data.0566	마왕성이 보입니다.	same	라카즈엘 대사
+data.0567	짐이 돌아왔다!	same	벨 말투
+data_resident.0099	침대가 필요해요	same	주민 요구
+data_resident.0103	제대로 된 밥	same	주민 요구
+data_resident.0107	쉬고 싶어요	same	주민 요구
+data_resident.0111	친구와 같은 무리로	same	주민 요구
+data_resident.0115	저 녀석과 떼어 주세요	same	주민 요구
+data_resident.0119	장비를 주세요	same	주민 요구
+data_resident.0123	월급을 올려 주세요	same	주민 요구
+data_resident.0127	방을 꾸며 주세요	same	주민 요구
+data_resident.0131	강해지고 싶어요	same	주민 요구
+data_resident.0135	다른 일을 하고 싶어요	same	주민 요구
+data_resident.0149	배고파	same	주민 말풍선
+data_resident.0150	굶주림	same	주민 상태 라벨
+data_resident.0151	졸려	same	주민 말풍선
+data_resident.0152	자는 중	same	주민 상태 라벨
+data_resident.0153	신남	same	주민 상태 라벨
+data_resident.0154	시무룩	same	주민 상태 라벨
+data_resident.0155	태업	same	주민 상태 라벨
+data_resident.0156	수다	same	주민 상태 라벨
+data_resident.0157	냠냠	same	주민 말풍선
+data_resident.0158	숙련 오름	same	주민 상태 라벨
+data_resident.0159	다툼	same	주민 상태 라벨
+data_resident.0160	친구	same	주민 상태 라벨
+mod_resident_pages.0298	「{0}이제 일할 기분이 아니에요.」	same	주민 대사
+mod_resident_pages.0299	「{0}조금 기운이 없어요.」	same	주민 대사
+mod_resident_pages.0300	「무슨 일이세요, 집사님?」	same	주민 대사
+mod_resident_pages.0301	「역시 돈이 최고죠! 열심히 할게요!」	same	주민 대사
+mod_resident_pages.0302	「이, 이걸 제게…? 열심히 할게요!」	same	주민 대사
+mod_resident_pages.0303	「맛있다…! 힘이 나요.」	same	주민 대사
+mod_resident_pages.0304	「정말요? 푹 쉬고 올게요!」	same	주민 대사
+mod_resident_pages.0305	「들어주셨네요… 고맙습니다!」	same	주민 대사
+mod_resident_pages.0306	「…알겠어요. 그럴 줄 알았어요.」	same	주민 대사
+mod_resident_pages.0307	「흥… 나쁘진 않네요.」	same	주민 대사
+mod_resident_pages.0308	「헤헤…」	same	주민 대사

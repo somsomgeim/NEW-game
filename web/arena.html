@@ -263,6 +263,13 @@
             </div>
             <button id="btn-toggle-wages" class="switch-btn" type="button" aria-pressed="false">OFF</button>
           </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">감독 작전 자동 사용</div>
+              <div class="muted-xs">ON = 열기 100% 도달 시 전황에 맞춰 자동 발동 · OFF = 직접 선택</div>
+            </div>
+            <button id="btn-toggle-auto-order" class="switch-btn" type="button" aria-pressed="false">OFF</button>
+          </div>
         </div>
 
         <div class="card">
@@ -315,12 +322,14 @@
           </div>
           <div class="battle-timer-group">
             <span id="battle-order-buff" class="battle-buff-pill hidden"></span>
+            <span id="battle-away-order-buff" class="battle-buff-pill away hidden"></span>
             <span id="battle-sudden-badge" class="sudden-badge hidden">연장</span>
             <span id="battle-timer" class="battle-timer">45.0s</span>
             <button id="btn-battle-mute" class="icon-btn-sm" type="button" aria-label="음소거">🔊</button>
           </div>
         </div>
 
+        <div id="battle-enemy-order-banner" class="enemy-order-banner hidden"></div>
         <div id="battle-chain-banner" class="chain-banner hidden">3연쇄 처치!</div>
 
         <div id="canvas-stage" class="canvas-stage">
@@ -328,10 +337,11 @@
         </div>
       </div>
 
-      <!-- C36 준수: 아래 3개 컨테이너(#battle-unit-grid, #battle-orders-row, #battle-controls-row)는
+      <!-- C36 준수: 아래 4개 컨테이너(#battle-unit-grid, #battle-heat-row, #battle-orders-row, #battle-controls-row)는
            전투 시작 시 1회만 DOM을 생성하고 매 프레임 제자리 갱신만 수행한다 -->
       <div id="battle-command-panel" class="battle-command-panel">
         <div id="battle-unit-grid" class="battle-unit-grid"></div>
+        <div id="battle-heat-row" class="battle-heat-row"></div>
         <div id="battle-orders-row" class="battle-orders-row"></div>
         <div id="battle-controls-row" class="battle-controls-row"></div>
       </div>

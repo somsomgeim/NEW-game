@@ -5,7 +5,7 @@
 import {
   rand, hashSeed,
   CLASS_BY_ID, RACE_BY_ID, FINAL_BY_ID, SKILLS, RELIC_BY_ID, PERSONALITY_BY_ID,
-  SUMMON_KINDS, ORDERS, ORDER_MAX_USES, ORDER_COOLDOWN,
+  SUMMON_KINDS, ORDERS, ORDER_MAX_USES, ORDER_HEAT_MAX,
 } from './data.mjs';
 
 export const ARENA_W = 360;
@@ -16,7 +16,7 @@ const OPENING_TIME = 2.5;
 const REGULAR_TIME = 45;
 const SUDDEN_DEATH_TIME = 15;
 const SUMMON_CAP = 3;
-// 경기 길이 조절 손잡이: 45초 안에서 감독 작전 2회(12초 쿨)를 쓸 수 있는 템포
+// 경기 길이 조절 손잡이: 45초 안에서 관중 열기 100%가 한 번 차는 템포(Y-463)
 const HP_SCALE = 2.4;
 const BURST_TIME = 0.5;
 const AOE_WINDUP = 0.5;
@@ -24,6 +24,31 @@ const COLS_X = [40, 110, 180, 250, 320];
 const HOME_ROWS_Y = [272, 322, 372];
 
 const SIDE_COLOR = { home: '#4f8fe0', away: '#e05f4f' };
+
+// 관중 열기 충전(Y-463 — 초반 5초 날먹 방지, 중반 한타 10~14초경 100% 도달 목표)
+const HEAT_PASSIVE_PER_SEC = 0.7;
+const HEAT_CAST_SELF = 3.5;
+const HEAT_CAST_OTHER = 1.0;
+const HEAT_HIT_CAP = 6;
+const HEAT_HIT_SCALE = 16;
+const HEAT_KILL_KILLER = 20;
+const HEAT_KILL_VICTIM = 14;
+const HEAT_SUMMON_KILL_KILLER = 3;
+const HEAT_SUMMON_KILL_VICTIM = 2;
+const AWAY_TELEGRAPH_TIME = 1.0;
+
+// 12방향 Context Steering 단위벡터(30도 간격, Y-462)
+const DIR12 = [];
+for (let i = 0; i < 12; i++) {
+  const a = (i * Math.PI) / 6;
+  DIR12.push([Math.cos(a), Math.sin(a)]);
+}
+// 근접 포위 슬롯 8방향(45도 간격)
+const SLOT8 = [];
+for (let i = 0; i < 8; i++) {
+  const a = (i * Math.PI) / 4;
+  SLOT8.push([Math.cos(a), Math.sin(a)]);
+}
 
 function clamp(v, lo, hi) {
   return v < lo ? lo : v > hi ? hi : v;
@@ -61,9 +86,16 @@ export function createBattle(opts) {
     tickCount: 0,
     queuedOrder: null,
     ordersUsed: 0,
+    awayOrdersUsed: 0,
     maxOrders: ORDER_MAX_USES,
     orderCooldown: 0,
     activeOrderBuff: null,
+    activeAwayOrderBuff: null,
+    awayOrderTelegraph: null,
+    homeHeat: 0,
+    awayHeat: 0,
+    heatMax: ORDER_HEAT_MAX,
+    autoOrder: !!opts.autoOrder,
     units: [],
     projectiles: [],
     zones: [],
@@ -229,6 +261,9 @@ function makeCombatant(b, entry, side) {
     relics,
     tactics,
     opening: entry.opening || 'default',
+    openingBroken: false,
+    prevDirX: 0,
+    prevDirY: 0,
     alive: true,
     hitstop: 0,
     flash: 0,
@@ -295,7 +330,7 @@ export function setPaused(b, paused, events) {
   if (!b.paused && b.queuedOrder) {
     const id = b.queuedOrder;
     b.queuedOrder = null;
-    activateOrder(b, id, events);
+    activateOrder(b, id, events, 'home');
   }
 }
 
@@ -314,54 +349,237 @@ export function issueOrder(b, orderId, events) {
   if (b.ordersUsed >= b.maxOrders) {
     return { ok: false, reason: '작전 횟수를 모두 썼다' };
   }
-  if (b.orderCooldown > 0) {
-    return { ok: false, reason: `작전 쿨타임 ${b.orderCooldown.toFixed(1)}초` };
-  }
   if (b.queuedOrder) {
     return { ok: false, reason: '이미 예약된 작전이 있다' };
+  }
+  if (b.homeHeat < ORDER_HEAT_MAX) {
+    return { ok: false, reason: `열기 100% 도달 시 개방 (${Math.floor(b.homeHeat)}%)` };
   }
   if (b.paused) {
     b.queuedOrder = orderId;
     return { ok: true, queued: true };
   }
-  activateOrder(b, orderId, events);
+  activateOrder(b, orderId, events, 'home');
   return { ok: true, queued: false };
 }
 
-function activateOrder(b, orderId, events) {
+// 구 저장 데이터의 진행 중 전투를 새 필드로 보정한다(Y-462·Y-463)
+export function normalizeBattle(b, clubAutoOrder) {
+  if (!b || typeof b !== 'object') {
+    return b;
+  }
+  const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+  const checkTimedOrder = (val, label) => {
+    if (val === undefined || val === null) {
+      return null;
+    }
+    if (
+      typeof val !== 'object' || Array.isArray(val)
+      || typeof val.id !== 'string' || !Object.prototype.hasOwnProperty.call(ORDERS, val.id)
+      || (val.name !== undefined && typeof val.name !== 'string')
+      || typeof val.remaining !== 'number' || !Number.isFinite(val.remaining) || val.remaining < 0
+    ) {
+      throw new Error(`arena: 손상된 저장 데이터(${label})`);
+    }
+    return val;
+  };
+  b.ordersUsed = Math.max(0, num(b.ordersUsed, 0));
+  b.awayOrdersUsed = Math.max(0, num(b.awayOrdersUsed, 0));
+  b.maxOrders = ORDER_MAX_USES;
+  b.orderCooldown = 0;
+  b.homeHeat = b.ordersUsed >= b.maxOrders ? 0 : clamp(num(b.homeHeat, 0), 0, ORDER_HEAT_MAX);
+  b.awayHeat = b.awayOrdersUsed >= b.maxOrders ? 0 : clamp(num(b.awayHeat, 0), 0, ORDER_HEAT_MAX);
+  b.heatMax = ORDER_HEAT_MAX;
+  if (b.queuedOrder !== undefined && b.queuedOrder !== null) {
+    if (typeof b.queuedOrder !== 'string' || !Object.prototype.hasOwnProperty.call(ORDERS, b.queuedOrder)) {
+      throw new Error('arena: 손상된 저장 데이터(queuedOrder)');
+    }
+  } else {
+    b.queuedOrder = null;
+  }
+  if (b.ordersUsed >= b.maxOrders) {
+    b.queuedOrder = null;
+  }
+  if (b.autoOrder !== undefined && typeof b.autoOrder !== 'boolean') {
+    throw new Error('arena: 손상된 저장 데이터(battle.autoOrder)');
+  }
+  b.autoOrder = clubAutoOrder !== undefined ? !!clubAutoOrder : !!b.autoOrder;
+  b.activeOrderBuff = checkTimedOrder(b.activeOrderBuff, 'activeOrderBuff');
+  b.activeAwayOrderBuff = checkTimedOrder(b.activeAwayOrderBuff, 'activeAwayOrderBuff');
+  b.awayOrderTelegraph = checkTimedOrder(b.awayOrderTelegraph, 'awayOrderTelegraph');
+  if (b.awayOrdersUsed >= b.maxOrders) {
+    b.awayOrderTelegraph = null;
+  }
+  if (Array.isArray(b.units)) {
+    for (const u of b.units) {
+      if (typeof u.openingBroken !== 'boolean') {
+        u.openingBroken = false;
+      }
+      u.prevDirX = num(u.prevDirX, 0);
+      u.prevDirY = num(u.prevDirY, 0);
+    }
+  }
+  return b;
+}
+
+function orderDisplayName(side, orderId) {
+  if (side === 'away' && orderId === 'belRoar') {
+    return '적의 호령';
+  }
+  return ORDERS[orderId].name;
+}
+
+function activateOrder(b, orderId, events, side = 'home') {
   const o = ORDERS[orderId];
   if (!o || b.done) {
     return;
   }
-  b.ordersUsed += 1;
-  b.orderCooldown = ORDER_COOLDOWN;
-  b.activeOrderBuff = { id: o.id, name: o.name, remaining: o.dur };
-  events.push({ type: 'order', orderId: o.id, name: o.name });
-  const home = b.units.filter((u) => u.alive && u.side === 'home');
+  if (side === 'home' && b.ordersUsed >= b.maxOrders) {
+    return;
+  }
+  if (side === 'away' && b.awayOrdersUsed >= b.maxOrders) {
+    return;
+  }
+  const name = orderDisplayName(side, orderId);
+  if (side === 'home') {
+    b.ordersUsed += 1;
+    b.homeHeat = 0;
+    b.activeOrderBuff = { id: o.id, name, remaining: o.dur };
+  } else {
+    b.awayOrdersUsed += 1;
+    b.awayHeat = 0;
+    b.activeAwayOrderBuff = { id: o.id, name, remaining: o.dur };
+  }
+  b.orderCooldown = 0;
+  events.push({ type: 'order', side, orderId: o.id, name });
+  const team = b.units.filter((u) => u.alive && u.side === side);
   if (orderId === 'charge') {
-    for (const u of home) {
-      addBuff(u, { kind: 'charge', value: 0.35, crit: 0.2, taken: 0.15, dur: o.dur });
+    for (const u of team) {
+      addBuff(u, { kind: 'charge', value: 0.22, crit: 0.12, taken: 0.3, dur: o.dur });
     }
   } else if (orderId === 'protect') {
-    for (const u of home) {
-      const amt = Math.round(u.maxHp * 0.2);
+    for (const u of team) {
+      const amt = Math.round(u.maxHp * 0.12);
       u.shield += amt;
       u.shieldTimer = Math.max(u.shieldTimer, o.dur);
       events.push({ type: 'shield', uid: u.uid, x: round1(u.x), y: round1(u.y), amount: amt });
       if (u.role === 'tank' || u.role === 'melee') {
         addBuff(u, { kind: 'regroup', value: 0, dur: o.dur });
       }
+      addBuff(u, { kind: 'protectSlow', value: 0.2, dur: o.dur });
     }
   } else if (orderId === 'belRoar') {
-    for (const u of home) {
-      for (const s of u.skills) {
-        s.cdLeft *= 0.75;
+    for (const u of team) {
+      for (const sk of u.skills) {
+        sk.cdLeft *= 0.85;
       }
-      u.mp = Math.min(u.maxMp, u.mp + u.maxMp * 0.2);
-      u.sp = Math.min(u.maxSp, u.sp + u.maxSp * 0.2);
+      u.mp = Math.min(u.maxMp, u.mp + u.maxMp * 0.12);
+      u.sp = Math.min(u.maxSp, u.sp + u.maxSp * 0.12);
+      addBuff(u, { kind: 'roarSlow', value: 0.15, dur: o.dur });
     }
   }
-  noteHighlight(b, 25, `감독 작전 「${o.name}」 발동!`);
+  if (side === 'home') {
+    noteHighlight(b, 25, `감독 작전 「${name}」 발동!`);
+  } else {
+    noteHighlight(b, 25, `${b.opponentName || '상대'} 감독 작전 「${name}」 발동!`);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 관중 열기(Y-463)
+// ─────────────────────────────────────────────────────────────
+function addHeat(b, side, amount) {
+  if (!(amount > 0) || b.done) {
+    return;
+  }
+  if (side === 'home') {
+    if (b.ordersUsed >= b.maxOrders) {
+      return;
+    }
+    b.homeHeat = clamp(b.homeHeat + amount, 0, ORDER_HEAT_MAX);
+  } else if (side === 'away') {
+    if (b.awayOrdersUsed >= b.maxOrders) {
+      return;
+    }
+    b.awayHeat = clamp(b.awayHeat + amount, 0, ORDER_HEAT_MAX);
+  }
+}
+
+function otherSide(side) {
+  return side === 'home' ? 'away' : 'home';
+}
+
+function sideAvgHpRatio(b, side) {
+  let sum = 0;
+  let n = 0;
+  for (const u of b.units) {
+    if (!u.alive || u.isSummon || u.side !== side) {
+      continue;
+    }
+    sum += u.hp / Math.max(1, u.maxHp);
+    n += 1;
+  }
+  return n > 0 ? sum / n : 0;
+}
+
+function pickAutoOrder(b, side) {
+  const avg = sideAvgHpRatio(b, side);
+  if (side === 'away') {
+    const homeCharge = !!(b.activeOrderBuff && b.activeOrderBuff.id === 'charge');
+    if (homeCharge || avg < 0.55) {
+      return 'protect';
+    }
+    if (avg >= 0.65 && sideAlive(b, 'away') >= sideAlive(b, 'home')) {
+      return 'charge';
+    }
+    return 'belRoar';
+  }
+  const awayCharge = !!((b.awayOrderTelegraph && b.awayOrderTelegraph.id === 'charge')
+    || (b.activeAwayOrderBuff && b.activeAwayOrderBuff.id === 'charge'));
+  if (awayCharge || avg < 0.55) {
+    return 'protect';
+  }
+  if (avg >= 0.65) {
+    return 'charge';
+  }
+  return 'belRoar';
+}
+
+function updateOrders(b, dt, events) {
+  if (b.activeOrderBuff) {
+    b.activeOrderBuff.remaining -= dt;
+    if (b.activeOrderBuff.remaining <= 0) {
+      b.activeOrderBuff = null;
+    }
+  }
+  if (b.activeAwayOrderBuff) {
+    b.activeAwayOrderBuff.remaining -= dt;
+    if (b.activeAwayOrderBuff.remaining <= 0) {
+      b.activeAwayOrderBuff = null;
+    }
+  }
+  if (b.done) {
+    return;
+  }
+  addHeat(b, 'home', HEAT_PASSIVE_PER_SEC * dt);
+  addHeat(b, 'away', HEAT_PASSIVE_PER_SEC * dt);
+  // 상대 감독 예고 → 발동
+  if (b.awayOrderTelegraph) {
+    b.awayOrderTelegraph.remaining -= dt;
+    if (b.awayOrderTelegraph.remaining <= 1e-9) {
+      const id = b.awayOrderTelegraph.id;
+      b.awayOrderTelegraph = null;
+      activateOrder(b, id, events, 'away');
+    }
+  } else if (b.awayOrdersUsed < b.maxOrders && b.awayHeat >= ORDER_HEAT_MAX) {
+    const ordId = pickAutoOrder(b, 'away');
+    b.awayOrderTelegraph = { id: ordId, name: orderDisplayName('away', ordId), remaining: AWAY_TELEGRAPH_TIME };
+    events.push({ type: 'orderTelegraph', side: 'away', orderId: ordId, name: b.awayOrderTelegraph.name, duration: AWAY_TELEGRAPH_TIME });
+  }
+  // 우리 팀 열기 100% 자동 작전(featureUp.autoOrder)
+  if (b.autoOrder && b.ordersUsed < b.maxOrders && !b.queuedOrder && b.homeHeat >= ORDER_HEAT_MAX) {
+    activateOrder(b, pickAutoOrder(b, 'home'), events, 'home');
+  }
 }
 
 function addBuff(u, buff) {
@@ -384,6 +602,16 @@ function buffVal(u, kind) {
   return v;
 }
 
+function buffField(u, kind, field) {
+  let v = 0;
+  for (const bf of u.buffs) {
+    if (bf.kind === kind && typeof bf[field] === 'number') {
+      v += bf[field];
+    }
+  }
+  return v;
+}
+
 function hasBuff(u, kind) {
   return u.buffs.some((bf) => bf.kind === kind);
 }
@@ -395,15 +623,7 @@ function tick(b, events) {
   const dt = FIXED_DT;
   b.time = Math.round((b.time + dt) * 1e6) / 1e6;
   b.tickCount += 1;
-  if (b.orderCooldown > 0) {
-    b.orderCooldown = Math.max(0, b.orderCooldown - dt);
-  }
-  if (b.activeOrderBuff) {
-    b.activeOrderBuff.remaining -= dt;
-    if (b.activeOrderBuff.remaining <= 0) {
-      b.activeOrderBuff = null;
-    }
-  }
+  updateOrders(b, dt, events);
   if (b.chainKills.timer > 0) {
     b.chainKills.timer -= dt;
     if (b.chainKills.timer <= 0) {
@@ -506,7 +726,8 @@ function updateTimers(b, u, dt, events) {
     }
   }
   if (u.atkTimer > 0) {
-    u.atkTimer -= dt * (1 + buffVal(u, 'rage') + buffVal(u, 'haste') + buffVal(u, 'charge'));
+    const atkRate = Math.max(0.3, (1 + buffVal(u, 'rage') + buffVal(u, 'haste') + buffVal(u, 'charge')) * (1 - buffVal(u, 'protectSlow')));
+    u.atkTimer -= dt * atkRate;
   }
   for (let i = u.dots.length - 1; i >= 0; i--) {
     const d = u.dots[i];
@@ -577,8 +798,19 @@ function chooseTarget(b, u, enemies) {
       return best;
     }
   }
+  const isMeleeRole = u.role === 'tank' || u.role === 'melee';
+  // 근접 교전 중(바로 옆에 적)이면 멀리 있는 집중 대상을 쫓아 지나치지 않는다(Y-462)
+  let adjacentEnemy = false;
+  if (isMeleeRole && u.classId !== 'assassin') {
+    for (const e of enemies) {
+      if (dist(u, e) <= u.atkRange + u.radius + e.radius + 36) {
+        adjacentEnemy = true;
+        break;
+      }
+    }
+  }
   // 팀워크: 아군 집중 대상 추종
-  if (t.teamwork >= 3) {
+  if (t.teamwork >= 3 && !adjacentEnemy) {
     const counts = {};
     for (const a of allies) {
       if (a !== u && a.targetUid) {
@@ -616,6 +848,14 @@ function chooseTarget(b, u, enemies) {
     if (e.isSummon) {
       score -= 60;
     }
+    // 근접 교전 보너스: 사거리+36px 안의 적을 우선한다
+    if (isMeleeRole && d <= u.atkRange + u.radius + e.radius + 36) {
+      score += u.classId === 'assassin' ? 40 : 120;
+    }
+    // 히스테리시스: 현재 대상 유지 보너스
+    if (u.targetUid === e.uid) {
+      score += 35;
+    }
     if (score > bestScore) {
       bestScore = score;
       best = e;
@@ -641,7 +881,21 @@ function think(b, u, dt, events) {
   if (!target) {
     return;
   }
-  const opening = !u.isSummon && b.time < OPENING_TIME && u.opening !== 'default';
+  const isMeleeRole = u.role === 'tank' || u.role === 'melee';
+  let opening = !u.isSummon && b.time < OPENING_TIME && u.opening !== 'default' && !u.openingBroken;
+  if (opening) {
+    // 오프닝 조기 해제: 적 중 한 명이라도 각자 교전 반경 안에 들어오면 즉시 정상 교전(Y-462)
+    const hitEngage = enemies.some((e) => {
+      const engage = isMeleeRole
+        ? u.atkRange + u.radius + e.radius + 28
+        : u.atkRange * 0.85 + u.radius + e.radius;
+      return dist(u, e) <= engage;
+    });
+    if (hitEngage) {
+      u.openingBroken = true;
+      opening = false;
+    }
+  }
   // 스킬 판단(0.2초 간격)
   u.skillCheck -= dt;
   if (u.skillCheck <= 0) {
@@ -658,6 +912,7 @@ function think(b, u, dt, events) {
   let mx = 0;
   let my = 0;
   let speedMul = 1;
+  let steerTarget = target;
   const fwd = u.side === 'home' ? -1 : 1;
   const dodgeZone = threatZone(b, u);
   if (dodgeZone) {
@@ -676,6 +931,7 @@ function think(b, u, dt, events) {
       u.sidestep = null;
     }
   } else if (opening) {
+    steerTarget = null;
     if (u.opening === 'advance') {
       my = fwd;
     } else if (u.opening === 'hold') {
@@ -690,6 +946,7 @@ function think(b, u, dt, events) {
       my = -fwd;
     }
   } else if (hasBuff(u, 'regroup')) {
+    steerTarget = null;
     const backs = alliesOf(b, u).filter((a) => a.role === 'ranged' || a.role === 'support');
     if (backs.length) {
       let cx = 0;
@@ -716,6 +973,7 @@ function think(b, u, dt, events) {
     const nearD = nearest ? dist(u, nearest) : 1e9;
     if (u.tactics.aggression <= 1 && nearD > aggroRadius) {
       // 소극적: 진형 자리를 지킨다
+      steerTarget = null;
       const dx = u.homeX - u.x;
       const dy = u.homeY - u.y;
       const l = Math.sqrt(dx * dx + dy * dy);
@@ -725,10 +983,20 @@ function think(b, u, dt, events) {
         speedMul = 0.6;
       }
     } else if (d > desired) {
-      const dx = target.x - u.x;
-      const dy = target.y - u.y;
-      mx = dx / d;
-      my = dy / d;
+      if (isMeleeRole) {
+        // 근접 포위 슬롯: 타겟 주변 8방향 중 가깝고 덜 붐비는 자리로 간다
+        const slot = pickSlot(b, u, target);
+        const dx = slot.x - u.x;
+        const dy = slot.y - u.y;
+        const l = Math.sqrt(dx * dx + dy * dy);
+        if (l > 1.5) {
+          mx = dx / l;
+          my = dy / l;
+        }
+      } else {
+        mx = (target.x - u.x) / d;
+        my = (target.y - u.y) / d;
+      }
     } else if ((u.role === 'ranged' || u.role === 'support') && u.tactics.engageRange !== 'close' && nearD < u.atkRange * 0.45) {
       // 원거리 카이팅
       const dx = u.x - nearest.x;
@@ -739,24 +1007,21 @@ function think(b, u, dt, events) {
       speedMul = 0.85;
     }
   }
-  // 분리(아군 겹침 방지)
-  for (const a of b.units) {
-    if (a === u || !a.alive) {
-      continue;
-    }
-    const dx = u.x - a.x;
-    const dy = u.y - a.y;
-    const min = u.radius + a.radius + 2;
-    const dd = dx * dx + dy * dy;
-    if (dd < min * min && dd > 0.0001) {
-      const l = Math.sqrt(dd);
-      const push = (min - l) / min;
-      mx += (dx / l) * push * 1.5;
-      my += (dy / l) * push * 1.5;
+  let ml = Math.sqrt(mx * mx + my * my);
+  if (ml > 0.01) {
+    // 12방향 Context Steering 우회(Y-462)
+    const mag = Math.min(1, ml);
+    const st = steer(b, u, mx / ml, my / ml, steerTarget);
+    mx = st.x * mag;
+    my = st.y * mag;
+    speedMul *= st.mul;
+    ml = Math.sqrt(mx * mx + my * my);
+    if (ml > 0.01) {
+      u.prevDirX = mx / ml;
+      u.prevDirY = my / ml;
     }
   }
-  const ml = Math.sqrt(mx * mx + my * my);
-  let spd = u.moveSpd * speedMul * (1 + buffVal(u, 'haste') + buffVal(u, 'charge'));
+  let spd = u.moveSpd * speedMul * Math.max(0.3, (1 + buffVal(u, 'haste') + buffVal(u, 'charge')) * (1 - buffVal(u, 'roarSlow')));
   if (u.slow > 0) {
     spd *= 1 - u.slowAmt;
   }
@@ -777,10 +1042,190 @@ function think(b, u, dt, events) {
   }
   u.x = clamp(u.x + u.vx * dt, u.radius, ARENA_W - u.radius);
   u.y = clamp(u.y + u.vy * dt, u.radius, ARENA_H - u.radius);
-  // 평타
-  const d2 = dist(u, target);
-  if (d2 <= reach && u.atkTimer <= 0 && !(opening && u.opening === 'retreat')) {
-    basicAttack(b, u, target, events);
+  resolveOverlap(b, u);
+  // 평타(지정 대상 우선, 사거리 밖이면 사거리 안 가장 가까운 적에게 기회 평타)
+  if (u.atkTimer <= 0 && !(opening && u.opening === 'retreat')) {
+    if (dist(u, target) <= reach) {
+      basicAttack(b, u, target, events);
+    } else {
+      let opp = null;
+      let oppD = 1e9;
+      for (const e of enemies) {
+        if (!e.alive) {
+          continue;
+        }
+        const de = dist(u, e);
+        if (de <= u.atkRange + u.radius + e.radius && de < oppD) {
+          oppD = de;
+          opp = e;
+        }
+      }
+      if (opp) {
+        basicAttack(b, u, opp, events);
+      }
+    }
+  }
+}
+
+// 근접 포위 슬롯 선택(8방향, 반경 r1+r2+3, 경계 클램프)
+function pickSlot(b, u, target) {
+  const r = u.radius + target.radius + 3;
+  let best = null;
+  let bestCost = 1e9;
+  for (let k = 0; k < SLOT8.length; k++) {
+    const sx = clamp(target.x + SLOT8[k][0] * r, u.radius, ARENA_W - u.radius);
+    const sy = clamp(target.y + SLOT8[k][1] * r, u.radius, ARENA_H - u.radius);
+    let crowd = 0;
+    for (const a of b.units) {
+      if (a === u || !a.alive || a.side !== u.side || (a.role !== 'tank' && a.role !== 'melee')) {
+        continue;
+      }
+      const ad = Math.hypot(a.x - sx, a.y - sy);
+      const lim = u.radius + a.radius;
+      if (ad < lim) {
+        crowd += (lim - ad) / lim;
+      }
+    }
+    const cost = Math.hypot(u.x - sx, u.y - sy) + crowd * 60;
+    if (cost < bestCost - 1e-9) {
+      bestCost = cost;
+      best = { x: sx, y: sy };
+    }
+  }
+  return best || { x: target.x, y: target.y };
+}
+
+// 12방향 Context Steering: interest(목표 일치+직전 방향 연속성) - danger(길막·벽·적 모으기 장판)
+function steer(b, u, gx, gy, target) {
+  const interest = new Array(12).fill(0);
+  const danger = new Array(12).fill(0);
+  for (let i = 0; i < 12; i++) {
+    const dx = DIR12[i][0];
+    const dy = DIR12[i][1];
+    interest[i] = Math.max(0, dx * gx + dy * gy) + 0.12 * Math.max(0, dx * u.prevDirX + dy * u.prevDirY);
+  }
+  // 다른 유닛 길막(아군·적 모두, 타겟 제외)
+  for (const a of b.units) {
+    if (a === u || !a.alive || a === target) {
+      continue;
+    }
+    const ox = a.x - u.x;
+    const oy = a.y - u.y;
+    const dd = Math.sqrt(ox * ox + oy * oy);
+    const lim = u.radius + a.radius + 26;
+    if (dd >= lim || dd < 1e-4) {
+      continue;
+    }
+    const w = clamp((lim - dd) / 26, 0, 1);
+    for (let i = 0; i < 12; i++) {
+      const dot = (DIR12[i][0] * ox + DIR12[i][1] * oy) / dd;
+      if (dot > 0) {
+        danger[i] = Math.max(danger[i], w * dot);
+      }
+    }
+  }
+  // 투기장 벽
+  const edge = u.radius + 14;
+  const walls = [
+    [u.x, -1, 0],
+    [ARENA_W - u.x, 1, 0],
+    [u.y, 0, -1],
+    [ARENA_H - u.y, 0, 1],
+  ];
+  for (const [gap, wx, wy] of walls) {
+    if (gap >= edge) {
+      continue;
+    }
+    const w = clamp((edge - gap) / 14, 0, 1);
+    for (let i = 0; i < 12; i++) {
+      const dot = DIR12[i][0] * wx + DIR12[i][1] * wy;
+      if (dot > 0) {
+        danger[i] = Math.max(danger[i], w * dot);
+      }
+    }
+  }
+  // 적 모으기(windup) 위험 장판
+  for (const z of b.zones) {
+    if (z.kind !== 'windup' || z.side === u.side) {
+      continue;
+    }
+    const ox = z.x - u.x;
+    const oy = z.y - u.y;
+    const dd = Math.sqrt(ox * ox + oy * oy);
+    const lim = z.radius + u.radius + 24;
+    if (dd >= lim || dd < 1e-3) {
+      continue;
+    }
+    const w = clamp((lim - dd) / 24, 0, 1);
+    for (let i = 0; i < 12; i++) {
+      const dot = (DIR12[i][0] * ox + DIR12[i][1] * oy) / dd;
+      if (dot > 0) {
+        danger[i] = Math.max(danger[i], w * dot);
+      }
+    }
+  }
+  let bestI = -1;
+  let bestS = -1e9;
+  const score = new Array(12);
+  for (let i = 0; i < 12; i++) {
+    score[i] = interest[i] - danger[i] * 1.35;
+    if (score[i] > bestS + 1e-9) {
+      bestS = score[i];
+      bestI = i;
+    }
+  }
+  if (bestS <= 0) {
+    // 전부 막힘: 가장 덜 위험한 방향(동률이면 목표 쪽)으로 천천히
+    let li = 0;
+    let lv = 1e9;
+    for (let i = 0; i < 12; i++) {
+      const v = danger[i] - interest[i] * 0.01;
+      if (v < lv - 1e-9) {
+        lv = v;
+        li = i;
+      }
+    }
+    return { x: DIR12[li][0], y: DIR12[li][1], mul: 0.6 };
+  }
+  // 최고 방향 + 인접 상위 방향 가중 합성
+  let sx = 0;
+  let sy = 0;
+  for (const j of [(bestI + 11) % 12, bestI, (bestI + 1) % 12]) {
+    if (score[j] > 0) {
+      sx += DIR12[j][0] * score[j];
+      sy += DIR12[j][1] * score[j];
+    }
+  }
+  const l = Math.sqrt(sx * sx + sy * sy) || 1;
+  return { x: sx / l, y: sy / l, mul: 1 };
+}
+
+// 실제로 겹친 경우에만 소폭 위치 보정
+function resolveOverlap(b, u) {
+  for (const a of b.units) {
+    if (a === u || !a.alive) {
+      continue;
+    }
+    const dx = u.x - a.x;
+    const dy = u.y - a.y;
+    const min = u.radius + a.radius;
+    const dd = dx * dx + dy * dy;
+    if (dd >= min * min) {
+      continue;
+    }
+    const l = Math.sqrt(dd);
+    let nx;
+    let ny;
+    if (l > 1e-4) {
+      nx = dx / l;
+      ny = dy / l;
+    } else {
+      nx = u.uid < a.uid ? -1 : 1;
+      ny = 0;
+    }
+    const push = Math.min(2, (min - l) * 0.5);
+    u.x = clamp(u.x + nx * push, u.radius, ARENA_W - u.radius);
+    u.y = clamp(u.y + ny * push, u.radius, ARENA_H - u.radius);
   }
 }
 
@@ -1079,6 +1524,8 @@ function resolveSkill(b, u, cast, events) {
   if (!def || !u.alive) {
     return;
   }
+  addHeat(b, u.side, HEAT_CAST_SELF);
+  addHeat(b, otherSide(u.side), HEAT_CAST_OTHER);
   const kind = skillKind(def);
   const eff = cast.eff || 1;
   const target = byUid(b, cast.targetUid);
@@ -1261,6 +1708,9 @@ function spawnSummon(b, owner, sk, i, hpMult) {
     relics: [],
     tactics: { aggression: 4, teamwork: 2, targetPriority: 'nearest', engageRange: 'close', comboRole: 'adaptive', protectBackline: false },
     opening: 'default',
+    openingBroken: false,
+    prevDirX: 0,
+    prevDirY: 0,
     alive: true,
     hitstop: 0,
     flash: 0,
@@ -1325,7 +1775,7 @@ function dealDamage(b, src, tgt, base, opts, events) {
     }
     mult += (b.mods.dmg || 0);
     if (opts.canCrit && src) {
-      const critChance = src.crit + (hasBuff(src, 'charge') ? 0.2 : 0);
+      const critChance = src.crit + buffField(src, 'charge', 'crit');
       if (rand(b) < critChance) {
         crit = true;
         mult *= 1.6;
@@ -1333,11 +1783,7 @@ function dealDamage(b, src, tgt, base, opts, events) {
     }
     const defEff = tgt.def * (1 - buffVal(tgt, 'defDown')) * (1 + buffVal(tgt, 'defUp'));
     amount = amount * mult * (1 - defEff / (defEff + 80));
-    let taken = 1 + (tgt.persMods.taken || 0);
-    if (hasBuff(tgt, 'charge')) {
-      taken += 0.15;
-    }
-    amount *= taken;
+    amount *= 1 + (tgt.persMods.taken || 0);
     if (b.suddenDeath) {
       amount *= 1.5;
     }
@@ -1346,6 +1792,10 @@ function dealDamage(b, src, tgt, base, opts, events) {
       events.push({ type: 'dodge', uid: tgt.uid, x: round1(tgt.x), y: round1(tgt.y) });
       return 0;
     }
+  }
+  const chargeTaken = buffField(tgt, 'charge', 'taken');
+  if (chargeTaken > 0) {
+    amount *= 1 + chargeTaken;
   }
   amount = Math.max(1, Math.round(amount));
   const hpBefore = tgt.hp;
@@ -1356,6 +1806,11 @@ function dealDamage(b, src, tgt, base, opts, events) {
     rest -= absorbed;
   }
   tgt.hp -= rest;
+  if (amount > 0) {
+    // 유효 피격: 오프닝 조기 해제 + 피격 팀 관중 열기
+    tgt.openingBroken = true;
+    addHeat(b, tgt.side, Math.min(HEAT_HIT_CAP, (amount / Math.max(1, tgt.maxHp)) * HEAT_HIT_SCALE) * (tgt.isSummon ? 0.25 : 1));
+  }
   // 빈사 무적(유물)
   if (tgt.hp > 0 && tgt.hp / tgt.maxHp < 0.2 && tgt.relics.includes('lastStand') && !tgt.flags.lastStandUsed) {
     tgt.flags.lastStandUsed = true;
@@ -1529,6 +1984,9 @@ function kill(b, tgt, src, events) {
   if (src && src.alive && src.relics.includes('bloodFeast')) {
     doHeal(b, src, src, src.maxHp * 0.2, events);
   }
+  // 관중 열기: 처치 팀 / 쓰러진 팀
+  addHeat(b, otherSide(tgt.side), tgt.isSummon ? HEAT_SUMMON_KILL_KILLER : HEAT_KILL_KILLER);
+  addHeat(b, tgt.side, tgt.isSummon ? HEAT_SUMMON_KILL_VICTIM : HEAT_KILL_VICTIM);
   // 연속 처치
   if (!tgt.isSummon) {
     const killerSide = tgt.side === 'home' ? 'away' : 'home';
@@ -1978,6 +2436,13 @@ export function battleView(b) {
     maxOrders: b.maxOrders,
     orderCooldown: round1(b.orderCooldown),
     activeOrderBuff: b.activeOrderBuff ? { id: b.activeOrderBuff.id, name: b.activeOrderBuff.name, remaining: round1(b.activeOrderBuff.remaining) } : null,
+    homeHeat: Math.floor(b.homeHeat * 10) / 10,
+    awayHeat: Math.floor(b.awayHeat * 10) / 10,
+    heatMax: b.heatMax,
+    autoOrder: !!b.autoOrder,
+    awayOrdersUsed: b.awayOrdersUsed,
+    activeAwayOrderBuff: b.activeAwayOrderBuff ? { id: b.activeAwayOrderBuff.id, name: b.activeAwayOrderBuff.name, remaining: round1(b.activeAwayOrderBuff.remaining) } : null,
+    awayOrderTelegraph: b.awayOrderTelegraph ? { id: b.awayOrderTelegraph.id, name: b.awayOrderTelegraph.name, remaining: round1(b.awayOrderTelegraph.remaining) } : null,
     arena: { w: ARENA_W, h: ARENA_H },
     units: b.units.map((u) => {
       const prim = u.skills[0] || null;

@@ -363,15 +363,17 @@ export const STAFF_NAMES = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// 감독 작전 3버튼 (공용 2회 · 12초 쿨)
+// 감독 작전 3버튼 (Y-463: 경기당 1회 · 관중 열기 100% 개방 · 명확한 트레이드오프)
 // ─────────────────────────────────────────────────────────────
 export const ORDERS = {
-  charge: { id: 'charge', name: '전원 돌격', dur: 5, desc: '5초간 공속·이속 +35%, 치명 +20% / 받는 피해 +15%' },
-  protect: { id: 'protect', name: '후열 사수', dur: 3, desc: '전열이 후방으로 집결, 3초간 최대 HP 20% 보호막' },
-  belRoar: { id: 'belRoar', name: '벨의 호령', dur: 1, desc: '아군 남은 스킬 쿨타임 25% 단축 + MP/SP 20% 회복' },
+  charge: { id: 'charge', name: '전원 돌격', dur: 3, desc: '3초간 공속·이속 +22%, 치명 +12% / 받는 피해 +30%' },
+  protect: { id: 'protect', name: '후열 사수', dur: 3, desc: '전열 집결 + 3초간 HP 12% 보호막 / 공속 -20%' },
+  belRoar: { id: 'belRoar', name: '벨의 호령', dur: 1.5, desc: '스킬 쿨 15% 단축 + MP/SP 12% 회복 / 1.5초 이속 -15%' },
 };
-export const ORDER_MAX_USES = 2;
-export const ORDER_COOLDOWN = 12;
+export const ORDER_MAX_USES = 1;
+// 기존 호환용(쿨타임 폐지, Y-463)
+export const ORDER_COOLDOWN = 0;
+export const ORDER_HEAT_MAX = 100;
 
 // ─────────────────────────────────────────────────────────────
 // 성격 11종 — 전투 패시브 + AI 기본값

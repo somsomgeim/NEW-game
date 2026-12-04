@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { apply, createGame, deserialize, exportStateView, FIXED_DT, serialize, step } from '../arena/index.mjs';
+import { createBattle, stepBattle, setSpeed, battleView } from '../arena/battle.mjs';
+import { ORDERS, ORDER_MAX_USES, ORDER_HEAT_MAX } from '../arena/data.mjs';
 
 const seed = 7;
 const orderIds = ['charge', 'protect', 'belRoar'];
@@ -49,6 +51,22 @@ function completeBattle(gameInstance, ticksPerFrame = 3) {
   }
   assert.equal(battle.done, true, `${battle.mode} 전투 미완료`);
   return { battle, events };
+}
+
+// 우리 팀(또는 상대) 관중 열기가 100%가 될 때까지 한 틱씩 진행한다
+function tickUntilHeat(gameInstance, side = 'home', maxTicks = 30 * 70) {
+  const events = [];
+  for (let i = 0; i < maxTicks; i++) {
+    const b = gameInstance.state.battle;
+    if (!b || b.done) {
+      return { ok: false, events };
+    }
+    if ((side === 'home' ? b.homeHeat : b.awayHeat) >= ORDER_HEAT_MAX) {
+      return { ok: true, events };
+    }
+    events.push(...gameInstance.tick());
+  }
+  return { ok: false, events };
 }
 
 function finish(gameInstance) {
@@ -117,6 +135,7 @@ test('초기 구단은 1500G·명성 100·4부·시즌 1 W1·벨 포함 6명으�
   assert.equal(view.roster.filter(({ isBel }) => isBel).length, 1);
   assert.equal(view.lineups.league5.length, 5);
   assert.equal(view.club.featureUp.weeklyWages, false);
+  assert.equal(view.club.featureUp.autoOrder, false);
   assert.equal(view.club.seasonModifier, null);
 });
 
@@ -125,6 +144,7 @@ test('동일 시드와 명령·전투 기록의 직렬화 SHA-256이 같다', ()
     const simulation = game();
     simulation.command('dismissIntro');
     simulation.command('startMatch', { mode: 'league' });
+    assert.ok(tickUntilHeat(simulation).ok, '열기 100% 미도달');
     simulation.command('issueOrder', { orderId: 'charge' });
     completeBattle(simulation);
     finish(simulation);
@@ -174,10 +194,33 @@ test('W1 데뷔전은 능력치 4택1을 지급하고 자동 주차 진행을 �
   assert.deepEqual(choice.cards.map(({ stat }) => stat).sort(), [...stats].sort());
 });
 
+test('작전 수치는 경기당 1회·쿨타임 없음·열기 100%로 정해져 있다 (Y-463)', () => {
+  assert.equal(ORDER_MAX_USES, 1);
+  assert.equal(ORDER_HEAT_MAX, 100);
+  assert.equal(ORDERS.charge.dur, 3);
+  assert.equal(ORDERS.protect.dur, 3);
+  assert.equal(ORDERS.belRoar.dur, 1.5);
+  const simulation = game();
+  simulation.command('startMatch', { mode: 'league' });
+  const view = simulation.view.battle;
+  assert.equal(view.maxOrders, 1);
+  assert.equal(view.heatMax, 100);
+  assert.equal(view.homeHeat, 0);
+  assert.equal(view.awayHeat, 0);
+  assert.equal(view.awayOrdersUsed, 0);
+  assert.equal(view.autoOrder, false);
+  assert.equal(view.activeAwayOrderBuff, null);
+  assert.equal(view.awayOrderTelegraph, null);
+});
+
 for (const orderId of orderIds) {
-  test(`${orderId} 작전은 일시정지 중 예약되고 재개 시 한 번 발동한다`, () => {
+  test(`${orderId}: 열기 0%는 거절, 열기 100%에서 일시정지 예약 → 재개 시 1회 발동, 2회차 거절 (Y-463)`, () => {
     const simulation = game();
     simulation.command('startMatch', { mode: 'league' });
+    simulation.reject({ type: 'issueOrder', orderId });
+    const res = apply(simulation.state, { type: 'issueOrder', orderId });
+    assert.match(res.reason, /열기 100% 도달 시 개방 \(0%\)/);
+    assert.ok(tickUntilHeat(simulation).ok, '교전으로 열기 100% 미도달');
     simulation.command('setBattlePause', { paused: true });
     const time = simulation.view.battle.time;
     simulation.command('issueOrder', { orderId });
@@ -186,27 +229,226 @@ for (const orderId of orderIds) {
     assert.deepEqual(simulation.tick(3 * FIXED_DT), []);
     assert.equal(simulation.view.battle.time, time);
     const events = [...simulation.command('setBattlePause', { paused: false }), ...simulation.tick()];
-    assert.equal(simulation.view.battle.queuedOrder, null);
-    assert.equal(simulation.view.battle.ordersUsed, 1);
-    assert.equal(events.filter((event) => event.type === 'order' && event.orderId === orderId).length, 1);
+    const battle = simulation.view.battle;
+    assert.equal(battle.queuedOrder, null);
+    assert.equal(battle.ordersUsed, 1);
+    assert.equal(battle.activeOrderBuff.id, orderId);
+    assert.equal(battle.homeHeat, 0, '발동 후 열기 초기화');
+    const fired = events.filter((event) => event.type === 'order' && event.orderId === orderId);
+    assert.equal(fired.length, 1);
+    assert.equal(fired[0].side, 'home');
+    // 사용 완료 후엔 열기가 더 오르지 않고 2회차는 거절
+    for (let i = 0; i < 60 && !simulation.state.battle.done; i++) simulation.tick();
+    assert.equal(simulation.state.battle.homeHeat, 0);
+    if (!simulation.state.battle.done) {
+      const again = apply(simulation.state, { type: 'issueOrder', orderId: 'charge' });
+      assert.equal(again.ok, false);
+      assert.equal(again.reason, '작전 횟수를 모두 썼다');
+    }
   });
 }
 
-test('감독 작전은 버튼 전체가 12초 쿨타임과 경기당 2회를 공유한다', () => {
+test('작전 효과: 돌격 +22%/치명 +12%/받는 피해 +30%, 사수 보호막 12%+공속 -20%, 호령 쿨 15%·자원 12%+이속 -15% (Y-463)', () => {
+  for (const orderId of orderIds) {
+    const simulation = game();
+    simulation.command('startMatch', { mode: 'league' });
+    assert.ok(tickUntilHeat(simulation).ok);
+    const before = structuredClone(simulation.state.battle.units.filter((u) => u.alive && u.side === 'home'));
+    simulation.command('issueOrder', { orderId });
+    const after = simulation.state.battle.units;
+    for (const prev of before) {
+      const u = after.find((x) => x.uid === prev.uid);
+      if (orderId === 'charge') {
+        const bf = u.buffs.find((x) => x.kind === 'charge');
+        assert.deepEqual([bf.value, bf.crit, bf.taken, bf.dur], [0.22, 0.12, 0.3, 3]);
+      } else if (orderId === 'protect') {
+        assert.equal(u.shield - prev.shield, Math.round(u.maxHp * 0.12));
+        const bf = u.buffs.find((x) => x.kind === 'protectSlow');
+        assert.deepEqual([bf.value, bf.dur], [0.2, 3]);
+      } else {
+        const bf = u.buffs.find((x) => x.kind === 'roarSlow');
+        assert.deepEqual([bf.value, bf.dur], [0.15, 1.5]);
+        prev.skills.forEach((sk, i) => assert.ok(Math.abs(u.skills[i].cdLeft - sk.cdLeft * 0.85) < 1e-9));
+      }
+    }
+  }
+});
+
+test('상대 AI 감독은 열기 100%에서 1.0초 예고 후 자동 발동한다 (Y-463)', () => {
+  let checked = false;
+  for (let trialSeed = 1; trialSeed <= 12 && !checked; trialSeed++) {
+    const simulation = game({ seed: trialSeed });
+    simulation.command('startMatch', { mode: 'league' });
+    const pre = tickUntilHeat(simulation, 'away');
+    if (!pre.ok) continue;
+    // 자연 열기로 같은 틱에 예고가 이미 시작되었거나, 다음 틱에 시작된다
+    let tel = pre.events.find((event) => event.type === 'orderTelegraph');
+    if (!tel) {
+      const events = simulation.tick();
+      tel = events.find((event) => event.type === 'orderTelegraph');
+    }
+    const b = simulation.state.battle;
+    if (b.done || !b.awayOrderTelegraph) continue;
+    assert.ok(tel, 'orderTelegraph 이벤트 누락');
+    assert.equal(tel.side, 'away');
+    assert.equal(tel.duration, 1.0);
+    assert.ok(orderIds.includes(tel.orderId));
+    assert.equal(tel.name, tel.orderId === 'belRoar' ? '적의 호령' : ORDERS[tel.orderId].name);
+    const view = simulation.view.battle;
+    assert.deepEqual(view.awayOrderTelegraph, { id: tel.orderId, name: tel.name, remaining: 1 });
+    assert.equal(view.awayOrdersUsed, 0);
+    const startTime = b.time;
+    let fired = null;
+    for (let i = 0; i < 40 && !fired && !simulation.state.battle.done; i++) {
+      const ev = simulation.tick();
+      fired = ev.find((event) => event.type === 'order' && event.side === 'away') || null;
+      if (!fired) {
+        assert.equal(simulation.state.battle.awayOrdersUsed, 0, '예고 중 조기 발동');
+      }
+    }
+    if (!fired) continue;
+    const elapsed = simulation.state.battle.time - startTime;
+    assert.ok(Math.abs(elapsed - 1.0) < FIXED_DT + 1e-6, `예고~발동 ${elapsed}s`);
+    const after = simulation.view.battle;
+    assert.equal(after.awayOrderTelegraph, null);
+    assert.equal(after.awayOrdersUsed, 1);
+    assert.equal(after.activeAwayOrderBuff.id, tel.orderId);
+    assert.equal(after.awayHeat, 0);
+    assert.equal(fired.orderId, tel.orderId);
+    checked = true;
+  }
+  assert.ok(checked, '고정 시드 1~12에서 상대 작전 예고·발동을 확인하지 못함');
+});
+
+test('setFeatureUp autoOrder: 진행 중 전투 동기화 + 열기 100% 즉시 자동 발동 + 직렬화 보존 (Y-463)', () => {
   const simulation = game();
+  assert.equal(simulation.view.club.featureUp.autoOrder, false);
   simulation.command('startMatch', { mode: 'league' });
-  assert.equal(simulation.view.battle.maxOrders, 2);
-  simulation.command('issueOrder', { orderId: 'charge' });
-  assert.equal(simulation.view.battle.orderCooldown, 12);
-  simulation.reject({ type: 'issueOrder', orderId: 'protect' });
-  for (let frame = 0; frame < 119; frame++) simulation.tick(3 * FIXED_DT);
-  simulation.reject({ type: 'issueOrder', orderId: 'protect' });
-  simulation.tick(6 * FIXED_DT);
-  simulation.command('issueOrder', { orderId: 'protect' });
-  assert.equal(simulation.view.battle.ordersUsed, 2);
-  for (let frame = 0; frame < 121; frame++) simulation.tick(3 * FIXED_DT);
-  assert.equal(simulation.view.battle.done, false, '3번째 작전을 거절할 때 전투 진행 중이어야 함');
-  simulation.reject({ type: 'issueOrder', orderId: 'belRoar' });
+  assert.equal(simulation.state.battle.autoOrder, false);
+  simulation.command('setFeatureUp', { key: 'autoOrder', value: true });
+  assert.equal(simulation.view.club.featureUp.autoOrder, true);
+  assert.equal(simulation.view.battle.autoOrder, true);
+  // 직렬화 라운드트립 보존
+  const restored = deserialize(serialize(simulation.state));
+  assert.equal(restored.club.featureUp.autoOrder, true);
+  assert.equal(restored.battle.autoOrder, true);
+  let fired = null;
+  for (let i = 0; i < 30 * 70 && !fired && !simulation.state.battle.done; i++) {
+    const heatBefore = simulation.state.battle.homeHeat;
+    const ev = simulation.tick();
+    fired = ev.find((event) => event.type === 'order' && event.side === 'home') || null;
+    if (fired) {
+      assert.ok(heatBefore < ORDER_HEAT_MAX || simulation.state.battle.ordersUsed === 1);
+    }
+  }
+  assert.ok(fired, '자동 작전 미발동');
+  assert.ok(orderIds.includes(fired.orderId));
+  assert.equal(simulation.state.battle.ordersUsed, 1);
+  assert.equal(simulation.state.battle.homeHeat, 0);
+  // 다음 경기도 autoOrder 전달
+  completeBattle(simulation);
+  finish(simulation);
+  simulation.command('startMatch', { mode: 'mirror' });
+  assert.equal(simulation.state.battle.autoOrder, true);
+  simulation.command('setFeatureUp', { key: 'autoOrder', value: false });
+  assert.equal(simulation.state.battle.autoOrder, false);
+  // 구 세이브(autoOrder 키 없음)는 false, 비객체 featureUp은 거부
+  const old = JSON.parse(serialize(game().state));
+  delete old.club.featureUp.autoOrder;
+  assert.equal(deserialize(JSON.stringify(old)).club.featureUp.autoOrder, false);
+  const broken = JSON.parse(serialize(game().state));
+  broken.club.featureUp = 'yes';
+  assert.throws(() => deserialize(JSON.stringify(broken)));
+});
+
+function meleeSpec(name, classId = 'berserker') {
+  return {
+    unitId: null,
+    name,
+    raceId: 'human',
+    classId,
+    level: 1,
+    stats: { hp: 225, pwr: 21, def: 16, spd: 30, mp: 30, sp: 100, mpRegen: 2, spRegen: 7 },
+    form: 80,
+    personalityId: 'stubborn',
+    skills: [],
+    relics: [],
+  };
+}
+
+function directBattle(home, away, seedValue = 11) {
+  return createBattle({ mode: 'mock', title: 'AI', opponentName: 'AI', home, away, seed: seedValue });
+}
+
+function runDirect(b, speed, seconds) {
+  setSpeed(b, speed);
+  const events = [];
+  const frames = Math.round(seconds / (FIXED_DT * speed));
+  for (let i = 0; i < frames && !b.done; i++) {
+    stepBattle(b, FIXED_DT, events);
+  }
+  return events;
+}
+
+test('AI: advance 오프닝은 근접 조우 시 2.5초 전에 조기 해제되어 교전한다 (Y-462)', () => {
+  const b = directBattle(
+    [{ spec: meleeSpec('전열'), row: 0, col: 2, opening: 'advance' }],
+    [{ spec: meleeSpec('상대'), row: 0, col: 2, opening: 'advance' }],
+  );
+  const events = [];
+  let brokenAt = null;
+  let firstHit = null;
+  while (b.time < 2.5 && !b.done) {
+    stepBattle(b, FIXED_DT, events);
+    if (brokenAt === null && b.units.every((u) => u.openingBroken)) brokenAt = b.time;
+    if (firstHit === null && events.some((e) => e.type === 'hit')) firstHit = b.time;
+  }
+  assert.ok(brokenAt !== null && brokenAt < 2.5, `오프닝 조기 해제 실패(${brokenAt})`);
+  assert.ok(firstHit !== null && firstHit < 2.5, '2.5초 전 평타 교전 없음');
+  // 피격만으로도 해제: 기절로 판단(근접 판정)을 막은 retreat 유닛이 맞으면 openingBroken
+  const b2 = directBattle(
+    [{ spec: meleeSpec('후퇴'), row: 0, col: 2, opening: 'retreat' }],
+    [{ spec: meleeSpec('상대'), row: 0, col: 2, opening: 'default' }],
+  );
+  const [victim, attacker] = b2.units;
+  victim.stun = 3;
+  attacker.x = victim.x;
+  attacker.y = victim.y - (victim.radius + attacker.radius + 4);
+  const ev2 = [];
+  while (b2.time < 2.5 && !b2.done && !victim.openingBroken) stepBattle(b2, FIXED_DT, ev2);
+  assert.ok(ev2.some((e) => e.type === 'hit' && e.targetUid === victim.uid), '피격 없음');
+  assert.equal(victim.openingBroken, true, '피격 시 오프닝 조기 해제 실패');
+  assert.ok(b2.time < 2.5);
+});
+
+test('AI: 근접 밀집 5v5에서 교착 없이 모든 근접 유닛이 이동·평타하고, ×1/×3 SHA-256이 같다 (Y-462)', () => {
+  function lineup(prefix) {
+    return [0, 1, 2, 3, 4].map((col) => ({ spec: meleeSpec(`${prefix}${col}`, col % 2 ? 'crusher' : 'berserker'), row: col % 2, col: 2, opening: 'default' }));
+  }
+  function run(speed) {
+    const b = directBattle(lineup('H'), lineup('A'), 23);
+    const start = b.units.map((u) => ({ x: u.x, y: u.y }));
+    const events = runDirect(b, speed, 12);
+    return { b, start, events };
+  }
+  const one = run(1);
+  const three = run(3);
+  one.b.units.forEach((u, i) => {
+    if (u.isSummon) return;
+    const moved = Math.hypot(u.x - one.start[i].x, u.y - one.start[i].y);
+    assert.ok(moved > 10 || !u.alive, `${u.name} 이동 없음`);
+    assert.ok(u.dmgDealt > 0, `${u.name} 평타 0 (교착)`);
+  });
+  for (const u of one.b.units) {
+    assert.ok(Number.isFinite(u.x) && Number.isFinite(u.y) && Number.isFinite(u.prevDirX));
+  }
+  const h = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
+  assert.equal(h(one.events), h(three.events));
+  // 배속 표시값(speed)만 다르고 나머지 전투 상태는 완전히 같아야 한다
+  assert.equal(three.b.speed, 3);
+  setSpeed(three.b, 1);
+  assert.equal(h(battleView(one.b)), h(battleView(three.b)));
+  assert.equal(h(one.b), h(three.b));
 });
 
 test('3v3 아카데미는 3인으로 완료하며 폼 소모 없이 육성서 2개와 1군 휴식을 준다', () => {
@@ -459,7 +701,7 @@ test('드래프트 컵 우승자는 뽑은 선수 1명을 영입한다', () => {
     for (let round = 1; round <= 3; round++) {
       simulation.command('startDraftBattle');
       assert.equal(simulation.view.draft.round, round);
-      simulation.command('issueOrder', { orderId: 'charge' });
+      simulation.command('setFeatureUp', { key: 'autoOrder', value: true });
       const { battle } = completeBattle(simulation);
       finish(simulation);
       if (battle.winner !== 'home') break;
@@ -585,7 +827,7 @@ test('30주 완료 후 승강 결산·폼 회복과 시즌 2 변형 규칙이 �
 test('serialize/deserialize 라운드트립은 진행 중 전투와 이후 진행을 보존한다', () => {
   const simulation = game();
   simulation.command('startMatch', { mode: 'league' });
-  simulation.tick();
+  assert.ok(tickUntilHeat(simulation).ok);
   simulation.command('setBattlePause', { paused: true });
   simulation.command('issueOrder', { orderId: 'belRoar' });
   const json = serialize(simulation.state);
@@ -694,4 +936,88 @@ test('Astra 회귀 4: 전투 종료 직후 rewards 미리보기가 8v8·정규�
   const beforeGold = simulation.view.club.gold;
   finish(simulation);
   assert.equal(simulation.view.club.gold - beforeGold, preview.gold);
+});
+
+test('Astra 회귀 5: 구 세이브 1회 제한·오프닝 다중 적 반경·손상 저장 거부·곱연산 작전 비용', () => {
+  // 1) 구 세이브(maxOrders=2, ordersUsed=1, queuedOrder/awayOrderTelegraph 잔존) 복원 시 1회 제한 고정·대기 정리·재발동 불가
+  const g1 = game(7);
+  g1.command('startMatch', { mode: 'league' });
+  const oldSave = JSON.parse(serialize(g1.state));
+  oldSave.battle.maxOrders = 2;
+  oldSave.battle.ordersUsed = 1;
+  oldSave.battle.awayOrdersUsed = 1;
+  oldSave.battle.paused = true;
+  oldSave.battle.queuedOrder = 'charge';
+  oldSave.battle.awayOrderTelegraph = { id: 'charge', name: '전원 돌격', remaining: 0.02 };
+  oldSave.battle.homeHeat = 100;
+  oldSave.battle.awayHeat = 100;
+  const restored = deserialize(JSON.stringify(oldSave));
+  assert.equal(restored.battle.maxOrders, 1);
+  assert.equal(restored.battle.homeHeat, 0);
+  assert.equal(restored.battle.awayHeat, 0);
+  assert.equal(restored.battle.queuedOrder, null);
+  assert.equal(restored.battle.awayOrderTelegraph, null);
+  const unpaused = apply(restored, { type: 'setBattlePause', paused: false });
+  assert.equal(unpaused.state.battle.ordersUsed, 1);
+  assert.equal(unpaused.events.some((e) => e.type === 'order'), false);
+  const afterStep = step(unpaused.state, 0.1);
+  assert.equal(afterStep.state.battle.awayOrdersUsed, 1);
+  const rej = apply(afterStep.state, { type: 'issueOrder', orderId: 'charge' });
+  assert.equal(rej.ok, false);
+
+  // 2) 손상 저장(featureUp 문자열 / awayOrderTelegraph 불완전·배열id·객체name) 예외 거부
+  const badFeat = JSON.parse(serialize(g1.state));
+  badFeat.club.featureUp.autoOrder = 'false';
+  assert.throws(() => deserialize(JSON.stringify(badFeat)));
+  const badTel = JSON.parse(serialize(g1.state));
+  badTel.battle.awayOrderTelegraph = { id: 'charge' };
+  assert.throws(() => deserialize(JSON.stringify(badTel)));
+  const badArrId = JSON.parse(serialize(g1.state));
+  badArrId.battle.awayOrderTelegraph = { id: ['charge'], name: '전원 돌격', remaining: 0.5 };
+  assert.throws(() => deserialize(JSON.stringify(badArrId)));
+  const badObjName = JSON.parse(serialize(g1.state));
+  badObjName.battle.awayOrderTelegraph = { id: 'charge', name: {}, remaining: 0.5 };
+  assert.throws(() => deserialize(JSON.stringify(badObjName)));
+
+  // 3) 오프닝 다중 적 반경: 중심 거리 더 먼 탱커(반경 큰 적)가 교전 반경 안이면 즉시 해제
+  const g2 = game(11);
+  g2.command('startMatch', { mode: 'league' });
+  const b2 = g2.state.battle;
+  const me = b2.units.find((u) => u.side === 'home');
+  me.role = 'melee';
+  me.atkRange = 28;
+  me.radius = 10;
+  me.x = 180;
+  me.y = 300;
+  me.opening = 'hold';
+  me.openingBroken = false;
+  const foes = b2.units.filter((u) => u.side === 'away');
+  for (let i = 0; i < foes.length; i++) {
+    foes[i].x = 180;
+    foes[i].y = 10;
+  }
+  // 일반 적(r=10): engage = 28+10+10+28 = 76, 거리 76.5 -> 밖
+  foes[0].radius = 10;
+  foes[0].x = 180;
+  foes[0].y = 300 - 76.5;
+  // 탱커 적(r=12): engage = 28+10+12+28 = 78, 거리 77 -> 안
+  foes[1].radius = 12;
+  foes[1].x = 180;
+  foes[1].y = 300 - 77;
+  g2.tick();
+  assert.equal(me.openingBroken, true);
+
+  // 4) 곱연산 작전 비용: rage(0.4) + protectSlow(0.2) = 1.4 * 0.8 = 1.12배 공속
+  const g3 = game(13);
+  g3.command('startMatch', { mode: 'league' });
+  const u3 = g3.state.battle.units.find((u) => u.side === 'home');
+  u3.buffs = [
+    { kind: 'rage', value: 0.4, dur: 5 },
+    { kind: 'protectSlow', value: 0.2, dur: 5 },
+  ];
+  u3.atkTimer = 1.0;
+  u3.stun = 1.0; // 공격 미실행 상태에서 타이머 감소만 검증
+  const dt = 1 / 30;
+  g3.tick();
+  assert.ok(Math.abs((1.0 - u3.atkTimer) - dt * 1.12) < 1e-6);
 });

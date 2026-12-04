@@ -97,11 +97,15 @@ function runCampaign(seed, seasons, strategy) {
 
   function playMatch(mode, orderId) {
     command('startMatch', { mode, autoFill: true });
-    if (orderId) command('issueOrder', { orderId });
+    let orderIssued = false;
 
     let battle = view().battle;
     const maxCalls = Math.ceil((battle.maxTime + 15) / battleStep) + 2;
     for (let calls = 0; calls < maxCalls && !battle.done; calls++) {
+      if (orderId && !orderIssued && battle.ordersUsed < battle.maxOrders && battle.homeHeat >= (battle.heatMax || 100)) {
+        command('issueOrder', { orderId });
+        orderIssued = true;
+      }
       state = step(state, battleStep).state;
       battle = view().battle;
     }

@@ -109,6 +109,9 @@ export class ArenaRenderer {
         case 'ko':
           this._onKo(ev);
           break;
+        case 'orderTelegraph':
+          this._onOrderTelegraph(ev);
+          break;
         case 'order':
           this._onOrder(ev);
           break;
@@ -312,20 +315,39 @@ export class ArenaRenderer {
     }
   }
 
+  _onOrderTelegraph(ev) {
+    const dur = Math.max(0.4, Number(ev.duration) || 1.0);
+    this.orderWaves.push({
+      kind: 'telegraph',
+      side: ev.side || 'away',
+      color: '#ff6b4a',
+      name: `⚠ ${ev.name || '상대 작전 예고!'}`,
+      life: 0,
+      maxLife: dur,
+    });
+    this.screenShake = Math.min(1.6, this.screenShake + 0.6);
+  }
+
   _onOrder(ev) {
+    const isAway = ev.side === 'away';
+    if (isAway) {
+      this.orderWaves = this.orderWaves.filter((w) => !(w.kind === 'telegraph' && w.side === 'away'));
+    }
     const colorMap = {
       charge: '#ff6e54',
       protect: '#58d0ff',
       belRoar: '#f5c242',
     };
-    const col = colorMap[ev.orderId] || '#f5c242';
+    const col = isAway ? '#ff586b' : (colorMap[ev.orderId] || '#f5c242');
     this.orderWaves.push({
+      kind: 'order',
+      side: isAway ? 'away' : 'home',
       color: col,
-      name: ev.name || '감독 작전!',
+      name: isAway ? `적: ${ev.name || '감독 작전!'}` : (ev.name || '감독 작전!'),
       life: 0,
-      maxLife: 0.65,
+      maxLife: 0.72,
     });
-    this.screenShake = Math.min(2.2, this.screenShake + 1.1);
+    this.screenShake = Math.min(2.4, this.screenShake + 1.2);
   }
 
   _onBattleEnd(ev) {
@@ -365,6 +387,31 @@ export class ArenaRenderer {
 
     this._updateVfx(simDt);
 
+    // 상대 감독 예고 링은 배속(×1/×2/×3)·저장 복원과 무관하게 전투 뷰 remaining과 정확히 동기화
+    const tel = battleView && battleView.awayOrderTelegraph;
+    if (!tel) {
+      this.orderWaves = this.orderWaves.filter((w) => w.kind !== 'telegraph');
+    } else {
+      let hasTel = false;
+      for (const w of this.orderWaves) {
+        if (w.kind === 'telegraph') {
+          hasTel = true;
+          w.life = Math.max(0, Math.min(w.maxLife, w.maxLife - tel.remaining));
+        }
+      }
+      if (!hasTel) {
+        const maxLife = Math.max(1.0, tel.remaining);
+        this.orderWaves.push({
+          kind: 'telegraph',
+          side: 'away',
+          color: '#ff6b4a',
+          name: `⚠ ${tel.name || '상대 작전 예고!'}`,
+          life: Math.max(0, maxLife - tel.remaining),
+          maxLife,
+        });
+      }
+    }
+
     // 연쇄 처치 동기화 확인
     if (battleView && battleView.chainKills && battleView.chainKills.count >= 3 && battleView.chainKills.timer > 0) {
       const ckKey = `${battleView.chainKills.side}:${battleView.chainKills.count}`;
@@ -389,7 +436,7 @@ export class ArenaRenderer {
     if (battleView) {
       this._drawZones(ctx, battleView.zones || []);
       this._drawAfterimages(ctx);
-      this._drawUnits(ctx, battleView.units || []);
+      this._drawUnits(ctx, battleView.units || [], battleView);
       this._drawProjectiles(ctx, battleView.projectiles || []);
     }
 
@@ -471,8 +518,10 @@ export class ArenaRenderer {
     ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
     // 적진(상단) vs 아군진(하단) 은은한 진영 틴트
+    const hasTelegraph = Boolean(battleView && battleView.awayOrderTelegraph);
+    const topAlpha = hasTelegraph ? (0.2 + 0.12 * Math.sin(this.elapsed * 18)) : 0.11;
     const topGlow = ctx.createLinearGradient(0, 0, 0, 140);
-    topGlow.addColorStop(0, 'rgba(255, 88, 107, 0.11)');
+    topGlow.addColorStop(0, `rgba(255, 88, 107, ${topAlpha.toFixed(3)})`);
     topGlow.addColorStop(1, 'rgba(255, 88, 107, 0)');
     ctx.fillStyle = topGlow;
     ctx.fillRect(0, 0, LOGICAL_W, 140);
@@ -613,7 +662,9 @@ export class ArenaRenderer {
     }
   }
 
-  _drawUnits(ctx, units) {
+  _drawUnits(ctx, units, battleView = null) {
+    const homeOrderActive = Boolean(battleView && battleView.activeOrderBuff);
+    const awayOrderActive = Boolean(battleView && battleView.activeAwayOrderBuff);
     const sorted = [...units].sort((a, b) => a.y - b.y);
     for (const u of sorted) {
       if (!u.alive) continue;
@@ -654,6 +705,19 @@ export class ArenaRenderer {
         ctx.arc(ux, uy, r + 3, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
+      }
+
+      // 감독 작전 활성 버프 오라 링
+      if ((isHome && homeOrderActive) || (!isHome && awayOrderActive)) {
+        const pulse = 0.5 + 0.3 * Math.sin(this.elapsed * 10);
+        ctx.save();
+        ctx.globalAlpha = pulse;
+        ctx.strokeStyle = isHome ? '#f5c242' : '#ff7b54';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(ux, uy, r + 4.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
       }
 
       // 본체 원형 토큰
@@ -1096,12 +1160,31 @@ export class ArenaRenderer {
     for (const w of this.orderWaves) {
       const t = w.life / w.maxLife;
       const alpha = Math.max(0, 1 - t);
+      const isAway = w.side === 'away';
+
       ctx.save();
+      if (w.kind === 'telegraph') {
+        const oy = LOGICAL_H * 0.24;
+        const rad = 26 + (1 - t) * 124;
+        ctx.globalAlpha = 0.35 + 0.45 * Math.sin(this.elapsed * 20);
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.arc(LOGICAL_W / 2, oy, rad, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+        continue;
+      }
+
+      const oy = isAway ? LOGICAL_H * 0.28 : LOGICAL_H * 0.62;
+      const textY = isAway ? (LOGICAL_H * 0.25 + t * 12) : (LOGICAL_H * 0.36 - t * 14);
       ctx.globalAlpha = alpha * 0.75;
       ctx.strokeStyle = w.color;
       ctx.lineWidth = 4 * (1 - t * 0.6);
       ctx.beginPath();
-      ctx.arc(LOGICAL_W / 2, LOGICAL_H * 0.62, 30 + t * 240, 0, Math.PI * 2);
+      ctx.arc(LOGICAL_W / 2, oy, 30 + t * 240, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.globalAlpha = alpha;
@@ -1109,9 +1192,9 @@ export class ArenaRenderer {
       ctx.textAlign = 'center';
       ctx.lineWidth = 4;
       ctx.strokeStyle = 'rgba(8, 10, 18, 0.92)';
-      ctx.strokeText(w.name, LOGICAL_W / 2, LOGICAL_H * 0.36 - t * 14);
+      ctx.strokeText(w.name, LOGICAL_W / 2, textY);
       ctx.fillStyle = w.color;
-      ctx.fillText(w.name, LOGICAL_W / 2, LOGICAL_H * 0.36 - t * 14);
+      ctx.fillText(w.name, LOGICAL_W / 2, textY);
       ctx.restore();
     }
   }

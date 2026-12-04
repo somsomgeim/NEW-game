@@ -12,7 +12,7 @@ import {
   SEASON_WEEKS, SPECIAL_TOURNAMENTS, NAME_HEAD, NAME_TAIL, NAME_TITLE, STORY_STAGES,
 } from './data.mjs';
 import {
-  createBattle, stepBattle, runToEnd, setPaused, setSpeed, issueOrder as battleIssueOrder, battleView,
+  createBattle, stepBattle, runToEnd, setPaused, setSpeed, issueOrder as battleIssueOrder, battleView, normalizeBattle,
 } from './battle.mjs';
 
 const STATE_VERSION = 1;
@@ -260,7 +260,7 @@ export function createGame(opts = {}) {
       tomes: 0,
       introSeen: false,
       seasonModifier: null,
-      featureUp: { weeklyWages: !!(opts.featureUp && opts.featureUp.weeklyWages) },
+      featureUp: { weeklyWages: !!(opts.featureUp && opts.featureUp.weeklyWages), autoOrder: !!(opts.featureUp && opts.featureUp.autoOrder) },
       facilities: { hq: 1, training: 1, infirmary: 1, academy: 1, scout: 1, vault: 1 },
       staff: [],
       relicBag: [],
@@ -814,6 +814,7 @@ function startMatch(state, cmd) {
     away,
     seed: hashSeed(state.seed, state.club.season, state.club.week, mode, state.matchCounter),
     seasonMods: battleSeasonMods(state),
+    autoOrder: !!state.club.featureUp.autoOrder,
   });
   b.oppClubId = oppClubId;
   b.homeUnitIds = home.map((h) => h.unitId).filter(Boolean);
@@ -1439,6 +1440,7 @@ function startDraftBattle(state) {
     away: aiLineup(oppSpecs),
     seed: hashSeed(state.seed, 'draftB', d.round, state.matchCounter),
     seasonMods: battleSeasonMods(state),
+    autoOrder: !!state.club.featureUp.autoOrder,
   });
   b.homeUnitIds = [];
   state.battle = b;
@@ -1975,8 +1977,16 @@ export function applyCommand(state, cmd) {
       c.introSeen = true;
       return okRes(state);
     case 'setFeatureUp': {
-      if (cmd.key !== 'weeklyWages') {
+      if (cmd.key !== 'weeklyWages' && cmd.key !== 'autoOrder') {
         return fail('알 수 없는 스위치', state);
+      }
+      if (cmd.key === 'autoOrder') {
+        c.featureUp.autoOrder = !!cmd.value;
+        if (b) {
+          b.autoOrder = c.featureUp.autoOrder;
+        }
+        log(state, `열기 100% 자동 작전 ${c.featureUp.autoOrder ? '켜짐' : '꺼짐'}`);
+        return okRes(state);
       }
       c.featureUp.weeklyWages = !!cmd.value;
       log(state, `주급 모드 ${c.featureUp.weeklyWages ? '켜짐' : '꺼짐'}`);
@@ -2538,6 +2548,23 @@ export function deserializeState(json) {
     || !s.market || !Array.isArray(s.market.candidates)
   ) {
     throw new Error('arena: 손상된 저장 데이터(필수 필드 누락)');
+  }
+  // featureUp: 구 저장(키 없음)은 기본값, 비객체·비불리언 값은 손상으로 거부
+  if (s.club.featureUp === undefined) {
+    s.club.featureUp = { weeklyWages: false, autoOrder: false };
+  } else if (!s.club.featureUp || typeof s.club.featureUp !== 'object' || Array.isArray(s.club.featureUp)) {
+    throw new Error('arena: 손상된 저장 데이터(featureUp)');
+  }
+  if (s.club.featureUp.weeklyWages !== undefined && typeof s.club.featureUp.weeklyWages !== 'boolean') {
+    throw new Error('arena: 손상된 저장 데이터(featureUp.weeklyWages)');
+  }
+  if (s.club.featureUp.autoOrder !== undefined && typeof s.club.featureUp.autoOrder !== 'boolean') {
+    throw new Error('arena: 손상된 저장 데이터(featureUp.autoOrder)');
+  }
+  s.club.featureUp.weeklyWages = !!s.club.featureUp.weeklyWages;
+  s.club.featureUp.autoOrder = !!s.club.featureUp.autoOrder;
+  if (s.battle) {
+    normalizeBattle(s.battle, s.club.featureUp.autoOrder);
   }
   return s;
 }

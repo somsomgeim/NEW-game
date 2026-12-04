@@ -124,9 +124,9 @@ const SKILL_TIMING_OPTS = [
 ];
 
 const ORDER_FALLBACK = [
-  { id: 'charge', name: '전원 돌격', desc: '공속·치명↑ / 피격↑' },
-  { id: 'protect', name: '후열 사수', desc: '회군 집결 + 보호막' },
-  { id: 'belRoar', name: '벨의 호령', desc: '쿨감 + MP/SP 회복' },
+  { id: 'charge', name: '전원 돌격', desc: '3초 공속·이속+22% 치명+12% / 피해+30%' },
+  { id: 'protect', name: '후열 사수', desc: '집결+HP12% 보호막 / 3초 공속-20%' },
+  { id: 'belRoar', name: '벨의 호령', desc: '쿨-15%·자원+12% / 1.5초 이속-15%' },
 ];
 
 function getClassName(classId, finalClassId = null) {
@@ -247,10 +247,15 @@ const ui = {
 // C36 고정 DOM 참조 캐시 (전투 중 innerHTML 금지)
 const battleDom = {
   initialized: false,
-  slots: [],       // 8개 고정 슬롯
-  orders: [],      // 3개 고정 작전 버튼
+  slots: [],         // 8개 고정 슬롯
+  heatRow: null,     // 관중 열기 1줄 바
+  heatFill: null,
+  heatText: null,
+  heatAway: null,
+  orders: [],        // 3개 고정 작전 버튼
   pauseBtn: null,
-  speedBtns: [],   // ×1, ×2, ×3
+  speedBtns: [],     // ×1, ×2, ×3
+  autoOrderBtn: null,
 };
 
 const audio = new ArenaAudio();
@@ -312,6 +317,23 @@ function saveToLocal(silent = true) {
   }
 }
 
+function processBattleEvents(events, battle) {
+  if (!Array.isArray(events) || events.length === 0) return;
+  if (typeof audio?.playBattleEvents === 'function') {
+    audio.playBattleEvents(events);
+  }
+  if (typeof audio?.play === 'function') {
+    for (const ev of events) {
+      if (ev?.type === 'orderTelegraph') {
+        audio.play('alarm', 0.85);
+      }
+    }
+  }
+  if (renderer && battle && typeof renderer.consumeEvents === 'function') {
+    renderer.consumeEvents(events, battle);
+  }
+}
+
 function dispatch(cmd, opts = {}) {
   audio.unlock();
   const res = apply(state, cmd);
@@ -327,12 +349,7 @@ function dispatch(cmd, opts = {}) {
   if (res.state) state = res.state;
   view = exportStateView(state);
 
-  if (Array.isArray(res.events) && res.events.length > 0) {
-    audio.playBattleEvents(res.events);
-    if (renderer && view.battle) {
-      renderer.consumeEvents(res.events, view.battle);
-    }
-  }
+  processBattleEvents(res.events, view.battle);
 
   recordLog('cmd', { type: cmd.type, week: view.club.week, season: view.club.season });
 
@@ -1319,6 +1336,13 @@ function renderClubTab() {
   wBtn.setAttribute('aria-pressed', String(wageOn));
   wBtn.textContent = wageOn ? 'ON' : 'OFF';
 
+  const autoOrderOn = Boolean(c.featureUp?.autoOrder);
+  const aoBtn = $('btn-toggle-auto-order');
+  if (aoBtn) {
+    aoBtn.setAttribute('aria-pressed', String(autoOrderOn));
+    aoBtn.textContent = autoOrderOn ? 'ON' : 'OFF';
+  }
+
   const pct = Math.round(audio.volume * 100);
   $('rng-volume').value = String(pct);
   $('lbl-volume').textContent = `${pct}%`;
@@ -1484,14 +1508,33 @@ function buildBattleDomOnce() {
   }
   battleDom.slots = slots;
 
-  // 2) 감독 작전 3버튼
+  // 2) 관중 열기 게이지 1줄 바
+  const heatRow = $('battle-heat-row');
+  const heatFill = document.createElement('div');
+  heatFill.className = 'b-heat-fill';
+  const heatInner = document.createElement('div');
+  heatInner.className = 'b-heat-inner';
+  const heatText = document.createElement('span');
+  heatText.className = 'b-heat-text';
+  heatText.textContent = '🔥 열기 0% (처치·스킬·피격으로 충전)';
+  const heatAway = document.createElement('span');
+  heatAway.className = 'b-heat-away';
+  heatAway.textContent = '적 0%';
+  heatInner.append(heatText, heatAway);
+  heatRow.append(heatFill, heatInner);
+  battleDom.heatRow = heatRow;
+  battleDom.heatFill = heatFill;
+  battleDom.heatText = heatText;
+  battleDom.heatAway = heatAway;
+
+  // 3) 감독 작전 3버튼
   const ordersRow = $('battle-orders-row');
   const orderList = ORDER_FALLBACK.map((fb) => {
     const fromCat = CAT.orders.map[fb.id];
     return {
       id: fb.id,
       name: fromCat?.name || fb.name,
-      desc: fromCat?.desc || fb.desc,
+      desc: fb.desc || fromCat?.desc || '',
     };
   });
   battleDom.orders = orderList.map((ord) => {
@@ -1512,7 +1555,7 @@ function buildBattleDomOnce() {
     return { root: btn, nameEl, subEl, orderId: ord.id, baseName: ord.name, baseDesc: ord.desc };
   });
 
-  // 3) 일시정지 + 배속(×1/×2/×3) 컨트롤
+  // 4) 일시정지 + 배속(×1/×2/×3) + 자동 작전 토글 컨트롤
   const ctrlRow = $('battle-controls-row');
   const pauseBtn = document.createElement('button');
   pauseBtn.type = 'button';
@@ -1536,6 +1579,20 @@ function buildBattleDomOnce() {
     ctrlRow.appendChild(sb);
     return { spd, el: sb };
   });
+
+  const autoBtn = document.createElement('button');
+  autoBtn.type = 'button';
+  autoBtn.className = 'b-ctrl-btn b-ctrl-auto';
+  autoBtn.textContent = '🤖 자동';
+  autoBtn.setAttribute('aria-pressed', 'false');
+  autoBtn.addEventListener('click', () => {
+    if (!view?.club) return;
+    audio.play('click', 0.7);
+    const cur = Boolean(view.battle?.autoOrder ?? view.club.featureUp?.autoOrder);
+    dispatch({ type: 'setFeatureUp', key: 'autoOrder', value: !cur });
+  });
+  ctrlRow.appendChild(autoBtn);
+  battleDom.autoOrderBtn = autoBtn;
 }
 
 function syncBattleOverlayState() {
@@ -1566,6 +1623,8 @@ function syncBattleOverlayState() {
     $('modal-battle-result').classList.add('hidden');
     $('modal-backdrop').classList.add('hidden');
     $('battle-chain-banner').classList.add('hidden');
+    $('battle-enemy-order-banner')?.classList.add('hidden');
+    $('battle-away-order-buff')?.classList.add('hidden');
     if (renderer) {
       renderer.reset();
       renderer.resizeToStage($('canvas-stage'));
@@ -1591,6 +1650,28 @@ function updateBattleDomInPlace(b) {
     buffPill.classList.remove('hidden');
   } else {
     buffPill.classList.add('hidden');
+  }
+
+  const awayBuffPill = $('battle-away-order-buff');
+  if (awayBuffPill) {
+    if (b.activeAwayOrderBuff) {
+      awayBuffPill.textContent = `적: ${b.activeAwayOrderBuff.name} ${Math.ceil(b.activeAwayOrderBuff.remaining)}s`;
+      awayBuffPill.classList.remove('hidden');
+    } else {
+      awayBuffPill.classList.add('hidden');
+    }
+  }
+
+  const enemyBanner = $('battle-enemy-order-banner');
+  if (enemyBanner) {
+    if (b.awayOrderTelegraph) {
+      const tName = b.awayOrderTelegraph.name || '작전';
+      const tRem = Math.max(0, Number(b.awayOrderTelegraph.remaining ?? 0));
+      enemyBanner.textContent = `⚠ 상대 감독 「${tName}」 예고 ${tRem.toFixed(1)}s!`;
+      enemyBanner.classList.remove('hidden');
+    } else {
+      enemyBanner.classList.add('hidden');
+    }
   }
 
   // 4×2 고정 슬롯 갱신
@@ -1645,34 +1726,82 @@ function updateBattleDomInPlace(b) {
     }
   }
 
-  // 감독 작전 3버튼 갱신
+  // 관중 열기 게이지 바 갱신
+  const heatMax = Math.max(1, b.heatMax ?? 100);
+  const homeHeat = Math.max(0, Math.min(heatMax, b.homeHeat ?? 0));
+  const homeHeatPct = Math.min(100, (homeHeat / heatMax) * 100);
+  const awayHeat = Math.max(0, Math.min(heatMax, b.awayHeat ?? 0));
+  const awayHeatPct = Math.min(100, (awayHeat / heatMax) * 100);
   const cd = Math.max(0, b.orderCooldown || 0);
-  const used = b.ordersUsed || 0;
-  const maxOrd = b.maxOrders ?? 2;
+  const used = b.ordersUsed ?? 0;
+  const maxOrd = b.maxOrders ?? 1;
+  const awayUsed = b.awayOrdersUsed ?? 0;
   const noLeft = used >= maxOrd;
+  const heatReady = homeHeat >= heatMax;
 
-  for (const ob of battleDom.orders) {
-    const isQueued = b.queuedOrder === ob.orderId;
-    ob.root.classList.toggle('is-queued', isQueued);
-    ob.root.disabled = noLeft || (cd > 0 && !b.paused && !isQueued);
+  if (battleDom.heatRow) {
+    battleDom.heatFill.style.width = `${(noLeft ? 100 : homeHeatPct).toFixed(1)}%`;
+    battleDom.heatRow.classList.toggle('is-ready', heatReady && !noLeft);
+    battleDom.heatRow.classList.toggle('is-used', noLeft);
 
-    if (isQueued) {
-      ob.subEl.textContent = '예약됨 (재개 시 발동)';
-    } else if (noLeft) {
-      ob.subEl.textContent = `소진 (${used}/${maxOrd})`;
-    } else if (cd > 0) {
-      ob.subEl.textContent = b.paused ? '일시정지 예약 가능' : `쿨 ${Math.ceil(cd)}s (${maxOrd - used}회)`;
+    if (noLeft) {
+      battleDom.heatText.textContent = `✓ 감독 작전 사용 완료 (${used}/${maxOrd})`;
+    } else if (heatReady) {
+      battleDom.heatText.textContent = '🔥 열기 100% — 작전 1회 개방!';
     } else {
-      ob.subEl.textContent = `${ob.baseDesc} (${maxOrd - used}회)`;
+      battleDom.heatText.textContent = `🔥 열기 ${Math.floor(homeHeatPct)}% (처치·스킬·피격으로 충전)`;
+    }
+
+    const hasTelegraph = Boolean(b.awayOrderTelegraph);
+    const awayDone = awayUsed >= maxOrd;
+    battleDom.heatAway.classList.toggle('is-telegraph', hasTelegraph);
+    battleDom.heatAway.classList.toggle('is-used', !hasTelegraph && awayDone);
+    if (hasTelegraph) {
+      battleDom.heatAway.textContent = '적 예고!';
+    } else if (awayDone) {
+      battleDom.heatAway.textContent = '적 완료';
+    } else {
+      battleDom.heatAway.textContent = `적 ${Math.floor(awayHeatPct)}%`;
     }
   }
 
-  // 일시정지 & 배속 버튼
+  // 감독 작전 3버튼 갱신
+  for (const ob of battleDom.orders) {
+    const isQueued = b.queuedOrder === ob.orderId;
+    const hasOtherQueued = Boolean(b.queuedOrder) && !isQueued;
+    const isReady = heatReady && !noLeft && !isQueued && !hasOtherQueued && (cd <= 0 || b.paused);
+    ob.root.classList.toggle('is-queued', isQueued);
+    ob.root.classList.toggle('is-ready', isReady);
+    ob.root.disabled = noLeft || hasOtherQueued || (!heatReady && !isQueued) || (cd > 0 && !b.paused && !isQueued);
+
+    if (isQueued) {
+      ob.subEl.textContent = '예약됨 (재개 시 발동)';
+    } else if (hasOtherQueued) {
+      ob.subEl.textContent = '다른 작전 예약됨';
+    } else if (noLeft) {
+      ob.subEl.textContent = `사용 완료 (${used}/${maxOrd})`;
+    } else if (!heatReady) {
+      ob.subEl.textContent = ob.baseDesc || `열기 ${Math.floor(homeHeatPct)}%`;
+    } else if (cd > 0) {
+      ob.subEl.textContent = b.paused ? '일시정지 예약 가능' : `쿨 ${Math.ceil(cd)}s`;
+    } else {
+      ob.subEl.textContent = ob.baseDesc;
+    }
+  }
+
+  // 일시정지 & 배속 & 자동 작전 버튼
   battleDom.pauseBtn.textContent = b.paused ? '▶ 재개' : '⏸ 일시정지';
   battleDom.pauseBtn.classList.toggle('paused', Boolean(b.paused));
 
   for (const sb of battleDom.speedBtns) {
     sb.el.classList.toggle('active', b.speed === sb.spd);
+  }
+
+  if (battleDom.autoOrderBtn) {
+    const autoOrderOn = Boolean(b.autoOrder ?? view?.club?.featureUp?.autoOrder);
+    battleDom.autoOrderBtn.classList.toggle('active', autoOrderOn);
+    battleDom.autoOrderBtn.setAttribute('aria-pressed', String(autoOrderOn));
+    battleDom.autoOrderBtn.textContent = autoOrderOn ? '🤖 자동 ON' : '🤖 자동';
   }
 }
 
@@ -1776,8 +1905,7 @@ function battleLoop(ts) {
       if (res && res.state) state = res.state;
       view = exportStateView(state);
       if (res && Array.isArray(res.events) && res.events.length > 0) {
-        if (renderer) renderer.consumeEvents(res.events, view.battle);
-        audio.playBattleEvents(res.events);
+        processBattleEvents(res.events, view.battle);
       }
     }
 
@@ -2264,6 +2392,11 @@ function bindEvents() {
     audio.play('click');
     const cur = Boolean(view.club.featureUp?.weeklyWages);
     dispatch({ type: 'setFeatureUp', key: 'weeklyWages', value: !cur });
+  });
+  $('btn-toggle-auto-order').addEventListener('click', () => {
+    audio.play('click');
+    const cur = Boolean(view.club.featureUp?.autoOrder);
+    dispatch({ type: 'setFeatureUp', key: 'autoOrder', value: !cur });
   });
   $('rng-volume').addEventListener('input', (e) => {
     const vol = Number(e.target.value) / 100;

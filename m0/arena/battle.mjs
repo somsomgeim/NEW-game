@@ -9,20 +9,23 @@ import {
   ARENA_MAP_BY_ID, MACRO_COND_BY_ID, MACRO_ACTION_BY_ID, MACRO_MAX_RULES, TACTIC_BEHAVIORS,
 } from './data.mjs';
 
-export const ARENA_W = 360;
-export const ARENA_H = 440;
+export const ARENA_W = 540;
+export const ARENA_H = 780;
 export const FIXED_DT = 1 / 30;
 
 const OPENING_TIME = 2.5;
-const REGULAR_TIME = 45;
+const REGULAR_TIME = 50;
 const SUDDEN_DEATH_TIME = 15;
 const SUMMON_CAP = 3;
 // 경기 길이 조절 손잡이: 45초 안에서 관중 열기 100%가 한 번 차는 템포(Y-463)
 const HP_SCALE = 2.4;
 const BURST_TIME = 0.5;
 const AOE_WINDUP = 0.5;
-const COLS_X = [40, 110, 180, 250, 320];
-const HOME_ROWS_Y = [272, 322, 372];
+const COLS_X = [66, 168, 270, 372, 474];
+// 540×780 전장(Y-465 ARENA-F6): 양 팀 전열 간격 560-220 = 340px
+const HOME_ROWS_Y = [560, 635, 710];
+// 전장 확대에 맞춘 이동속도 배율(Y-465)
+const MOVE_SCALE = 1.35;
 
 const SIDE_COLOR = { home: '#4f8fe0', away: '#e05f4f' };
 
@@ -39,10 +42,10 @@ const HEAT_SUMMON_KILL_VICTIM = 2;
 const AWAY_TELEGRAPH_TIME = 1.0;
 
 // 대표 전술·매크로 AI 수치(Y-464)
-const TAUNT_RANGE = 85;
-const TAUNT_RANGE_DIVER = 55;
+const TAUNT_RANGE = 115;
+const TAUNT_RANGE_DIVER = 75;
 const TAUNT_BONUS = 150;
-const CLUSTER_RADIUS = 75;
+const CLUSTER_RADIUS = 105;
 const CLUSTER_RELEVANT_RANGE = 260;
 const DIVE_ADJ_BONUS = 25;
 const DIVE_BACKLINE_BONUS = 260;
@@ -94,7 +97,7 @@ export function createBattle(opts) {
     time: 0,
     maxTime: REGULAR_TIME,
     suddenDeath: false,
-    suddenDeathAllowed: opts.mode === 'cup' || opts.mode === 'draft',
+    suddenDeathAllowed: opts.mode === 'cup' || opts.mode === 'draft' || opts.mode === 'boss',
     paused: false,
     speed: 1,
     acc: 0,
@@ -275,7 +278,7 @@ function makeCombatant(b, entry, side) {
     spRegen: st.spRegen * regenMult,
     pwr,
     def,
-    moveSpd: (38 + spd * 1.1) * (relics.includes('swiftBoots') ? 1.2 : 1) * (1 + (mods.move || 0)),
+    moveSpd: (38 + spd * 1.1) * MOVE_SCALE * (relics.includes('swiftBoots') ? 1.2 : 1) * (1 + (mods.move || 0)),
     atkInterval: 1.25 * 100 / (100 + spd) / (1 + (race.atkSpd || 0)),
     atkRange: cls.range,
     atkTimer: 0.4,
@@ -490,6 +493,13 @@ export function normalizeBattle(b, clubAutoOrder) {
         u.tactics.rules = [];
       }
       u.macro = typeof u.macro === 'string' && Object.prototype.hasOwnProperty.call(MACRO_ACTION_BY_ID, u.macro) ? u.macro : null;
+      // 구 전장(360×440) 저장 복원 시 새 장애물(540×780) 안에 끼지 않도록 밖으로 밀어냄
+      if (u.alive && typeof u.x === 'number' && typeof u.y === 'number') {
+        const r = typeof u.radius === 'number' && Number.isFinite(u.radius) ? u.radius : 10;
+        u.x = clamp(u.x, r, ARENA_W - r);
+        u.y = clamp(u.y, r, ARENA_H - r);
+        pushOutOfObstacles(u, b.obstacles);
+      }
     }
   }
   return b;
@@ -1171,7 +1181,7 @@ function chooseTarget(b, u, enemies) {
   const diver = f.dive || u.classId === 'assassin';
   // 후방 보호: 아군 원거리/지원에 붙은 적 우선(경호 전술은 반경 확대)
   if (t.protectBackline && isMeleeRole) {
-    const guardR = t.behavior === 'bodyguard' ? 95 : 70;
+    const guardR = t.behavior === 'bodyguard' ? 140 : 105;
     let best = null;
     let bestD = 1e9;
     for (const a of allies) {
@@ -1203,7 +1213,7 @@ function chooseTarget(b, u, enemies) {
   let adjacentEnemy = false;
   if (isMeleeRole && !diver) {
     for (const e of enemies) {
-      if (dist(u, e) <= u.atkRange + u.radius + e.radius + 36) {
+      if (dist(u, e) <= u.atkRange + u.radius + e.radius + 48) {
         adjacentEnemy = true;
         break;
       }
@@ -1228,7 +1238,7 @@ function chooseTarget(b, u, enemies) {
     }
     if (focusUid && focusN >= (t.teamwork >= 4 ? 1 : 2)) {
       const fu = byUid(b, focusUid);
-      if (fu && dist(u, fu) < 220) {
+      if (fu && dist(u, fu) < 320) {
         return fu;
       }
     }
@@ -1268,8 +1278,8 @@ function chooseTarget(b, u, enemies) {
     if (t.behavior === 'vanguardDive' && (e.role === 'tank' || e.role === 'melee') && !e.isSummon) {
       score += 40;
     }
-    // 근접 교전 보너스: 사거리+36px 안의 적을 우선한다
-    if (isMeleeRole && d <= u.atkRange + u.radius + e.radius + 36) {
+    // 근접 교전 보너스: 사거리+48px 안의 적을 우선한다
+    if (isMeleeRole && d <= u.atkRange + u.radius + e.radius + 48) {
       score += f.dive ? DIVE_ADJ_BONUS : u.classId === 'assassin' ? 40 : 120;
     }
     // 도발 탱커 어그로
@@ -1318,8 +1328,8 @@ function think(b, u, dt, events) {
     // 오프닝 조기 해제: 적 중 한 명이라도 각자 교전 반경 안에 들어오면 즉시 정상 교전(Y-462)
     const hitEngage = enemies.some((e) => {
       const engage = isMeleeRole
-        ? u.atkRange + u.radius + e.radius + 28
-        : u.atkRange * 0.85 + u.radius + e.radius;
+        ? u.atkRange + u.radius + e.radius + 40
+        : u.atkRange * 0.9 + u.radius + e.radius;
       return dist(u, e) <= engage;
     });
     if (hitEngage) {
@@ -1380,7 +1390,7 @@ function think(b, u, dt, events) {
       mx = 0;
       my = 0;
     } else if (u.opening === 'flankLeft' || u.opening === 'flankRight') {
-      const tx = u.opening === 'flankLeft' ? 24 : ARENA_W - 24;
+      const tx = u.opening === 'flankLeft' ? 36 : ARENA_W - 36;
       const dx = tx - u.x;
       mx = Math.abs(dx) > 6 ? Math.sign(dx) : 0;
       my = fwd * 0.7;
@@ -1448,15 +1458,18 @@ function think(b, u, dt, events) {
         moveTo(slot.x, slot.y, 1.5);
         // 후열 침투: 전열이 가로막으면 외곽 측면으로 우회
         if (f.dive && isBackline(target) && (mx !== 0 || my !== 0) && frontBlocker(u, target, enemies)) {
-          const sideX = u.x < ARENA_W / 2 ? -1 : 1;
+          // 넓은 전장(Y-465): 외곽 x=36 / ARENA_W-36 차선까지 빠져서 돌아 들어간다
+          const laneX = u.x < ARENA_W / 2 ? 36 : ARENA_W - 36;
+          const toLane = laneX - u.x;
+          const sideX = Math.abs(toLane) > 14 ? Math.sign(toLane) : 0;
           let fx = mx * 0.55 + sideX * 0.85;
-          let fy = my * 0.55;
+          let fy = my * (sideX === 0 ? 1 : 0.55);
           const fl = Math.sqrt(fx * fx + fy * fy) || 1;
           fx /= fl;
           fy /= fl;
           mx = fx;
           my = fy;
-          goal = { x: u.x + fx * 60, y: u.y + fy * 60 };
+          goal = { x: sideX === 0 ? laneX : u.x + fx * 60, y: u.y + fy * 60 };
           speedMul = 1.1;
         }
       } else {
@@ -1789,10 +1802,10 @@ function basicAttack(b, u, target, events) {
       kind: u.attackKind,
       dmg: u.pwr,
       isSkill: false,
-      speed: u.attackKind === 'straight' ? 280 : 190,
+      speed: u.attackKind === 'straight' ? 340 : 230,
       color: u.color,
       radius: 3,
-      range: u.atkRange * 1.5,
+      range: u.atkRange * 1.7,
     }, events);
   }
   if (u.relics.includes('thunderTriad') && u.basicCount % 3 === 0 && target.alive) {
@@ -2280,7 +2293,7 @@ function spawnSummon(b, owner, sk, i, hpMult) {
     spRegen: 0,
     pwr: owner.pwr * sk.pwrPct * power,
     def: sk.def,
-    moveSpd: 38 + sk.spd * 1.1,
+    moveSpd: (38 + sk.spd * 1.1) * MOVE_SCALE,
     atkInterval: 1.0,
     atkRange: sk.range,
     atkTimer: 0.3,
@@ -3032,6 +3045,9 @@ export function battleView(b) {
   }
   return {
     mode: b.mode,
+    // 자유 매치 보드 카드 종류('standard'|'academy'|'league8'|'bounty') · 승급 보스전 'boss' · 그 외 null (Y-465)
+    matchKind: b.boss ? 'boss' : b.board ? b.board.kind : null,
+    boardId: b.board ? b.board.id : null,
     title: b.title,
     opponentName: b.opponentName,
     time: round1(b.time),

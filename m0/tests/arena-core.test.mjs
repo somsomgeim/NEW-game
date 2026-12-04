@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { apply, createGame, deserialize, exportStateView, FIXED_DT, serialize, step } from '../arena/index.mjs';
+import { apply, ARENA_W, ARENA_H, createGame, deserialize, exportStateView, FIXED_DT, serialize, step } from '../arena/index.mjs';
 import { createBattle, stepBattle, setSpeed, battleView } from '../arena/battle.mjs';
 import {
   ORDERS, ORDER_MAX_USES, ORDER_HEAT_MAX,
@@ -171,12 +171,12 @@ test('×1과 ×3의 고정 틱 분할은 같은 전투 이벤트와 직렬화 �
   assert.deepEqual(replay(3), replay(1));
 });
 
-test('5v5 데뷔전은 45초 이내 완주하고 타격·스킬·종료 이벤트와 MVP를 남긴다', () => {
+test('5v5 데뷔전은 50초 이내 완주하고 타격·스킬·종료 이벤트와 MVP를 남긴다', () => {
   const simulation = game();
   const { battle, events } = league(simulation);
   assert.equal(battle.mode, 'league');
-  assert.equal(battle.maxTime, 45);
-  assert.ok(battle.time > 0 && battle.time <= 45 + FIXED_DT);
+  assert.equal(battle.maxTime, 50);
+  assert.ok(battle.time > 0 && battle.time <= 50 + FIXED_DT);
   assert.ok(battle.mvpUnitId);
   assert.ok(battle.highlightText.trim());
   for (const type of ['hit', 'skillWindup', 'skillBurst']) {
@@ -1089,12 +1089,12 @@ test('Y-464 데이터: 대표 전술 15종·14직업 3~4개 추천·매크로 7�
     for (const id of ids) assert.ok(TACTIC_PRESET_BY_ID[id], `${cls.id} → ${id}`);
   }
   assert.deepEqual(ARENA_MAPS.map((m) => m.id), ['open', 'pillars', 'bridge', 'split']);
-  // 장애물은 시작 진형(홈 y≥260, 원정 y≤180)을 가리지 않는 중앙 구간에만
+  // 장애물은 시작 진형(홈 y≥560, 원정 y≤220)을 가리지 않는 중앙 대치 구간(y 310~470)에만 (Y-465)
   for (const m of ARENA_MAPS) {
     for (const o of m.obstacles) {
       const top = o.shape === 'circle' ? o.y - o.r : o.y;
       const bottom = o.shape === 'circle' ? o.y + o.r : o.y + o.h;
-      assert.ok(top >= 175 && bottom <= 265, `${m.id} 장애물 y ${top}~${bottom}`);
+      assert.ok(top >= 310 && bottom <= 470, `${m.id} 장애물 y ${top}~${bottom}`);
     }
   }
 });
@@ -1378,8 +1378,8 @@ test('Y-464 지형: 쌍둥이 석주는 직진 투사체를 막아 wallHit를 �
       home: [{ spec: classSpec('궁수', 'archer', presetTactics('kite_sniper')), row: 1, col: 1, opening: 'default' }],
       away: [{ spec: classSpec('표적', 'guardian', presetTactics('counter_fortress')), row: 1, col: 1, opening: 'default' }],
     });
-    const archer = place(b, '궁수', mapId === 'bridge' ? 40 : 112, 300);
-    const target = place(b, '표적', mapId === 'bridge' ? 40 : 112, 140);
+    const archer = place(b, '궁수', mapId === 'bridge' ? 60 : 165, 470);
+    const target = place(b, '표적', mapId === 'bridge' ? 60 : 165, 310);
     archer.root = 5;
     archer.skills = [];
     target.stun = 5;
@@ -1392,7 +1392,7 @@ test('Y-464 지형: 쌍둥이 석주는 직진 투사체를 막아 wallHit를 �
   const walls = pillars.events.filter((e) => e.type === 'wallHit');
   assert.ok(walls.length >= 1, 'wallHit 없음');
   assert.equal(pillars.target.dmgTaken, 0, '기둥 뒤 표적이 맞음');
-  for (const w of walls) assert.ok(Math.hypot(w.x - 112, w.y - 220) <= 22.5);
+  for (const w of walls) assert.ok(Math.hypot(w.x - 165, w.y - 390) <= 34.5);
   const view = battleView(pillars.b);
   assert.equal(view.mapId, 'pillars');
   assert.equal(view.mapName, ARENA_MAP_BY_ID.pillars.name);
@@ -1548,12 +1548,12 @@ test('Astra 회귀 6: 구 세이브 상대 전력 갱신·손상 전술 거부·
     side: 'home',
     srcUid: bt.units[0].uid,
     kind: 'straight',
-    x: 107,
-    y: 198.2,
+    x: 160,
+    y: 356.2,
     vx: 300,
     vy: 0,
-    tx: 200,
-    ty: 198.2,
+    tx: 260,
+    ty: 356.2,
     targetUid: null,
     dmg: 20,
     isSkill: false,
@@ -1574,4 +1574,366 @@ test('Astra 회귀 6: 구 세이브 상대 전력 갱신·손상 전술 거부·
   const iron = TACTIC_PRESET_BY_ID.iron_taunt;
   assert.equal(iron.rules[0].cond, 'selfLow40');
   assert.equal(iron.rules[1].cond, 'always');
+});
+
+// ─────────────────────────────────────────────────────────────
+// Y-465 ARENA-F6 전장 3배 확대 · ARENA-F7 A안 자유 매치 보드 & 승급 보스전
+// ─────────────────────────────────────────────────────────────
+function boardGame(seedValue = 7) {
+  const g = game({ seed: seedValue });
+  g.command('dismissIntro');
+  return g;
+}
+
+function forceBattleResult(gameInstance, winnerSide) {
+  const loser = winnerSide === 'home' ? 'away' : 'home';
+  for (const u of gameInstance.state.battle.units) {
+    if (u.side === loser) {
+      u.hp = 0;
+      u.alive = false;
+    }
+  }
+}
+
+test('Y-465 F6: 540×780 전장 · 진영 간격 340px · 초반 0.5초 사격 없음 · 측면 우회 공간', () => {
+  assert.equal(ARENA_W, 540);
+  assert.equal(ARENA_H, 780);
+  const home = mixedLineup('H');
+  home[1].opening = 'flankLeft';
+  const b = createBattle({ mode: 'mock', title: '전장', opponentName: 'AI', seed: 3, mapId: 'open', home, away: mixedLineup('A') });
+  assert.equal(b.maxTime, 50);
+  const homeFront = b.units.filter((u) => u.side === 'home' && u.homeY === 560);
+  const awayFront = b.units.filter((u) => u.side === 'away' && u.homeY === 220);
+  assert.equal(homeFront.length, 3);
+  assert.equal(awayFront.length, 3);
+  assert.equal(560 - 220, 340);
+  for (const u of b.units) {
+    assert.ok(u.homeX >= 66 && u.homeX <= 474, `열 좌표 ${u.homeX}`);
+  }
+  const flanker = b.units.find((u) => u.name === 'H1');
+  const startX = flanker.x;
+  const early = runDirect(b, 1, 0.5);
+  assert.equal(early.filter((e) => e.type === 'hit').length, 0, '0.5초 안에 피격 발생');
+  assert.equal(b.projectiles.length, 0, '0.5초 안에 투사체 발사');
+  assert.equal(flanker.openingBroken, false, '0.5초에 측면 우회 오프닝이 이미 해제됨');
+  runDirect(b, 1, 0.5);
+  assert.ok(flanker.x <= startX - 40, `측면 우회 이동 부족 x ${startX} → ${flanker.x}`);
+  const rest = runDirect(b, 1, 60);
+  assert.ok(b.done, '50초(+연장) 안에 교전 미완주');
+  assert.ok(rest.some((e) => e.type === 'hit'), '교전 피격 없음');
+});
+
+test('Y-465 F7: 매치 보드 3장 실행 시 지형·규모·상대·보상이 카드와 1:1 일치하고 경기 완료가 1턴을 진행한다', () => {
+  const base = boardGame();
+  const v0 = base.view;
+  assert.equal(v0.club.matchCount, 0);
+  assert.equal(v0.club.promoProgress, 0);
+  assert.equal(v0.club.promoTarget, 4);
+  assert.equal(v0.schedule.boardRefreshCost, 100);
+  const board = v0.schedule.matchBoard;
+  assert.deepEqual(board.map((c) => c.id), ['m0', 'm1', 'm2']);
+  assert.deepEqual(board.map((c) => c.kind), ['standard', 'academy', 'bounty']);
+  assert.deepEqual(board.map((c) => c.size), [5, 3, 5]);
+  assert.equal(board[0].mapId, 'open');
+  assert.notEqual(board[2].mapId, 'open');
+  assert.equal(new Set(board.map((c) => c.mapId)).size, 3, '지형 중복');
+  assert.equal(new Set(board.map((c) => c.styleId)).size, 3, '상대 스타일 중복');
+  assert.equal(board[0].rewardGold, 750);
+  assert.equal(board[0].promoPoints, 1);
+  assert.equal(board[0].rewardRenown, 8);
+  assert.equal(board[1].noFormCost, true);
+  assert.equal(board[1].tomesReward, 2);
+  assert.equal(board[2].rewardGold, 1125);
+  assert.equal(board[2].promoPoints, 2);
+  for (const card of board) {
+    for (const k of ['id', 'kind', 'label', 'size', 'mapId', 'mapName', 'mapHint', 'mapFavoredTag', 'opponentName', 'style', 'power', 'avgLevel', 'roleCounts', 'threatSummary', 'previewUnits', 'rewardGold', 'rewardRenown', 'promoPoints', 'tomesReward', 'noFormCost', 'diffTag']) {
+      assert.ok(card[k] !== undefined, `${card.id}.${k} 누락`);
+    }
+    assert.equal(card.previewUnits.length, card.size);
+    assert.equal('src' in card, false, '내부 필드 노출');
+  }
+  assert.deepEqual(Object.keys(v0.schedule.homePowerBySize).sort(), ['3', '5', '8']);
+  const bc = v0.schedule.bossChallenge;
+  assert.equal(bc.unlocked, false);
+  assert.equal(bc.division, 4);
+  assert.equal(bc.name, '지하 투기장 군주 그로크');
+  assert.equal(bc.mapId, 'bridge');
+  assert.equal(bc.progress, 0);
+  assert.equal(bc.target, 4);
+  assert.equal(bc.previewUnits.length, 5);
+
+  for (const card of board) {
+    const g = game();
+    g.command('dismissIntro');
+    const beforeGold = g.view.club.gold;
+    const beforeWeek = g.view.club.week;
+    g.command('startBoardMatch', { boardId: card.id, autoFill: true });
+    const bv = g.view.battle;
+    assert.equal(bv.mapId, card.mapId);
+    assert.equal(bv.matchKind, card.kind);
+    assert.equal(bv.boardId, card.id);
+    assert.equal(bv.title, card.label);
+    assert.equal(bv.opponentName, card.opponentName);
+    const away = bv.units.filter((u) => u.side === 'away');
+    const homeUnits = bv.units.filter((u) => u.side === 'home');
+    assert.equal(away.length, card.size);
+    assert.equal(homeUnits.length, card.size);
+    assert.deepEqual(away.map((u) => u.name).sort(), card.previewUnits.map((u) => u.name).sort());
+    const awayLv = g.state.battle.units.filter((u) => u.side === 'away').map((u) => u.level).sort();
+    assert.deepEqual(awayLv, card.previewUnits.map((u) => u.level).sort());
+    assert.deepEqual(away.map((u) => u.classId).sort(), card.previewUnits.map((u) => u.classId).sort());
+    const { battle } = completeBattle(g);
+    const result = battle.winner === 'home' ? 'win' : battle.winner === 'away' ? 'loss' : 'draw';
+    if (result === 'win') {
+      assert.equal(battle.rewards.gold, card.rewardGold);
+      assert.equal(battle.rewards.renown, card.rewardRenown);
+    }
+    assert.equal(battle.rewards.tomes, card.tomesReward);
+    const evs = g.command('finishMatch', { autoAdvance: true });
+    assert.ok(evs.some((e) => e.type === 'weekAdvanced'), '자동 1턴 진행 누락');
+    const v = g.view;
+    assert.equal(v.club.week, beforeWeek + 1);
+    assert.equal(v.club.matchCount, 1);
+    assert.equal(v.club.freeBoard, true);
+    assert.equal(v.club.promoProgress, result === 'win' ? card.promoPoints : 0);
+    assert.ok(v.club.gold >= beforeGold, '보상·스폰서 정산 후 골드 감소');
+    // 자유 보드에서는 정규 리그 대리 경기를 돌리지 않는다
+    const me = v.standings.divisionClubs.find((x) => x.isPlayer);
+    assert.equal(me.w + me.d + me.l, 0);
+    // 홀수 경기 수 → m1은 8v8 대항전(상금 ×1.4 · 명성 15 · 게이지 2)
+    assert.equal(v.schedule.matchBoard[1].kind, 'league8');
+    assert.equal(v.schedule.matchBoard[1].size, 8);
+    assert.equal(v.schedule.matchBoard[1].rewardGold, Math.round(750 * 1.4));
+    assert.equal(v.schedule.matchBoard[1].promoPoints, 2);
+    assert.equal(v.battle, null);
+  }
+
+  // autoAdvance 생략도 자동 진행, false는 멈춤
+  const g2 = boardGame();
+  g2.command('startBoardMatch', { boardId: 'm0', autoFill: true });
+  completeBattle(g2);
+  g2.command('finishMatch');
+  assert.equal(g2.view.club.week, 2);
+  const g3 = boardGame();
+  g3.command('startBoardMatch', { boardId: 'm0', autoFill: true });
+  completeBattle(g3);
+  g3.command('finishMatch', { autoAdvance: false });
+  assert.equal(g3.view.club.week, 1);
+  assert.equal(g3.view.club.matchCount, 1);
+
+  // 새로고침: 100G 차감 · 보드 변경 · 골드 부족 거절 · 없는 카드 거절
+  const g4 = boardGame();
+  const gold = g4.view.club.gold;
+  const prev = JSON.stringify(g4.view.schedule.matchBoard);
+  const evs = g4.command('refreshMatchBoard');
+  assert.ok(evs.some((e) => e.type === 'matchBoardRefreshed'));
+  assert.equal(g4.view.club.gold, gold - 100);
+  assert.notEqual(JSON.stringify(g4.view.schedule.matchBoard), prev, '새로고침 후 보드 동일');
+  g4.reject({ type: 'startBoardMatch', boardId: 'm9' });
+  g4.state.club.gold = 99;
+  g4.reject({ type: 'refreshMatchBoard' });
+  g4.reject({ type: 'startBossMatch' });
+  g4.reject({ type: 'startMatch', mode: 'boss' });
+
+  // 모의전 지형 지정
+  const g5 = boardGame();
+  g5.command('startMatch', { mode: 'mirror', mapId: 'split' });
+  assert.equal(g5.view.battle.mapId, 'split');
+  g5.command('finishMatch');
+  assert.equal(g5.view.club.week, 1, '모의전은 생략 시 턴 진행 없음');
+  g5.reject({ type: 'startMatch', mode: 'mirror', mapId: 'volcano' });
+});
+
+test('Y-465 F7: 승급 게이지 4점 → 보스전 개방 · 패배 시 패널티 없이 재도전 · 승리 시 4→3부 승격과 보상', () => {
+  const g = boardGame();
+  // 게이지는 보드 승리로만 오르고 목표치에서 멈춘다
+  g.command('startBoardMatch', { boardId: 'm2', autoFill: true });
+  forceBattleResult(g, 'home');
+  g.command('finishMatch', { autoAdvance: true });
+  assert.equal(g.view.club.promoProgress, 2);
+  assert.equal(g.view.schedule.bossChallenge.unlocked, false);
+  g.reject({ type: 'startBossMatch' });
+  g.command('startBoardMatch', { boardId: 'm1', autoFill: true });
+  assert.equal(g.view.battle.matchKind, 'league8');
+  forceBattleResult(g, 'home');
+  const unlockEvents = g.command('finishMatch', { autoAdvance: true });
+  assert.ok(unlockEvents.some((e) => e.type === 'bossUnlocked'));
+  assert.equal(g.view.club.promoProgress, 4);
+  g.command('startBoardMatch', { boardId: 'm2', autoFill: true });
+  forceBattleResult(g, 'home');
+  g.command('finishMatch', { autoAdvance: true });
+  assert.equal(g.view.club.promoProgress, 4, '게이지가 목표치를 넘음');
+  assert.equal(g.view.schedule.bossChallenge.unlocked, true);
+
+  // 패배: 강등·게이지 초기화·게임오버 없음
+  const lossGold = g.view.club.gold;
+  g.command('startBossMatch', { autoFill: true });
+  const bv = g.view.battle;
+  const boss = g.view.schedule.bossChallenge;
+  assert.equal(bv.mode, 'boss');
+  assert.equal(bv.matchKind, 'boss');
+  assert.equal(bv.mapId, 'bridge');
+  assert.equal(bv.opponentName, '지하 투기장 군주 그로크');
+  assert.deepEqual(bv.units.filter((u) => u.side === 'away').map((u) => u.name).sort(), boss.previewUnits.map((u) => u.name).sort());
+  forceBattleResult(g, 'away');
+  g.command('finishMatch', { autoAdvance: false });
+  let v = g.view;
+  assert.equal(v.club.division, 4);
+  assert.equal(v.club.promoProgress, 4);
+  assert.equal(v.schedule.bossChallenge.unlocked, true);
+  assert.equal(v.club.gold, lossGold);
+
+  // 재도전 승리: 3부 승격 · 3000G · 명성 40 · 트로피 · 폼 회복 · 새 디비전 보드
+  const winGold = v.club.gold;
+  const winRenown = v.club.renown;
+  const trophies = v.club.trophies.length;
+  g.command('startBossMatch', { autoFill: true });
+  forceBattleResult(g, 'home');
+  const evs = g.command('finishMatch', { autoAdvance: false });
+  assert.ok(evs.some((e) => e.type === 'divisionPromoted' && e.from === 4 && e.to === 3));
+  v = g.view;
+  assert.equal(v.club.division, 3);
+  assert.equal(v.club.promoProgress, 0);
+  assert.equal(v.club.gold, winGold + 3000);
+  assert.equal(v.club.renown, winRenown + 40);
+  assert.equal(v.club.trophies.length, trophies + 1);
+  assert.ok(v.roster.every((u) => u.form === 100), '승격 후 폼 회복 누락');
+  assert.equal(v.schedule.matchBoard[0].rewardGold, 1000, '보드가 3부 상금으로 갱신되지 않음');
+  assert.equal(v.schedule.bossChallenge.division, 3);
+  assert.equal(v.schedule.bossChallenge.name, '변경 용병왕 발더');
+  assert.equal(v.schedule.bossChallenge.mapId, 'split');
+  assert.equal(v.schedule.bossChallenge.unlocked, false);
+  const rivals = v.standings.divisionClubs.filter((x) => !x.isPlayer).map((x) => x.name);
+  assert.ok(rivals.includes('흑사막 저격대'), '3부 라이벌 구단 미갱신');
+
+  // 1부 최종 결전 승리: 마왕성 탈환 트로피 · 게이지 리셋 · 1부 유지
+  g.state.club.division = 1;
+  g.state.club.promoProgress = 4;
+  g.command('startBossMatch', { autoFill: true });
+  assert.equal(g.view.battle.mapId, 'open');
+  forceBattleResult(g, 'home');
+  g.command('finishMatch', { autoAdvance: true });
+  v = g.view;
+  assert.equal(v.club.division, 1);
+  assert.equal(v.club.promoProgress, 0);
+  assert.ok(v.club.trophies.includes('마왕성 탈환 챔피언'));
+  assert.equal(v.club.storyMilestone.cleared, true);
+});
+
+test('Y-465 F7: 구 세이브는 매치 보드·승급 게이지·보스전을 자동 생성하고 손상 값은 거부한다', () => {
+  const g = boardGame(11);
+  const old = JSON.parse(serialize(g.state));
+  delete old.schedule.matchBoard;
+  delete old.schedule.boardNonce;
+  delete old.schedule.lastBoardUnitIds;
+  delete old.club.matchCount;
+  delete old.club.promoProgress;
+  delete old.club.freeBoard;
+  const restored = deserialize(JSON.stringify(old));
+  const v = exportStateView(restored);
+  assert.equal(v.schedule.matchBoard.length, 3);
+  assert.deepEqual(v.schedule.matchBoard, g.view.schedule.matchBoard);
+  assert.equal(v.club.matchCount, 0);
+  assert.equal(v.club.promoProgress, 0);
+  assert.equal(v.club.freeBoard, false);
+  assert.equal(v.schedule.bossChallenge.division, 4);
+  const r = apply(restored, { type: 'startBoardMatch', boardId: 'm1', autoFill: true });
+  assert.equal(r.ok, true);
+
+  const corrupt = (mutate) => {
+    const s = JSON.parse(serialize(g.state));
+    mutate(s);
+    assert.throws(() => deserialize(JSON.stringify(s)));
+  };
+  corrupt((s) => { s.schedule.matchBoard = 'board'; });
+  corrupt((s) => { s.schedule.matchBoard = s.schedule.matchBoard.slice(0, 2); });
+  corrupt((s) => { s.schedule.matchBoard[0].mapId = 'volcano'; });
+  corrupt((s) => { s.schedule.matchBoard[1].size = 4; });
+  corrupt((s) => { s.schedule.matchBoard[2].src = null; });
+  corrupt((s) => { s.club.promoProgress = -1; });
+  corrupt((s) => { s.club.promoProgress = '4'; });
+  corrupt((s) => { s.club.matchCount = 1.5; });
+  corrupt((s) => { s.club.freeBoard = 'yes'; });
+
+  // 결정성: 같은 시드·같은 명령이면 보드와 결과 SHA-256이 같다
+  const run = () => {
+    const x = boardGame(5);
+    x.command('refreshMatchBoard');
+    x.command('startBoardMatch', { boardId: 'm2', autoFill: true });
+    completeBattle(x);
+    x.command('finishMatch');
+    return sha(x);
+  };
+  assert.equal(run(), run());
+});
+
+test('Astra 회귀 7: 모의전 턴 미소비·보스 패배 무패널티(폼/부상 0)·battle.board 손상 거부·구 좌표 석주 탈출·promoPoints 표시', () => {
+  // 1) 모의전 finishMatch({ autoAdvance: true })는 턴·주차·골드·정규전을 소비하지 않는다
+  const g1 = game(7);
+  const beforeWeek = g1.view.club.week;
+  const beforeGold = g1.view.club.gold;
+  g1.command('startMatch', { mode: 'mirror', mapId: 'pillars', autoFill: true });
+  completeBattle(g1);
+  g1.command('finishMatch', { autoAdvance: true });
+  assert.equal(g1.view.club.week, beforeWeek);
+  assert.equal(g1.view.club.gold, beforeGold);
+  assert.equal(g1.view.schedule.leagueDone, false);
+
+  // 2) 보스전 패배 시 출전 선수 폼 차감 0 · 부상 0 · 턴 미소비
+  const g2 = boardGame(19);
+  g2.state.club.promoProgress = 4;
+  const formBefore = new Map(g2.view.roster.map((u) => [u.id, u.form]));
+  const weekBefore = g2.view.club.week;
+  g2.command('startBossMatch', { autoFill: true });
+  // 아군 전멸(쓰러진 상태)로 패배 시나리오
+  forceBattleResult(g2, 'away');
+  g2.command('finishMatch', { autoAdvance: true });
+  assert.equal(g2.view.club.week, weekBefore);
+  assert.equal(g2.view.club.promoProgress, 4);
+  for (const u of g2.view.roster) {
+    assert.equal(u.form, formBefore.get(u.id), `${u.name} 보스 패배 시 폼 차감 발생`);
+    assert.equal(u.injuryWeeks, 0, `${u.name} 보스 패배 시 부상 발생`);
+  }
+
+  // 3) 진행 중 보드(m0/m1/m2)·보스 정상 저장은 복원 성공, rewardGold 누락·boss 전체 누락은 예외 거부
+  for (const bid of ['m0', 'm1', 'm2']) {
+    const gb = boardGame(23);
+    gb.command('startBoardMatch', { boardId: bid, autoFill: true });
+    const okRestored = deserialize(serialize(gb.state));
+    assert.equal(okRestored.battle.board.id, bid);
+    const badBoard = JSON.parse(serialize(gb.state));
+    delete badBoard.battle.board.rewardGold;
+    assert.throws(() => deserialize(JSON.stringify(badBoard)));
+  }
+  const gBoss = boardGame(24);
+  gBoss.state.club.promoProgress = 4;
+  gBoss.command('startBossMatch', { autoFill: true });
+  const okBoss = deserialize(serialize(gBoss.state));
+  assert.equal(okBoss.battle.boss.division, 4);
+  const missingBoss = JSON.parse(serialize(gBoss.state));
+  delete missingBoss.battle.boss;
+  assert.throws(() => deserialize(JSON.stringify(missingBoss)));
+
+  // 4) 구 전장 좌표(180, 372) 석주(165, 390, r=34) 안쪽 복원 시 기둥 밖으로 밀어냄
+  const g4 = game(1);
+  g4.command('startMatch', { mode: 'mirror', mapId: 'pillars', autoFill: true });
+  const oldPos = JSON.parse(serialize(g4.state));
+  oldPos.battle.units[0].x = 180;
+  oldPos.battle.units[0].y = 372;
+  const r4 = deserialize(JSON.stringify(oldPos));
+  const u4 = r4.battle.units[0];
+  const distToPillar = Math.hypot(u4.x - 165, u4.y - 390);
+  assert.ok(distToPillar >= 34 + u4.radius - 0.1, `복원 후 기둥 내부 잔류(${distToPillar})`);
+
+  // 5) boardRewards에 승리 시 promoPoints 포함
+  const g5 = boardGame(29);
+  g5.command('startBoardMatch', { boardId: 'm2', autoFill: true });
+  // 적 전멸 시켜 step에서 정상 종료 및 rewards 생성
+  for (const u of g5.state.battle.units) {
+    if (u.side === 'away') { u.hp = 0; u.alive = false; }
+  }
+  g5.tick();
+  assert.equal(g5.view.battle.done, true);
+  assert.equal(g5.view.battle.winner, 'home');
+  assert.equal(g5.view.battle.rewards.promoPoints, 2);
 });

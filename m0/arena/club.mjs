@@ -13,6 +13,7 @@ import {
   TACTIC_PRESETS, TACTIC_PRESET_BY_ID, TACTIC_BEHAVIORS, CLASS_PRESET_IDS,
   MACRO_CONDS, MACRO_ACTIONS, MACRO_COND_BY_ID, MACRO_ACTION_BY_ID, MACRO_MAX_RULES,
   ARENA_MAPS, ARENA_MAP_BY_ID,
+  COMMON_STYLE_IDS, PROMO_TARGET, BOARD_REFRESH_COST, DIVISION_BOSSES, CHAMPION_TROPHY,
 } from './data.mjs';
 import {
   createBattle, stepBattle, runToEnd, setPaused, setSpeed, issueOrder as battleIssueOrder, battleView, normalizeBattle,
@@ -20,8 +21,12 @@ import {
 
 const STATE_VERSION = 1;
 const STAT_KEYS = ['hp', 'pwr', 'def', 'spd'];
-const MODE_SIZE = { league: 5, league8: 8, academy: 3, cup: 5, mirror: 5, draft: 5 };
-const LINEUP_KEY = { league: 'league5', league8: 'league8', academy: 'academy3', cup: 'league5', mirror: 'league5' };
+const MODE_SIZE = { league: 5, league8: 8, academy: 3, cup: 5, mirror: 5, draft: 5, boss: 5 };
+const LINEUP_KEY = { league: 'league5', league8: 'league8', academy: 'academy3', cup: 'league5', mirror: 'league5', boss: 'league5' };
+// 아카데미 상대 스타일 후보(보스 전용 스타일 추가 전 목록과 동일 — 기존 결정성 유지)
+const ACADEMY_STYLE_IDS = [...COMMON_STYLE_IDS, 'fourKings', 'heroParty'];
+const BOARD_IDS = ['m0', 'm1', 'm2'];
+const BOARD_SIZE_MODE = { 3: 'academy', 5: 'league', 8: 'league8' };
 const LINEUP_CAP = { league5: 5, league8: 8, academy3: 3 };
 const OPENINGS = ['default', 'advance', 'hold', 'flankLeft', 'flankRight', 'retreat'];
 const RECLASS_COST = 800;
@@ -310,6 +315,10 @@ export function createGame(opts = {}) {
       debutRollGiven: false,
       trophies: [],
       customTactics: [],
+      // A안 자유 매치 보드(Y-465): 누적 경기 수·승급 게이지·보드 사용 여부
+      matchCount: 0,
+      promoProgress: 0,
+      freeBoard: false,
     },
     schedule: {
       week: 1,
@@ -328,6 +337,9 @@ export function createGame(opts = {}) {
       specialEntered: null,
       draftCooldown: 0,
       seasonSummary: null,
+      matchBoard: [],
+      boardNonce: 0,
+      lastBoardUnitIds: [],
     },
     standings: { divisionClubs: [], league8Clubs: [] },
     roster: [],
@@ -802,6 +814,7 @@ function refreshWeek(state) {
   }
   const opp = currentLeagueOpponent(state);
   sc.nextOpponent = previewOf(state, opp, 5, 'league');
+  buildMatchBoard(state);
   state.club.rakazuelBrief = makeBrief(state);
 }
 
@@ -818,9 +831,17 @@ function makeBrief(state) {
     '원거리 사격': '화살이 빗발칩니다. 돌격 작전으로 거리를 좁히시지요.',
     '옛 사천왕': '마왕님의 옛 부하들입니다. 벨의 호령으로 기세를 보여 주십시오.',
     '용사 파티': '용사 파티 올스타입니다. 모든 것을 걸 때입니다, 마왕님.',
+    '측면 기동': '양 측면으로 파고드는 용병들입니다. 후열에 경호를 붙이시지요.',
+    '타락 마도': '타락한 마도 포격입니다. 뭉치지 말고 기둥을 방패로 쓰십시오.',
   };
   const parts = [];
-  if (opp) {
+  const boss = DIVISION_BOSSES[state.club.division];
+  if (state.club.promoProgress >= PROMO_TARGET && boss) {
+    parts.push(`${state.club.division}부 승급 보스전 「${boss.name}」이 열렸습니다! 전술과 배치를 가다듬어 도전하시지요.`);
+  } else if (sc.matchBoard && sc.matchBoard.length > 0) {
+    const left = Math.max(0, PROMO_TARGET - (state.club.promoProgress || 0));
+    parts.push(`오늘의 매치 보드 3건이 준비되었습니다! 지형과 상성을 보고 상대를 고르시지요(승급 보스전까지 ${left}점).`);
+  } else if (opp) {
     parts.push(`이번 주 상대는 「${opp.name}」(${opp.style}, 평균 Lv ${opp.avgLevel}). ${styleTips[opp.style] || ''}`);
   }
   if (sc.league8Due) {
@@ -831,6 +852,10 @@ function makeBrief(state) {
   }
   if (sc.specialDue) {
     parts.push('무료 특별 대회 신청을 받습니다.');
+  }
+  if (state.club.freeBoard) {
+    const prog = state.club.promoProgress || 0;
+    parts.push(prog >= PROMO_TARGET ? '승급 보스전이 열렸습니다! 준비되면 도전하시지요.' : `승급 게이지 ${prog}/${PROMO_TARGET}.`);
   }
   if (state.pendingGrowth.length) {
     parts.push(`성장 선택 ${state.pendingGrowth.length}건이 대기 중입니다.`);
@@ -865,6 +890,16 @@ function startMatch(state, cmd) {
   if (!MODE_SIZE[mode]) {
     return fail('알 수 없는 경기 모드', state);
   }
+  if (mode === 'boss') {
+    return fail('승급 보스전은 startBossMatch로 시작한다', state);
+  }
+  let mapId = mapIdForMatch(state, mode);
+  if (mode === 'mirror' && cmd.mapId !== undefined) {
+    if (typeof cmd.mapId !== 'string' || !Object.prototype.hasOwnProperty.call(ARENA_MAP_BY_ID, cmd.mapId)) {
+      return fail('알 수 없는 투기장 지형', state);
+    }
+    mapId = cmd.mapId;
+  }
   const sc = state.schedule;
   let away;
   let title;
@@ -896,7 +931,7 @@ function startMatch(state, cmd) {
     if (sc.academyDone) {
       return fail('이번 주 아카데미는 이미 치렀다', state);
     }
-    const fake = { clubId: `academy${state.club.week}`, name: '라이벌 아카데미', style: pick({ rng: hashSeed(state.seed, 'acs', state.club.week) || 1 }, Object.keys(STYLES)), race: 'human', levelOffset: -2 };
+    const fake = { clubId: `academy${state.club.week}`, name: '라이벌 아카데미', style: pick({ rng: hashSeed(state.seed, 'acs', state.club.week) || 1 }, ACADEMY_STYLE_IDS), race: 'human', levelOffset: -2 };
     away = aiLineup(genAITeam(state, fake, size, 'academy'));
     title = `3v3 아카데미 W${state.club.week}`;
     oppName = fake.name;
@@ -915,23 +950,336 @@ function startMatch(state, cmd) {
     title = '모의전(거울)';
     oppName = '거울 구단';
   }
-  const home = buildHomeLineup(state, mode, cmd.autoFill);
+  return launchBattle(state, { mode, title, oppName, oppClubId, away, mapId, autoFill: cmd.autoFill });
+}
+
+// 공통 경기 생성(정규·보드·보스 공용)
+function launchBattle(state, o) {
+  const home = buildHomeLineup(state, o.mode, o.autoFill);
   state.matchCounter += 1;
   const b = createBattle({
-    mode,
-    title,
-    opponentName: oppName,
+    mode: o.mode,
+    title: o.title,
+    opponentName: o.oppName,
     home,
-    away,
-    seed: hashSeed(state.seed, state.club.season, state.club.week, mode, state.matchCounter),
+    away: o.away,
+    seed: hashSeed(state.seed, state.club.season, state.club.week, o.mode, state.matchCounter),
     seasonMods: battleSeasonMods(state),
     autoOrder: !!state.club.featureUp.autoOrder,
-    mapId: mapIdForMatch(state, mode),
+    mapId: o.mapId,
   });
-  b.oppClubId = oppClubId;
+  b.oppClubId = o.oppClubId || null;
   b.homeUnitIds = home.map((h) => h.unitId).filter(Boolean);
+  if (o.board) {
+    b.board = o.board;
+  }
+  if (o.boss) {
+    b.boss = o.boss;
+  }
   state.battle = b;
-  return okRes(state, [{ type: 'matchStart', mode, title, opponentName: oppName }]);
+  const ev = { type: 'matchStart', mode: o.mode, title: o.title, opponentName: o.oppName, mapId: b.mapId };
+  if (o.board) {
+    ev.boardId = o.board.id;
+  }
+  if (o.boss) {
+    ev.boss = true;
+  }
+  return okRes(state, [ev]);
+}
+
+// ─────────────────────────────────────────────────────────────
+// A안 자유 매치 보드(3택1) + 승급 보스전 (Y-465 ARENA-F7)
+// ─────────────────────────────────────────────────────────────
+function prizeMultOf(state) {
+  const m = state.club.seasonModifier;
+  const def = m ? SEASON_MODIFIERS.find((x) => x.id === m.id) : null;
+  return 1 + ((def && def.club && def.club.prize) || 0);
+}
+
+function homePowerBySize(state) {
+  const out = {};
+  for (const size of [3, 5, 8]) {
+    out[size] = buildHomeLineup(state, BOARD_SIZE_MODE[size], true).reduce((a, sl) => a + specPower(sl.spec), 0);
+  }
+  return out;
+}
+
+function diffTagOf(power, homePower) {
+  if (!homePower) {
+    return '위험';
+  }
+  const r = power / homePower;
+  if (r < 0.85) {
+    return '여유';
+  }
+  if (r < 1.1) {
+    return '호각';
+  }
+  if (r < 1.3) {
+    return '강적';
+  }
+  return '위험';
+}
+
+// 상대 미리보기(previewOf와 같은 계산, 레벨 보정 포함)
+function teamPreview(state, club, size, tag, levelBonus) {
+  const specs = genAITeam(state, club, size, tag, levelBonus);
+  const slots = aiLineup(specs);
+  const classIds = specs.map((x) => x.classId);
+  return {
+    power: specs.reduce((a, x) => a + specPower(x), 0),
+    avgLevel: Math.round((specs.reduce((a, x) => a + x.level, 0) / specs.length) * 10) / 10,
+    previewUnits: slots.map((x) => ({ name: x.spec.name, classId: x.spec.classId, finalClassId: x.spec.finalClassId, level: x.spec.level, row: x.row, col: x.col })),
+    roleCounts: roleCountsOf(classIds),
+    threatSummary: threatSummaryOf(classIds),
+  };
+}
+
+function boardCard(state, id, kind, club, mapId, nonce, homePowers) {
+  const div = state.club.division;
+  const win = WIN_PRIZE[div];
+  const pm = prizeMultOf(state);
+  const defs = {
+    standard: { label: '표준 5v5 투기장전', size: 5, gold: Math.round(win * pm), renown: 8, promo: 1, tomes: 0, lvBonus: 0 },
+    academy: { label: '3v3 아카데미 육성전', size: 3, gold: 0, renown: 3, promo: 1, tomes: 2 + (facLevel(state, 'academy') >= 3 ? 1 : 0), lvBonus: 0 },
+    league8: { label: '8v8 대규모 대항전', size: 8, gold: Math.round(win * 1.4 * pm), renown: 15, promo: 2, tomes: 0, lvBonus: 0 },
+    bounty: { label: '현상금 강적 매치', size: 5, gold: Math.round(win * 1.5 * pm), renown: 15, promo: 2, tomes: 0, lvBonus: 1 },
+  };
+  const d = defs[kind];
+  const ref = {
+    clubId: `bd${nonce}${id}_${club.clubId}`,
+    name: kind === 'academy' ? `${club.name} 아카데미` : kind === 'league8' ? `${club.name} 8인대` : kind === 'bounty' ? `현상수배 ${club.name}` : club.name,
+    style: club.style,
+    race: club.race,
+    levelOffset: kind === 'academy' ? -2 : (club.levelOffset || 0),
+  };
+  const tag = `board:${id}:${nonce}`;
+  const pv = teamPreview(state, ref, d.size, tag, d.lvBonus);
+  const m = mapInfo(mapId);
+  return {
+    id,
+    kind,
+    label: d.label,
+    mode: BOARD_SIZE_MODE[d.size],
+    size: d.size,
+    mapId: m.id,
+    mapName: m.name,
+    mapHint: m.hint,
+    mapFavoredTag: m.favoredTag,
+    opponentName: ref.name,
+    style: STYLES[ref.style] ? STYLES[ref.style].name : ref.style,
+    styleId: ref.style,
+    power: pv.power,
+    avgLevel: pv.avgLevel,
+    roleCounts: pv.roleCounts,
+    threatSummary: pv.threatSummary,
+    previewUnits: pv.previewUnits,
+    rewardGold: d.gold,
+    rewardRenown: d.renown,
+    promoPoints: d.promo,
+    tomesReward: d.tomes,
+    noFormCost: kind === 'academy',
+    diffTag: diffTagOf(pv.power, homePowers[d.size]),
+    src: { club: ref, tag, levelBonus: d.lvBonus },
+  };
+}
+
+// 매 턴 3장: m0 표준 5v5 · m1 3v3 아카데미(짝수 경기 수)/8v8 대항전(홀수) · m2 현상금 강적(비-개활지)
+function buildMatchBoard(state) {
+  const c = state.club;
+  const sc = state.schedule;
+  const count = c.matchCount || 0;
+  const nonce = sc.boardNonce || 0;
+  const holder = { rng: hashSeed(state.seed, 'board', c.season, c.week, count, nonce, c.division) || 1 };
+  const bountyMap = pick(holder, ['pillars', 'bridge', 'split']);
+  const rest = shuffle(holder, MAP_ROTATION.filter((m) => m !== bountyMap));
+  let m0Map = rest[0];
+  let m1Map = rest[1];
+  if (count === 0) {
+    // 첫 경기는 개활지 표준전으로 가볍게
+    m0Map = 'open';
+    m1Map = rest.find((m) => m !== 'open');
+  }
+  const rivals = shuffle(holder, state.standings.divisionClubs.filter((x) => !x.isPlayer));
+  const usedStyles = [];
+  const usedClubs = [];
+  const takeClub = () => {
+    let club = rivals.find((x) => !usedClubs.includes(x.clubId) && !usedStyles.includes(x.style));
+    if (!club) {
+      const base = rivals.find((x) => !usedClubs.includes(x.clubId)) || rivals[0] || { clubId: 'free', name: '떠돌이 투사단', race: 'human', levelOffset: 0 };
+      const style = COMMON_STYLE_IDS.find((st) => !usedStyles.includes(st)) || 'balanced';
+      club = { ...base, style };
+    }
+    usedClubs.push(club.clubId);
+    usedStyles.push(club.style);
+    return club;
+  };
+  const homePowers = homePowerBySize(state);
+  const m1Kind = count % 2 === 0 ? 'academy' : 'league8';
+  sc.matchBoard = [
+    boardCard(state, 'm0', 'standard', takeClub(), m0Map, nonce, homePowers),
+    boardCard(state, 'm1', m1Kind, takeClub(), m1Map, nonce, homePowers),
+    boardCard(state, 'm2', 'bounty', takeClub(), bountyMap, nonce, homePowers),
+  ];
+}
+
+function boardCardView(card, homePowers) {
+  const v = clone(card);
+  delete v.src;
+  v.diffTag = diffTagOf(card.power, homePowers[card.size]);
+  return v;
+}
+
+function bossClubOf(state) {
+  const boss = DIVISION_BOSSES[state.club.division];
+  return { clubId: `boss${boss.division}`, name: boss.name, style: boss.style, race: boss.race || 'human', levelOffset: 0 };
+}
+
+function bossChallengeView(state) {
+  const c = state.club;
+  const boss = DIVISION_BOSSES[c.division];
+  const pv = teamPreview(state, bossClubOf(state), boss.size, `boss${boss.division}`, boss.bonusLv);
+  const m = mapInfo(boss.mapId);
+  return {
+    unlocked: (c.promoProgress || 0) >= PROMO_TARGET,
+    division: boss.division,
+    name: boss.name,
+    style: STYLES[boss.style] ? STYLES[boss.style].name : boss.style,
+    styleId: boss.style,
+    mapId: m.id,
+    mapName: m.name,
+    mapHint: m.hint,
+    size: boss.size,
+    power: pv.power,
+    avgLevel: pv.avgLevel,
+    roleCounts: pv.roleCounts,
+    threatSummary: pv.threatSummary,
+    previewUnits: pv.previewUnits,
+    rewardGold: boss.rewardGold,
+    rewardRenown: boss.rewardRenown,
+    nextDivision: boss.nextDivision,
+    desc: boss.desc,
+    progress: c.promoProgress || 0,
+    target: PROMO_TARGET,
+  };
+}
+
+function startBoardMatch(state, cmd) {
+  if (state.battle && !state.battle.finished) {
+    return fail('진행 중인 경기가 있다', state);
+  }
+  const card = (state.schedule.matchBoard || []).find((x) => x.id === cmd.boardId);
+  if (!card) {
+    return fail('매치 보드에 없는 카드', state);
+  }
+  const away = aiLineup(genAITeam(state, card.src.club, card.size, card.src.tag, card.src.levelBonus));
+  state.club.freeBoard = true;
+  return launchBattle(state, {
+    mode: card.mode,
+    title: card.label,
+    oppName: card.opponentName,
+    away,
+    mapId: card.mapId,
+    autoFill: cmd.autoFill,
+    board: {
+      id: card.id,
+      kind: card.kind,
+      label: card.label,
+      rewardGold: card.rewardGold,
+      rewardRenown: card.rewardRenown,
+      promoPoints: card.promoPoints,
+      tomesReward: card.tomesReward,
+      noFormCost: card.noFormCost,
+    },
+  });
+}
+
+function startBossMatch(state, cmd) {
+  if (state.battle && !state.battle.finished) {
+    return fail('진행 중인 경기가 있다', state);
+  }
+  const c = state.club;
+  if ((c.promoProgress || 0) < PROMO_TARGET) {
+    return fail(`승급 게이지가 부족하다 (${c.promoProgress || 0}/${PROMO_TARGET})`, state);
+  }
+  const boss = DIVISION_BOSSES[c.division];
+  const away = aiLineup(genAITeam(state, bossClubOf(state), boss.size, `boss${boss.division}`, boss.bonusLv));
+  c.freeBoard = true;
+  return launchBattle(state, {
+    mode: 'boss',
+    title: boss.division === 1 ? '1부 최종 결전' : `${boss.division}부 승급 보스전`,
+    oppName: boss.name,
+    away,
+    mapId: boss.mapId,
+    autoFill: cmd.autoFill,
+    boss: { division: boss.division, name: boss.name, rewardGold: boss.rewardGold, rewardRenown: boss.rewardRenown, nextDivision: boss.nextDivision },
+  });
+}
+
+function refreshMatchBoard(state) {
+  if (state.battle && !state.battle.finished) {
+    return fail('진행 중인 경기가 있다', state);
+  }
+  if (!canSpend(state, BOARD_REFRESH_COST)) {
+    return fail(`골드 부족(${BOARD_REFRESH_COST}G 필요)`, state);
+  }
+  state.club.gold -= BOARD_REFRESH_COST;
+  state.schedule.boardNonce = (state.schedule.boardNonce || 0) + 1;
+  buildMatchBoard(state);
+  log(state, `매치 보드 새로고침 (-${BOARD_REFRESH_COST}G)`);
+  return okRes(state, [{ type: 'matchBoardRefreshed', cost: BOARD_REFRESH_COST }]);
+}
+
+// 보드·보스 경기 결과 반영(정규 순위표와 무관)
+function settleBoardResult(state, b, result, events) {
+  const c = state.club;
+  const sc = state.schedule;
+  sc.lastBoardUnitIds = b.homeUnitIds.slice();
+  if (b.board) {
+    if (result === 'win') {
+      const before = c.promoProgress || 0;
+      c.promoProgress = Math.min(PROMO_TARGET, before + b.board.promoPoints);
+      if (before < PROMO_TARGET && c.promoProgress >= PROMO_TARGET) {
+        log(state, `승급 게이지 ${PROMO_TARGET}/${PROMO_TARGET} — 「${DIVISION_BOSSES[c.division].name}」 승급 보스전 개방!`);
+        events.push({ type: 'bossUnlocked', division: c.division });
+      }
+    }
+    // 첫 보드 경기 직후 데뷔 C~S+ 포텐 굴림(정규 W1 데뷔전과 같은 보상)
+    if (!c.debutRollGiven) {
+      c.debutRollGiven = true;
+      const target = (b.mvpUnitId && findUnit(state, b.mvpUnitId)) || findUnit(state, 'bel');
+      if (target) {
+        pushGrowth(state, target, 'statRoll', events, true);
+      }
+    }
+    return;
+  }
+  const boss = DIVISION_BOSSES[b.boss.division] || DIVISION_BOSSES[c.division];
+  if (result !== 'win') {
+    log(state, `「${boss.name}」에게 막혔다 — 승급 게이지는 그대로, 언제든 재도전 가능`);
+    return;
+  }
+  c.promoProgress = 0;
+  for (const u of state.roster) {
+    u.form = 100;
+  }
+  if (boss.division > 1) {
+    c.division = boss.nextDivision;
+    c.trophies.push(`${boss.division}부 승급전 「${boss.name}」 격파`);
+    setupDivision(state);
+    setupLeague8(state);
+    log(state, `「${boss.name}」 격파! ${boss.division}부 → ${c.division}부 승격`);
+    events.push({ type: 'divisionPromoted', from: boss.division, to: c.division });
+  } else {
+    if (!c.trophies.includes(CHAMPION_TROPHY)) {
+      c.trophies.push(CHAMPION_TROPHY);
+    }
+    c.storyMilestone.cleared = true;
+    log(state, '용사 파티 올스타 아르토를 꺾었다! 마왕성 탈환 — 챔피언 방어전은 계속된다');
+    events.push({ type: 'castleReclaimed' });
+  }
+  sc.nextOpponent = previewOf(state, currentLeagueOpponent(state), 5, 'league');
+  buildMatchBoard(state);
 }
 
 function finishMatch(state, cmd) {
@@ -946,9 +1294,13 @@ function finishMatch(state, cmd) {
   if (!b.done) {
     runToEnd(b, events);
   }
+  const isBossLoss = b.mode === 'boss' && b.winner !== 'home';
   settleBattle(state, b, events);
   state.battle = null;
-  if (cmd && cmd.autoAdvance) {
+  // 경기 완료 = 1턴(Y-465): 모의전·드래프트·보스전 패배(무패널티 재도전)는 절대 턴을 소비하지 않는다.
+  const canAutoAdvance = b.mode !== 'mirror' && b.mode !== 'draft' && !isBossLoss;
+  const autoAdvance = canAutoAdvance && (cmd && cmd.autoAdvance !== undefined ? !!cmd.autoAdvance : true);
+  if (autoAdvance) {
     const r = advanceWeek(state);
     events.push(...r.events);
   }
@@ -964,6 +1316,9 @@ function previewBattleRewards(state, b) {
   let renown = 0;
   let xpBase = 0;
   let tomes = 0;
+  if (b.board || b.boss) {
+    return boardRewards(state, b, result);
+  }
   if (mode === 'league' || mode === 'league8' || mode === 'cup') {
     const base = result === 'win' ? WIN_PRIZE[div] : result === 'draw' ? DRAW_PRIZE : LOSS_PRIZE;
     const mult = mode === 'league8' ? 0.6 : mode === 'cup' ? 2 : 1;
@@ -1002,7 +1357,41 @@ function previewBattleRewards(state, b) {
   const chestText = isCupFinalWin
     ? '🏆 챔피언스 컵 우승 보너스 (+5,000G · 명성 +50 포함)'
     : isDebut ? '✨ 데뷔전 C~S+ 포텐 굴림 지급!' : '';
-  return { gold, renown, xpEach, tomes, chestText };
+  const promoPoints = b.board && result === 'win' ? (b.board.promoPoints || 0) : 0;
+  return { gold, renown, xpEach, tomes, promoPoints, chestText };
+}
+
+function boardRewards(state, b, result) {
+  const src = b.board || b.boss;
+  const isAcademy = b.board && b.board.kind === 'academy';
+  let gold = 0;
+  let renown = 0;
+  let xpBase = 0;
+  let tomes = b.board ? b.board.tomesReward : 0;
+  if (result === 'win') {
+    gold = src.rewardGold;
+    renown = src.rewardRenown;
+  } else if (!isAcademy && !b.boss) {
+    gold = Math.round((result === 'draw' ? DRAW_PRIZE : LOSS_PRIZE) * prizeMultOf(state));
+    renown = result === 'draw' ? 2 : 1;
+  }
+  if (b.boss) {
+    xpBase = result === 'win' ? 80 : 40;
+  } else if (isAcademy) {
+    xpBase = Math.round((result === 'win' ? 70 : 50) * (1 + 0.2 * (facLevel(state, 'academy') - 1)));
+  } else {
+    xpBase = result === 'win' ? 60 : result === 'draw' ? 45 : 35;
+  }
+  const xpMult = 1 + 0.15 * (facLevel(state, 'training') - 1) + staffBonus(state, 'training');
+  const xpEach = Math.round(xpBase * xpMult);
+  let chestText = '';
+  if (b.boss && result === 'win') {
+    chestText = b.boss.division === 1 ? `👑 마왕성 탈환! (+${gold}G · 명성 +${renown})` : `👑 승급 보스 격파! ${b.boss.division}부 → ${b.boss.nextDivision}부 (+${gold}G · 명성 +${renown})`;
+  } else if (b.board && !state.club.debutRollGiven) {
+    chestText = '✨ 데뷔전 C~S+ 포텐 굴림 지급!';
+  }
+  const promoPoints = b.board && result === 'win' ? (b.board.promoPoints || 0) : 0;
+  return { gold, renown, xpEach, tomes, promoPoints, chestText };
 }
 
 function settleBattle(state, b, events) {
@@ -1054,7 +1443,8 @@ function settleBattle(state, b, events) {
         u.career.mvps += 1;
       }
     }
-    if (mode === 'league' || mode === 'league8' || mode === 'cup') {
+    const isBossLoss = mode === 'boss' && result !== 'win';
+    if ((mode === 'league' || mode === 'league8' || mode === 'cup' || mode === 'boss') && !isBossLoss) {
       u.form = Math.max(30, u.form - 8);
     }
     if (mode === 'academy') {
@@ -1064,8 +1454,8 @@ function settleBattle(state, b, events) {
       const race = RACE_BY_ID[u.raceId];
       gainXp(state, u, Math.round(xpEach * (race.xpMult || 1)), events);
     }
-    // 부상 판정(쓰러진 선수)
-    if (!cu.alive && mode !== 'mirror' && mode !== 'draft' && mode !== 'academy') {
+    // 부상 판정(쓰러진 선수 — 모의전·드래프트·아카데미·보스전 패배 무패널티 재도전은 제외)
+    if (!cu.alive && mode !== 'mirror' && mode !== 'draft' && mode !== 'academy' && !isBossLoss) {
       const base = { low: 0.06, mid: 0.12, high: 0.2 }[u.injuryRisk] || 0.1;
       const chance = Math.max(0.01, base - 0.01 * (facLevel(state, 'infirmary') - 1) - staffBonus(state, 'medical') * 0.5);
       if (rand(state) < chance) {
@@ -1075,8 +1465,11 @@ function settleBattle(state, b, events) {
     }
     refreshValue(u);
   }
+  state.club.matchCount = (state.club.matchCount || 0) + 1;
   // 대회별 진행
-  if (mode === 'league') {
+  if (b.board || b.boss) {
+    settleBoardResult(state, b, result, events);
+  } else if (mode === 'league') {
     sc.leagueDone = true;
     recordResult(state.standings.divisionClubs, 'player', b.oppClubId, result);
     simulateAIRound(state, state.standings.divisionClubs, state.club.week - 1, 'league');
@@ -1628,15 +2021,18 @@ function advanceWeek(state) {
   }
   state.battle = null;
   const sc = state.schedule;
-  // 의무 경기 자동 진행(라카즈엘 대리 지휘)
-  if (!sc.leagueDone) {
-    autoPlay(state, 'league', events);
-  }
-  if (sc.league8Due && !sc.league8Done) {
-    autoPlay(state, 'league8', events);
-  }
-  if (sc.cupDue && !sc.cupDone) {
-    autoPlay(state, 'cup', events);
+  const freeBoard = !!state.club.freeBoard;
+  // 의무 경기 자동 진행(라카즈엘 대리 지휘) — A안 자유 매치 보드에서는 건너뛴다(Y-465)
+  if (!freeBoard) {
+    if (!sc.leagueDone) {
+      autoPlay(state, 'league', events);
+    }
+    if (sc.league8Due && !sc.league8Done) {
+      autoPlay(state, 'league8', events);
+    }
+    if (sc.cupDue && !sc.cupDone) {
+      autoPlay(state, 'cup', events);
+    }
   }
   state.battle = null;
   if (state.draft && state.draft.active && state.draft.phase === 'bracket') {
@@ -1648,8 +2044,16 @@ function advanceWeek(state) {
   }
   // 선수 주간 처리
   const playedIds = new Set();
-  for (const s of state.lineups.league5) {
-    playedIds.add(s.unitId);
+  if (freeBoard) {
+    // 자유 보드: 이번 턴 실제 출전 선수만 휴식 회복 감소(아카데미전이면 1군이 쉰다)
+    for (const id of sc.lastBoardUnitIds || []) {
+      playedIds.add(id);
+    }
+    sc.lastBoardUnitIds = [];
+  } else {
+    for (const s of state.lineups.league5) {
+      playedIds.add(s.unitId);
+    }
   }
   const fin = state.club.weekFinance;
   for (const u of state.roster.slice()) {
@@ -1751,14 +2155,16 @@ function endSeason(state, events) {
   let newDiv = oldDiv;
   let promoted = false;
   let relegated = false;
-  if (rank <= 4 && oldDiv > 1) {
+  const freeBoard = !!state.club.freeBoard;
+  // 자유 보드(Y-465): 디비전은 승급 보스전으로만 오르고 순위 강등·승격은 없다
+  if (!freeBoard && rank <= 4 && oldDiv > 1) {
     newDiv = oldDiv - 1;
     promoted = true;
-  } else if (rank >= 7 && oldDiv < 4) {
+  } else if (!freeBoard && rank >= 7 && oldDiv < 4) {
     newDiv = oldDiv + 1;
     relegated = true;
   }
-  const champion = rank === 1;
+  const champion = !freeBoard && rank === 1;
   if (champion) {
     state.club.trophies.push(`S${state.club.season} ${oldDiv}부 리그 우승`);
   }
@@ -1794,6 +2200,7 @@ function endSeason(state, events) {
       topKiller: topKill ? { unitId: topKill.id, name: topKill.name, kills: topKill.career.kills } : null,
     },
     storyCleared: state.club.storyMilestone.cleared,
+    freeBoard,
   };
   state.schedule.seasonSummary = summary;
   events.push({ type: 'seasonEnd', summary });
@@ -2335,6 +2742,12 @@ export function applyCommand(state, cmd) {
       return finishMatch(state, cmd);
     case 'advanceWeek':
       return advanceWeek(state);
+    case 'startBoardMatch':
+      return startBoardMatch(state, cmd);
+    case 'startBossMatch':
+      return startBossMatch(state, cmd);
+    case 'refreshMatchBoard':
+      return refreshMatchBoard(state);
     case 'setLineup': {
       const err = validateSlots(state, cmd.mode, cmd.slots);
       if (err) {
@@ -2828,6 +3241,7 @@ export function exportView(state) {
   const c = state.club;
   const sc = state.schedule;
   const home = homeStarterSummary(state);
+  const homePowers = homePowerBySize(state);
   return {
     seed: state.seed,
     tick: state.tick,
@@ -2853,6 +3267,10 @@ export function exportView(state) {
       rosterCap: rosterCap(state),
       trainingSlots: trainingSlots(state),
       vaultCap: vaultCap(state),
+      matchCount: c.matchCount || 0,
+      promoProgress: c.promoProgress || 0,
+      promoTarget: PROMO_TARGET,
+      freeBoard: !!c.freeBoard,
     },
     schedule: {
       week: sc.week,
@@ -2872,6 +3290,10 @@ export function exportView(state) {
       specialEntered: sc.specialEntered,
       draftCooldown: sc.draftCooldown,
       seasonSummary: sc.seasonSummary ? clone(sc.seasonSummary) : null,
+      matchBoard: (sc.matchBoard || []).map((card) => boardCardView(card, homePowers)),
+      boardRefreshCost: BOARD_REFRESH_COST,
+      bossChallenge: bossChallengeView(state),
+      homePowerBySize: homePowers,
     },
     standings: {
       divisionClubs: sortStandings(state.standings.divisionClubs).map((x) => ({ clubId: x.clubId, name: x.name, isPlayer: x.isPlayer, style: STYLES[x.style] ? STYLES[x.style].name : x.style, w: x.w, d: x.d, l: x.l, pts: x.pts, power: x.power || 0 })),
@@ -3035,8 +3457,97 @@ export function deserializeState(json) {
       }
     }
   }
+  normalizeBoardSave(s);
   if (s.battle) {
+    const nonNegInt = (v) => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+    if (s.battle.board !== undefined && s.battle.board !== null) {
+      const bd = s.battle.board;
+      if (
+        !bd || typeof bd !== 'object' || Array.isArray(bd)
+        || typeof bd.id !== 'string' || !BOARD_IDS.includes(bd.id)
+        || !['standard', 'academy', 'league8', 'bounty'].includes(bd.kind)
+        || !nonNegInt(bd.rewardGold) || !nonNegInt(bd.rewardRenown)
+        || !nonNegInt(bd.promoPoints) || !nonNegInt(bd.tomesReward)
+      ) {
+        throw new Error('arena: 손상된 저장 데이터(battle.board)');
+      }
+    }
+    if (s.battle.mode === 'boss' && (!s.battle.boss || typeof s.battle.boss !== 'object' || Array.isArray(s.battle.boss))) {
+      throw new Error('arena: 손상된 저장 데이터(battle.boss 누락)');
+    }
+    if (s.battle.boss !== undefined && s.battle.boss !== null) {
+      const bs = s.battle.boss;
+      if (
+        !bs || typeof bs !== 'object' || Array.isArray(bs)
+        || !DIVISION_BOSSES[bs.division]
+        || !nonNegInt(bs.rewardGold) || !nonNegInt(bs.rewardRenown)
+        || !DIVISION_BOSSES[bs.nextDivision]
+      ) {
+        throw new Error('arena: 손상된 저장 데이터(battle.boss)');
+      }
+    }
     normalizeBattle(s.battle, s.club.featureUp.autoOrder);
   }
   return s;
+}
+
+// 자유 매치 보드 저장 호환(Y-465): 구 세이브는 0/빈 값으로 보정 후 보드 생성, 형식 손상은 거부
+function normalizeBoardSave(s) {
+  const c = s.club;
+  const sc = s.schedule;
+  const nonNegInt = (v) => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+  for (const key of ['matchCount', 'promoProgress']) {
+    if (c[key] === undefined) {
+      c[key] = 0;
+    } else if (!nonNegInt(c[key])) {
+      throw new Error(`arena: 손상된 저장 데이터(club.${key})`);
+    }
+  }
+  c.promoProgress = Math.min(PROMO_TARGET, c.promoProgress);
+  if (c.freeBoard === undefined) {
+    c.freeBoard = false;
+  } else if (typeof c.freeBoard !== 'boolean') {
+    throw new Error('arena: 손상된 저장 데이터(club.freeBoard)');
+  }
+  if (!DIVISION_BOSSES[c.division]) {
+    throw new Error('arena: 손상된 저장 데이터(club.division)');
+  }
+  if (sc.boardNonce === undefined) {
+    sc.boardNonce = 0;
+  } else if (!nonNegInt(sc.boardNonce)) {
+    throw new Error('arena: 손상된 저장 데이터(schedule.boardNonce)');
+  }
+  if (sc.lastBoardUnitIds === undefined) {
+    sc.lastBoardUnitIds = [];
+  } else if (!Array.isArray(sc.lastBoardUnitIds) || sc.lastBoardUnitIds.some((x) => typeof x !== 'string')) {
+    throw new Error('arena: 손상된 저장 데이터(schedule.lastBoardUnitIds)');
+  }
+  if (sc.matchBoard === undefined || (Array.isArray(sc.matchBoard) && sc.matchBoard.length === 0)) {
+    buildMatchBoard(s);
+    return;
+  }
+  if (!Array.isArray(sc.matchBoard) || sc.matchBoard.length !== BOARD_IDS.length) {
+    throw new Error('arena: 손상된 저장 데이터(schedule.matchBoard)');
+  }
+  sc.matchBoard.forEach((card, i) => {
+    const src = card && card.src;
+    const club = src && src.club;
+    if (
+      !card || typeof card !== 'object' || Array.isArray(card)
+      || card.id !== BOARD_IDS[i]
+      || !['standard', 'academy', 'league8', 'bounty'].includes(card.kind)
+      || ![3, 5, 8].includes(card.size) || card.mode !== BOARD_SIZE_MODE[card.size]
+      || typeof card.mapId !== 'string' || !Object.prototype.hasOwnProperty.call(ARENA_MAP_BY_ID, card.mapId)
+      || typeof card.label !== 'string' || typeof card.opponentName !== 'string'
+      || !nonNegInt(card.rewardGold) || !nonNegInt(card.rewardRenown) || !nonNegInt(card.promoPoints) || !nonNegInt(card.tomesReward)
+      || typeof card.noFormCost !== 'boolean' || typeof card.power !== 'number'
+      || !Array.isArray(card.previewUnits) || !card.roleCounts || typeof card.roleCounts !== 'object'
+      || !src || typeof src !== 'object' || typeof src.tag !== 'string' || typeof src.levelBonus !== 'number'
+      || !club || typeof club !== 'object' || Array.isArray(club) || typeof club.clubId !== 'string'
+      || typeof club.name !== 'string' || !Object.prototype.hasOwnProperty.call(STYLES, club.style)
+      || !RACE_BY_ID[club.race] || typeof club.levelOffset !== 'number'
+    ) {
+      throw new Error(`arena: 손상된 저장 데이터(schedule.matchBoard[${i}])`);
+    }
+  });
 }

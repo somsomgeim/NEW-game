@@ -1,7 +1,7 @@
-// 세로 투기장(360×440) 고해상도 DPR 대응 Canvas 2D 렌더러 + 타격감 VFX 엔진
+// 세로 투기장(540×780 기본, battleView.arena 동적 대응) 고해상도 DPR 대응 Canvas 2D 렌더러 + 타격감 VFX 엔진
 
-export const LOGICAL_W = 360;
-export const LOGICAL_H = 440;
+export const LOGICAL_W = 540;
+export const LOGICAL_H = 780;
 
 const CLASS_SYMBOL_FALLBACK = 'melee';
 
@@ -12,9 +12,13 @@ export class ArenaRenderer {
     this.onChainKill = typeof opts.onChainKill === 'function' ? opts.onChainKill : null;
 
     this.dpr = 1;
+    this.logicalW = LOGICAL_W;
+    this.logicalH = LOGICAL_H;
     this.cssW = LOGICAL_W;
     this.cssH = LOGICAL_H;
     this.scale = 1;
+    this.offsetX = 0;
+    this.offsetY = 0;
     this.elapsed = 0;
 
     // VFX 풀
@@ -54,7 +58,9 @@ export class ArenaRenderer {
     const rect = stageEl.getBoundingClientRect();
     const availW = Math.max(160, rect.width - 8);
     const availH = Math.max(180, rect.height - 8);
-    const ratio = LOGICAL_W / LOGICAL_H;
+    const lw = Math.max(100, this.logicalW || LOGICAL_W);
+    const lh = Math.max(100, this.logicalH || LOGICAL_H);
+    const ratio = lw / lh;
 
     let cssW = availW;
     let cssH = cssW / ratio;
@@ -69,9 +75,19 @@ export class ArenaRenderer {
 
     this.canvas.style.width = `${this.cssW}px`;
     this.canvas.style.height = `${this.cssH}px`;
-    this.canvas.width = Math.max(1, Math.round(this.cssW * this.dpr));
-    this.canvas.height = Math.max(1, Math.round(this.cssH * this.dpr));
-    this.scale = (this.cssW * this.dpr) / LOGICAL_W;
+    const bufW = Math.max(1, Math.round(this.cssW * this.dpr));
+    const bufH = Math.max(1, Math.round(this.cssH * this.dpr));
+    this.canvas.width = bufW;
+    this.canvas.height = bufH;
+
+    this.scale = Math.min(bufW / lw, bufH / lh);
+    this.offsetX = (bufW - lw * this.scale) * 0.5;
+    this.offsetY = (bufH - lh * this.scale) * 0.5;
+  }
+
+  _getFontPxRatio() {
+    const cssW = Math.max(200, this.cssW || this.logicalW || LOGICAL_W);
+    return Math.max(1, (this.logicalW || LOGICAL_W) / cssW);
   }
 
   consumeEvents(events, battleView) {
@@ -400,6 +416,18 @@ export class ArenaRenderer {
     const ctx = this.ctx;
     if (!ctx) return;
 
+    if (battleView && battleView.arena) {
+      const aw = Number(battleView.arena.w) || LOGICAL_W;
+      const ah = Number(battleView.arena.h) || LOGICAL_H;
+      if (aw !== this.logicalW || ah !== this.logicalH) {
+        this.logicalW = aw;
+        this.logicalH = ah;
+        if (this.canvas.parentElement) {
+          this.resizeToStage(this.canvas.parentElement);
+        }
+      }
+    }
+
     const dt = Math.min(0.05, Math.max(0, dtSec));
     const simDt = battleView && battleView.paused ? 0 : dt;
     this.elapsed += simDt;
@@ -440,7 +468,9 @@ export class ArenaRenderer {
       }
     }
 
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.save();
+    ctx.translate(this.offsetX, this.offsetY);
     ctx.scale(this.scale, this.scale);
 
     // 미세 화면 잔떨림
@@ -531,66 +561,109 @@ export class ArenaRenderer {
   }
 
   _drawArenaFloor(ctx, battleView) {
+    const W = this.logicalW || LOGICAL_W;
+    const H = this.logicalH || LOGICAL_H;
+    const arenaScale = W / 360;
+    const pxRatio = this._getFontPxRatio();
+    const topZoneY = Math.round(H * (250 / 780));
+    const botZoneY = Math.round(H * (530 / 780));
+
     // 어두운 마계 투기장 바닥
-    const grad = ctx.createRadialGradient(LOGICAL_W / 2, LOGICAL_H / 2, 20, LOGICAL_W / 2, LOGICAL_H / 2, 270);
-    grad.addColorStop(0, '#1a1f31');
-    grad.addColorStop(0.65, '#121522');
+    const grad = ctx.createRadialGradient(W / 2, H / 2, 30 * arenaScale, W / 2, H / 2, Math.max(W, H) * 0.56);
+    grad.addColorStop(0, '#1b2134');
+    grad.addColorStop(0.65, '#121523');
     grad.addColorStop(1, '#0b0d15');
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.fillRect(0, 0, W, H);
 
-    // 적진(상단) vs 아군진(하단) 은은한 진영 틴트
+    // 상단 적진(0..250) vs 중앙 격전지(250..530) vs 하단 아군진(530..780) 진영 틴트
     const hasTelegraph = Boolean(battleView && battleView.awayOrderTelegraph);
-    const topAlpha = hasTelegraph ? (0.2 + 0.12 * Math.sin(this.elapsed * 18)) : 0.11;
-    const topGlow = ctx.createLinearGradient(0, 0, 0, 140);
+    const topAlpha = hasTelegraph ? (0.22 + 0.12 * Math.sin(this.elapsed * 18)) : 0.12;
+    const topGlow = ctx.createLinearGradient(0, 0, 0, topZoneY);
     topGlow.addColorStop(0, `rgba(255, 88, 107, ${topAlpha.toFixed(3)})`);
-    topGlow.addColorStop(1, 'rgba(255, 88, 107, 0)');
+    topGlow.addColorStop(1, 'rgba(255, 88, 107, 0.01)');
     ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, LOGICAL_W, 140);
+    ctx.fillRect(0, 0, W, topZoneY);
 
-    const botGlow = ctx.createLinearGradient(0, LOGICAL_H - 140, 0, LOGICAL_H);
-    botGlow.addColorStop(0, 'rgba(110, 92, 255, 0)');
-    botGlow.addColorStop(1, 'rgba(110, 92, 255, 0.13)');
+    // 중앙 격전지 은은한 하이라이트
+    ctx.fillStyle = 'rgba(130, 148, 224, 0.025)';
+    ctx.fillRect(10, topZoneY, W - 20, botZoneY - topZoneY);
+
+    const botGlow = ctx.createLinearGradient(0, botZoneY, 0, H);
+    botGlow.addColorStop(0, 'rgba(92, 132, 255, 0.01)');
+    botGlow.addColorStop(1, 'rgba(92, 132, 255, 0.14)');
     ctx.fillStyle = botGlow;
-    ctx.fillRect(0, LOGICAL_H - 140, LOGICAL_W, 140);
+    ctx.fillRect(0, botZoneY, W, H - botZoneY);
 
-    // 타일 격자선
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+    // 타일 격자선 (540×780 기준 균형 잡힌 타일 비율)
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.036)';
     ctx.lineWidth = 1;
-    for (let x = 36; x < LOGICAL_W; x += 36) {
+    const stepX = W / 10;
+    const stepY = H / 14;
+    for (let x = stepX; x < W - 2; x += stepX) {
       ctx.beginPath();
       ctx.moveTo(x, 12);
-      ctx.lineTo(x, LOGICAL_H - 12);
+      ctx.lineTo(x, H - 12);
       ctx.stroke();
     }
-    for (let y = 44; y < LOGICAL_H; y += 44) {
+    for (let y = stepY; y < H - 2; y += stepY) {
       ctx.beginPath();
       ctx.moveTo(12, y);
-      ctx.lineTo(LOGICAL_W - 12, y);
+      ctx.lineTo(W - 12, y);
       ctx.stroke();
     }
 
+    // 진영 영역선 (상단 적진 경계 y=250 / 하단 아군진 경계 y=530)
+    ctx.save();
+    ctx.setLineDash([8, 6]);
+    ctx.lineWidth = 1.4;
+
+    ctx.strokeStyle = 'rgba(255, 104, 124, 0.28)';
+    ctx.beginPath();
+    ctx.moveTo(16, topZoneY);
+    ctx.lineTo(W - 16, topZoneY);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(108, 152, 255, 0.28)';
+    ctx.beginPath();
+    ctx.moveTo(16, botZoneY);
+    ctx.lineTo(W - 16, botZoneY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 영역 안내 라벨 (우측 가장자리 은은하게)
+    const zoneFont = Math.max(9, Math.round(9 * pxRatio));
+    ctx.font = `700 ${zoneFont}px Pretendard, sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(255, 138, 152, 0.34)';
+    ctx.fillText('적 진영', W - 18, topZoneY - 6);
+    ctx.fillStyle = 'rgba(182, 196, 240, 0.28)';
+    ctx.fillText('중앙 격전지', W - 18, H / 2 - 6);
+    ctx.fillStyle = 'rgba(134, 174, 255, 0.34)';
+    ctx.fillText('아군 진영', W - 18, botZoneY + zoneFont + 5);
+    ctx.restore();
+
     // 외곽 투기장 보더
-    ctx.strokeStyle = battleView && battleView.suddenDeath ? 'rgba(255, 88, 107, 0.65)' : 'rgba(128, 142, 198, 0.25)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(10, 10, LOGICAL_W - 20, LOGICAL_H - 20);
+    ctx.strokeStyle = battleView && battleView.suddenDeath ? 'rgba(255, 88, 107, 0.72)' : 'rgba(128, 142, 198, 0.28)';
+    ctx.lineWidth = 2.2;
+    ctx.strokeRect(10, 10, W - 20, H - 20);
 
     // 중앙선 & 마계 투기장 원형 링
-    ctx.strokeStyle = 'rgba(164, 178, 232, 0.16)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(164, 178, 232, 0.20)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(18, LOGICAL_H / 2);
-    ctx.lineTo(LOGICAL_W - 18, LOGICAL_H / 2);
+    ctx.moveTo(18, H / 2);
+    ctx.lineTo(W - 18, H / 2);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(LOGICAL_W / 2, LOGICAL_H / 2, 74, 0, Math.PI * 2);
+    ctx.arc(W / 2, H / 2, 74 * arenaScale, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(140, 94, 255, 0.15)';
-    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = 'rgba(140, 94, 255, 0.17)';
+    ctx.setLineDash([6, 6]);
     ctx.beginPath();
-    ctx.arc(LOGICAL_W / 2, LOGICAL_H / 2, 54, 0, Math.PI * 2);
+    ctx.arc(W / 2, H / 2, 54 * arenaScale, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
   }
@@ -655,14 +728,14 @@ export class ArenaRenderer {
     }
     ctx.restore();
 
-    // 경계 난간선
+    // 경계 난간선 (540×780 가독성 보정)
     ctx.strokeStyle = '#ff7b47';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.6;
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(255, 224, 150, 0.45)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(255, 224, 150, 0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([7, 5]);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
@@ -702,21 +775,21 @@ export class ArenaRenderer {
     ctx.fill();
 
     // 돌 테두리
-    ctx.strokeStyle = '#9aa6cf';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#a8b4dc';
+    ctx.lineWidth = 2.1;
     ctx.stroke();
 
     // 상단 하이라이트 호 & 내곽 링
-    ctx.strokeStyle = 'rgba(232, 240, 255, 0.42)';
-    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = 'rgba(232, 240, 255, 0.46)';
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.arc(x, y, r * 0.72, -Math.PI * 0.85, -Math.PI * 0.15);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(20, 24, 38, 0.55)';
-    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = 'rgba(20, 24, 38, 0.6)';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.arc(x, y, r * 0.52, 0, Math.PI * 2);
+    ctx.arc(x, y, r * 0.48, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
   }
@@ -748,20 +821,19 @@ export class ArenaRenderer {
     this._roundRectPath(ctx, x, y, w, h, rad);
     ctx.fill();
 
-    // 석재 이음매 줄
+    // 석재 이음매 줄 (540×780 대형 장벽 가독성 보정)
     ctx.save();
     ctx.clip();
-    ctx.strokeStyle = 'rgba(15, 18, 30, 0.45)';
-    ctx.lineWidth = 1;
-    if (w >= h) {
-      for (let bx = x + 18; bx < x + w - 4; bx += 22) {
-        ctx.beginPath();
-        ctx.moveTo(bx, y);
-        ctx.lineTo(bx, y + h);
-        ctx.stroke();
-      }
-    } else {
-      for (let by = y + 18; by < y + h - 4; by += 22) {
+    ctx.strokeStyle = 'rgba(15, 18, 30, 0.5)';
+    ctx.lineWidth = 1.2;
+    for (let bx = x + 24; bx < x + w - 4; bx += 28) {
+      ctx.beginPath();
+      ctx.moveTo(bx, y);
+      ctx.lineTo(bx, y + h);
+      ctx.stroke();
+    }
+    if (h >= 36) {
+      for (let by = y + 26; by < y + h - 4; by += 28) {
         ctx.beginPath();
         ctx.moveTo(x, by);
         ctx.lineTo(x + w, by);
@@ -769,13 +841,13 @@ export class ArenaRenderer {
       }
     }
     // 상단 베벨 하이라이트
-    ctx.fillStyle = 'rgba(225, 234, 255, 0.22)';
-    ctx.fillRect(x, y, w, Math.min(3, h * 0.3));
+    ctx.fillStyle = 'rgba(225, 234, 255, 0.26)';
+    ctx.fillRect(x, y, w, Math.min(4.5, h * 0.25));
     ctx.restore();
 
     // 외곽 테두리
-    ctx.strokeStyle = '#8b97bf';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#9aa6cf';
+    ctx.lineWidth = 2.1;
     this._roundRectPath(ctx, x, y, w, h, rad);
     ctx.stroke();
     ctx.restore();
@@ -887,6 +959,7 @@ export class ArenaRenderer {
   _drawUnits(ctx, units, battleView = null) {
     const homeOrderActive = Boolean(battleView && battleView.activeOrderBuff);
     const awayOrderActive = Boolean(battleView && battleView.activeAwayOrderBuff);
+    const pxRatio = this._getFontPxRatio();
     const sorted = [...units].sort((a, b) => a.y - b.y);
     for (const u of sorted) {
       if (!u.alive) continue;
@@ -895,7 +968,7 @@ export class ArenaRenderer {
       const shakeY = u.shake > 0 ? Math.cos(this.elapsed * 88 + u.y) * 1.2 : 0;
       const ux = u.x + shakeX;
       const uy = u.y + shakeY;
-      const r = u.isSummon ? Math.max(8, (u.radius || 13) * 0.72) : (u.radius || 14);
+      const r = u.isSummon ? Math.max(7.5, (u.radius || 11) * 0.72) : (u.radius || 11);
 
       const isHome = u.side === 'home';
       const fillPrimary = isHome ? '#3d63dd' : '#d6455a';
@@ -976,43 +1049,47 @@ export class ArenaRenderer {
 
       // 마왕 벨 왕관 표식
       if (u.isBel) {
-        this._drawBelCrown(ctx, ux, uy - r - 5);
+        this._drawBelCrown(ctx, ux, uy - r - 6);
       }
 
-      // 머리 위 미니 HP + 보호막 바
-      const barW = u.isSummon ? 22 : 28;
-      const barH = 3.6;
+      // 머리 위 미니 HP + 보호막 바 (540×780 가독성 보정)
+      const barW = Math.round((u.isSummon ? 24 : 30) * Math.max(1, pxRatio * 0.9));
+      const barH = Math.max(4, Math.round(3.8 * Math.max(1, pxRatio * 0.9)));
       const bx = ux - barW / 2;
-      const by = uy - r - (u.isBel ? 13 : 8);
+      const by = uy - r - (u.isBel ? 14 : 9);
       const hpRatio = Math.max(0, Math.min(1, (u.hp || 0) / Math.max(1, u.maxHp || 1)));
 
-      ctx.fillStyle = 'rgba(7, 9, 15, 0.85)';
-      ctx.fillRect(bx - 0.5, by - 0.5, barW + 1, barH + 1);
+      ctx.fillStyle = 'rgba(7, 9, 15, 0.88)';
+      ctx.fillRect(bx - 0.8, by - 0.8, barW + 1.6, barH + 1.6);
       ctx.fillStyle = isHome ? '#41de95' : '#ff586b';
       ctx.fillRect(bx, by, barW * hpRatio, barH);
 
       if (u.shield > 0) {
         const shRatio = Math.min(1, u.shield / Math.max(1, u.maxHp || 1));
         ctx.fillStyle = '#6ce0ff';
-        ctx.fillRect(bx, by, barW * shRatio, 1.8);
+        ctx.fillRect(bx, by, barW * shRatio, Math.max(2, barH * 0.48));
       }
 
       // 시전 중 미니 게이지
       if (u.casting) {
         const castProg = Math.max(0, Math.min(1, u.casting.progress || 0));
         ctx.fillStyle = '#1b2033';
-        ctx.fillRect(bx, uy + r + 3, barW, 2.5);
+        ctx.fillRect(bx, uy + r + 3, barW, 2.8);
         ctx.fillStyle = '#ffd166';
-        ctx.fillRect(bx, uy + r + 3, barW * castProg, 2.5);
+        ctx.fillRect(bx, uy + r + 3, barW * castProg, 2.8);
       }
 
-      // 이름 라벨 (간결하게)
+      // 이름 라벨 (간결하게 + 최소 폰트 보정)
       if (!u.isSummon) {
-        ctx.font = 'bold 8.5px Pretendard, sans-serif';
+        const nameFontPx = Math.max(9, Math.round(9 * pxRatio));
+        ctx.font = `bold ${nameFontPx}px Pretendard, sans-serif`;
         ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(240, 244, 255, 0.88)';
         const label = (u.name || '').slice(0, 6);
-        ctx.fillText(label, ux, by - 2);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = 'rgba(7, 9, 15, 0.92)';
+        ctx.strokeText(label, ux, by - 3);
+        ctx.fillStyle = 'rgba(242, 246, 255, 0.94)';
+        ctx.fillText(label, ux, by - 3);
       }
 
       ctx.restore();
@@ -1336,11 +1413,13 @@ export class ArenaRenderer {
   }
 
   _drawWindupLabels(ctx) {
+    const pxRatio = this._getFontPxRatio();
+    const fontPx = Math.max(10, Math.round(10 * pxRatio));
     for (const w of this.windupLabels) {
       const alpha = Math.max(0, 1 - w.life / w.maxLife);
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = '800 9.5px Pretendard, sans-serif';
+      ctx.font = `800 ${fontPx}px Pretendard, sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillStyle = '#0e111d';
       ctx.fillText(w.name, w.x + 1, w.y + 1);
@@ -1351,6 +1430,9 @@ export class ArenaRenderer {
   }
 
   _drawPopups(ctx) {
+    const pxRatio = this._getFontPxRatio();
+    const bigFontPx = Math.max(14, Math.round(14 * pxRatio));
+    const normFontPx = Math.max(11, Math.round(11 * pxRatio));
     for (const p of this.popups) {
       const t = p.life / p.maxLife;
       const alpha = t < 0.72 ? 1 : Math.max(0, (1 - t) / 0.28);
@@ -1367,10 +1449,10 @@ export class ArenaRenderer {
       ctx.globalAlpha = alpha;
       ctx.translate(p.x, p.y);
       ctx.scale(popScale, popScale);
-      ctx.font = p.big ? '900 14px Pretendard, sans-serif' : '800 11px Pretendard, sans-serif';
+      ctx.font = p.big ? `900 ${bigFontPx}px Pretendard, sans-serif` : `800 ${normFontPx}px Pretendard, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(7, 8, 14, 0.9)';
+      ctx.lineWidth = Math.max(3, 2.5 * pxRatio);
+      ctx.strokeStyle = 'rgba(7, 8, 14, 0.92)';
       ctx.strokeText(str, 0, 0);
       ctx.fillStyle = p.color;
       ctx.fillText(str, 0, 0);
@@ -1379,6 +1461,12 @@ export class ArenaRenderer {
   }
 
   _drawOrderWaves(ctx) {
+    const W = this.logicalW || LOGICAL_W;
+    const H = this.logicalH || LOGICAL_H;
+    const arenaScale = W / 360;
+    const pxRatio = this._getFontPxRatio();
+    const waveFontPx = Math.max(16, Math.round(16 * pxRatio));
+
     for (const w of this.orderWaves) {
       const t = w.life / w.maxLife;
       const alpha = Math.max(0, 1 - t);
@@ -1386,37 +1474,37 @@ export class ArenaRenderer {
 
       ctx.save();
       if (w.kind === 'telegraph') {
-        const oy = LOGICAL_H * 0.24;
-        const rad = 26 + (1 - t) * 124;
+        const oy = H * 0.24;
+        const rad = (26 + (1 - t) * 124) * arenaScale;
         ctx.globalAlpha = 0.35 + 0.45 * Math.sin(this.elapsed * 20);
         ctx.strokeStyle = w.color;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 3 * arenaScale;
         ctx.setLineDash([7, 5]);
         ctx.beginPath();
-        ctx.arc(LOGICAL_W / 2, oy, rad, 0, Math.PI * 2);
+        ctx.arc(W / 2, oy, rad, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
         continue;
       }
 
-      const oy = isAway ? LOGICAL_H * 0.28 : LOGICAL_H * 0.62;
-      const textY = isAway ? (LOGICAL_H * 0.25 + t * 12) : (LOGICAL_H * 0.36 - t * 14);
+      const oy = isAway ? H * 0.28 : H * 0.62;
+      const textY = isAway ? (H * 0.25 + t * 14) : (H * 0.36 - t * 16);
       ctx.globalAlpha = alpha * 0.75;
       ctx.strokeStyle = w.color;
       ctx.lineWidth = 4 * (1 - t * 0.6);
       ctx.beginPath();
-      ctx.arc(LOGICAL_W / 2, oy, 30 + t * 240, 0, Math.PI * 2);
+      ctx.arc(W / 2, oy, (30 + t * 240) * arenaScale, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.globalAlpha = alpha;
-      ctx.font = '900 16px Pretendard, sans-serif';
+      ctx.font = `900 ${waveFontPx}px Pretendard, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.lineWidth = 4;
+      ctx.lineWidth = Math.max(4, 3.5 * pxRatio);
       ctx.strokeStyle = 'rgba(8, 10, 18, 0.92)';
-      ctx.strokeText(w.name, LOGICAL_W / 2, textY);
+      ctx.strokeText(w.name, W / 2, textY);
       ctx.fillStyle = w.color;
-      ctx.fillText(w.name, LOGICAL_W / 2, textY);
+      ctx.fillText(w.name, W / 2, textY);
       ctx.restore();
     }
   }

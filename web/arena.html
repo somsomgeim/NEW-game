@@ -17,7 +17,7 @@
           <span id="hdr-division-badge" class="badge badge-div">4부</span>
         </div>
         <div class="club-sub-row">
-          <span id="hdr-season-week" class="season-week">S1 · W1/30</span>
+          <span id="hdr-season-week" class="season-week">4부 투기장 · 제 1전 (승급 0/4)</span>
           <span id="hdr-modifier-pill" class="badge badge-mod hidden"></span>
         </div>
       </div>
@@ -46,7 +46,7 @@
       </div>
       <div class="intro-copy">
         <p class="intro-line"><strong>마왕 벨:</strong> “빼앗긴 마왕성… 4부 지하 투기장 구단부터 전부 쓸어 담아 되찾겠다!”</p>
-        <p class="intro-line"><strong>집사 라카즈엘:</strong> “초기 6인 편성을 마쳤습니다. 아래 데뷔전 버튼으로 바로 출전하시죠.”</p>
+        <p class="intro-line"><strong>집사 라카즈엘:</strong> “초기 6인 편성을 마쳤습니다. 아래 매치 보드에서 첫 대전을 골라 바로 출전하시죠.”</p>
       </div>
       <button id="btn-dismiss-intro" class="intro-close-btn" type="button">닫기 ✕</button>
     </section>
@@ -55,107 +55,55 @@
     <main id="main-content">
       <!-- 1. 경기 탭 -->
       <section id="tab-match" class="tab-panel active" aria-label="경기">
+        <!-- 최상단: 승급 보스전 배너 -->
+        <div id="boss-challenge-card" class="card boss-card"></div>
+
         <div class="card brief-card">
           <div class="brief-badge">라카즈엘 브리핑</div>
           <p id="match-brief-text" class="brief-text"></p>
         </div>
 
-        <div id="matchup-vs-card" class="card vs-matchup-card">
-          <div class="vs-top-row">
-            <div class="vs-side vs-home">
-              <span class="vs-club-tag">우리 구단</span>
-              <div class="vs-power-num" id="vs-home-power">전력 0</div>
-              <div class="vs-lvl-sub" id="vs-home-lvl">Lv.1.0</div>
-            </div>
-            <div class="vs-center">
-              <span class="vs-mark">VS</span>
-              <span id="vs-verdict-badge" class="badge vs-verdict">박빙</span>
-            </div>
-            <div class="vs-side vs-away">
-              <span id="opp-style" class="badge badge-style">-</span>
-              <div class="vs-club-name" id="opp-name">-</div>
-              <div class="vs-power-num away" id="opp-power">전력 0</div>
+        <!-- 메인: 자유 매치 보드 3택1 -->
+        <section class="match-board-section" aria-label="오늘의 매치 보드">
+          <div class="board-head-row">
+            <h2 class="section-title">오늘의 매치 보드 (3택1)</h2>
+            <div class="board-head-actions">
+              <button id="btn-refresh-board" class="btn-xs btn-gold-outline" type="button">🔄 새로고침 100G</button>
+              <button id="btn-goto-squad" class="btn-xs btn-accent-outline" type="button">⚙ 전술/배치</button>
             </div>
           </div>
+          <div id="match-board-list" class="match-board-list"></div>
+        </section>
 
-          <div class="vs-power-bar" aria-label="전력 비교">
-            <div id="vs-bar-home" class="vs-bar-fill home" style="width: 50%"></div>
-            <div id="vs-bar-away" class="vs-bar-fill away" style="width: 50%"></div>
-          </div>
-
-          <div id="vs-map-banner" class="vs-map-banner">
-            <span id="vs-map-name" class="vs-map-name">🗺 개활 투기장</span>
-            <span id="vs-map-hint" class="vs-map-hint">장애물 없음</span>
-          </div>
-
-          <div class="vs-threat-box">
-            <div id="opp-ace-line" class="vs-threat-line">상대 정보 확인 중</div>
-            <div id="opp-role-pills" class="vs-role-pills"></div>
-          </div>
-
-          <div id="opp-preview-grid" class="mini-formation-grid" aria-label="상대 진형 미리보기"></div>
-
-          <div class="vs-card-foot">
-            <span class="muted-xs">상대 3×5 진형 · 앞줄부터 전열</span>
-            <button id="btn-goto-squad" class="btn-xs btn-accent-outline" type="button">⚙ 전술/배치 변경</button>
-          </div>
-        </div>
-
-        <div class="match-actions-grid">
-          <button id="btn-play-league" class="btn btn-primary btn-cta-main" type="button">
-            <span class="cta-title">W1 데뷔전 출전!</span>
-            <span class="cta-sub">정규 5v5 · 승리 750G</span>
-          </button>
-
+        <!-- 보조 활동: 드래프트 컵 + 모의전(지형 4종) -->
+        <div class="match-aux-wrap">
           <div class="match-sub-grid">
-            <button id="btn-play-league8" class="btn btn-match-sub" type="button">
-              <span class="sub-title">8v8 대항전</span>
-              <span id="sub-league8-desc" class="sub-meta">W8·12·16·20·23·25</span>
-            </button>
-            <button id="btn-play-academy" class="btn btn-match-sub" type="button">
-              <span class="sub-title">3v3 아카데미</span>
-              <span id="sub-academy-desc" class="sub-meta">폼 소모 0 · 육성서+2</span>
-            </button>
-            <button id="btn-play-cup" class="btn btn-match-sub" type="button">
-              <span class="sub-title">챔피언스 컵</span>
-              <span id="sub-cup-desc" class="sub-meta">W26~30 상위 8팀</span>
-            </button>
-            <button id="btn-play-special" class="btn btn-match-sub" type="button">
-              <span class="sub-title">무료 특별대회</span>
-              <span id="sub-special-desc" class="sub-meta">W5·13·21</span>
-            </button>
             <button id="btn-open-draft" class="btn btn-match-sub" type="button">
-              <span class="sub-title">드래프트 컵</span>
-              <span id="sub-draft-desc" class="sub-meta">공유 풀 픽 토너먼트</span>
+              <span class="sub-title">🏆 드래프트 컵</span>
+              <span id="sub-draft-desc" class="sub-meta">공유 풀 8팀 토너먼트</span>
             </button>
-            <button id="btn-play-mirror" class="btn btn-match-sub" type="button">
-              <span class="sub-title">모의전 (Mirror)</span>
-              <span class="sub-meta">전술 테스트</span>
+            <button id="btn-toggle-mirror" class="btn btn-match-sub" type="button" aria-expanded="false">
+              <span class="sub-title">⚔ 모의전 (지형 4종)</span>
+              <span id="sub-mirror-desc" class="sub-meta">지형별 전술 테스트 ▾</span>
             </button>
           </div>
-
-          <button id="btn-advance-week" class="btn btn-advance-week" type="button">
-            다음 주로 진행 →
-          </button>
+          <div id="mirror-map-picker" class="mirror-map-picker hidden" aria-label="모의전 지형 선택"></div>
         </div>
 
-        <div class="card calendar-card">
-          <div class="card-head compact">
-            <h3 class="section-title">시즌 30주 달력</h3>
-            <span id="cal-legend" class="muted-xs">● 8v8 · ◆ 특별 · ★ 컵</span>
-          </div>
-          <div id="week-calendar-bar" class="week-calendar-bar"></div>
-        </div>
-
-        <div class="card standings-card">
-          <div class="card-head compact">
-            <h3 class="section-title">순위표</h3>
-            <div class="seg-mini">
+        <!-- 접이식 리그 순위표 -->
+        <div id="standings-card" class="card standings-card">
+          <div class="card-head compact" style="margin-bottom:0;">
+            <button id="btn-toggle-standings" class="standings-toggle-btn" type="button" aria-expanded="false">
+              <span class="section-title">리그 순위표</span>
+              <span id="standings-summary-pill" class="badge badge-style">순위 확인</span>
+              <span id="standings-chevron" class="muted-xs">▾</span>
+            </button>
+            <div id="standings-seg-wrap" class="seg-mini hidden">
               <button id="btn-standings-5" class="seg-btn active" type="button">정규 5v5</button>
               <button id="btn-standings-8" class="seg-btn" type="button">8v8 리그</button>
             </div>
           </div>
-          <div id="standings-table-wrap" class="table-wrap"></div>
+          <div id="standings-table-wrap" class="table-wrap hidden" style="margin-top:8px;"></div>
         </div>
 
         <div class="card logs-card">
@@ -402,6 +350,7 @@
       </div>
       <div id="res-highlight-box" class="highlight-box"></div>
       <div id="res-rewards-row" class="rewards-row"></div>
+      <div id="res-promo-banner" class="res-promo-banner hidden"></div>
       <div class="stats-table-wrap">
         <table class="stats-table">
           <thead>

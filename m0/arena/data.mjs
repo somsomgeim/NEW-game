@@ -449,7 +449,12 @@ export const STYLES = {
   ranged: { name: '원거리 사격', pool: ['archer', 'archer', 'stormcaller', 'guardian', 'cleric'] },
   fourKings: { name: '옛 사천왕', pool: ['spellblade', 'crusher', 'cryomancer', 'summoner', 'berserker', 'cleric'] },
   heroParty: { name: '용사 파티', pool: ['guardian', 'spellblade', 'archer', 'cleric', 'pyromancer', 'lancer'] },
+  // 승급 보스전 전용 스타일(Y-465 ARENA-F7)
+  flank: { name: '측면 기동', pool: ['lancer', 'assassin', 'berserker', 'archer', 'shaman'] },
+  magic: { name: '타락 마도', pool: ['cryomancer', 'pyromancer', 'spellblade', 'summoner', 'cleric'] },
 };
+// 일반 구단·아카데미가 고르는 스타일(보스 전용 스타일 제외)
+export const COMMON_STYLE_IDS = ['balanced', 'brawl', 'turtle', 'blitz', 'arcane', 'swarm', 'ranged'];
 
 export const RIVAL_CLUBS = {
   4: [
@@ -496,6 +501,19 @@ export const DIVISION_LEVEL = { 4: 1, 3: 6, 2: 11, 1: 16 };
 export const WIN_PRIZE = { 4: 750, 3: 1000, 2: 1250, 1: 1500 };
 export const DRAW_PRIZE = 500;
 export const LOSS_PRIZE = 300;
+
+// ─────────────────────────────────────────────────────────────
+// A안 자유 매치 보드 + 승급 보스전(Y-465 ARENA-F7)
+// ─────────────────────────────────────────────────────────────
+export const PROMO_TARGET = 4;
+export const BOARD_REFRESH_COST = 100;
+export const DIVISION_BOSSES = {
+  4: { division: 4, name: '지하 투기장 군주 그로크', style: 'brawl', race: 'orc', mapId: 'bridge', size: 5, bonusLv: 2, rewardGold: 3000, rewardRenown: 40, nextDivision: 3, desc: '4부 승급 보스전 · 좁은 용암 다리에서 그로크 군단을 격파하면 3부 승격!' },
+  3: { division: 3, name: '변경 용병왕 발더', style: 'flank', race: 'human', mapId: 'split', size: 5, bonusLv: 2, rewardGold: 5000, rewardRenown: 60, nextDivision: 2, desc: '3부 승급 보스전 · 쌍갈래 회랑에서 발더 용병단을 꺾으면 2부 승격!' },
+  2: { division: 2, name: '타락한 사천왕 가렌', style: 'magic', race: 'demon', mapId: 'pillars', size: 5, bonusLv: 2, rewardGold: 8000, rewardRenown: 80, nextDivision: 1, desc: '2부 승급 보스전 · 쌍둥이 석주에서 옛 사천왕을 꺾고 1부로!' },
+  1: { division: 1, name: '용사 파티 올스타 아르토', style: 'balanced', race: 'human', mapId: 'open', size: 5, bonusLv: 3, rewardGold: 15000, rewardRenown: 120, nextDivision: 1, desc: '1부 최종 결전 · 아르토 용사 파티를 꺾고 마왕성을 탈환하라!' },
+};
+export const CHAMPION_TROPHY = '마왕성 탈환 챔피언';
 
 export const LEAGUE8_WEEKS = [8, 12, 16, 20, 23];
 export const LEAGUE8_FINAL_WEEK = 25;
@@ -634,26 +652,27 @@ export const CLASS_PRESET_IDS = {
 // 좌표계 ARENA_W=360 × ARENA_H=440. 시작 진형(홈 y 272/322/372, 원정 68/118/168)을 가리지 않도록
 // 장애물은 중앙 구간(y 175~265)에만 둔다. kind: pillar/wall = 이동+직진 투사체 차단, lava = 이동만 차단.
 // ─────────────────────────────────────────────────────────────
+// 540×780 전장(Y-465 ARENA-F6): 장애물은 중앙 대치 구간 y 310~470에만 둔다(시작 진형 y<=220 / y>=560 미침범).
 export const ARENA_MAPS = [
   { id: 'open', name: '표준 개활지', hint: '장애물 없음 — 측면 우회·기동전 유리', favoredTag: '기동·측면', obstacles: [] },
   {
     id: 'pillars', name: '쌍둥이 석주', hint: '기둥 2개가 직선 투사체 차단 — 원거리 견제·근접 우회 유리', favoredTag: '엄폐·우회',
     obstacles: [
-      { shape: 'circle', x: 112, y: 220, r: 22, kind: 'pillar' },
-      { shape: 'circle', x: 248, y: 220, r: 22, kind: 'pillar' },
+      { shape: 'circle', x: 165, y: 390, r: 34, kind: 'pillar' },
+      { shape: 'circle', x: 375, y: 390, r: 34, kind: 'pillar' },
     ],
   },
   {
     id: 'bridge', name: '좁은 용암 다리', hint: '중앙 좁은 통로 격돌 — 도발 탱커·광역 휠윈드 유리', favoredTag: '도발·광역',
     obstacles: [
-      { shape: 'rect', x: 0, y: 184, w: 82, h: 72, kind: 'lava' },
-      { shape: 'rect', x: 278, y: 184, w: 82, h: 72, kind: 'lava' },
+      { shape: 'rect', x: 0, y: 325, w: 138, h: 130, kind: 'lava' },
+      { shape: 'rect', x: 402, y: 325, w: 138, h: 130, kind: 'lava' },
     ],
   },
   {
     id: 'split', name: '쌍갈래 분단 회랑', hint: '중앙 장벽으로 좌·우 분할전 — 암살 돌파·각개격파 유리', favoredTag: '분할·암살',
     obstacles: [
-      { shape: 'rect', x: 134, y: 194, w: 92, h: 52, kind: 'wall' },
+      { shape: 'rect', x: 195, y: 345, w: 150, h: 90, kind: 'wall' },
     ],
   },
 ];

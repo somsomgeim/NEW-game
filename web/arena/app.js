@@ -149,6 +149,18 @@ const BEHAVIOR_KO = {
 
 const CUSTOM_ICON_CHOICES = ['⚔', '🛡', '🎯', '🔥', '💚', '⚡', '🌪', '👑'];
 const ROLE_KO = { tank: '탱커', melee: '근접', ranged: '원거리', support: '지원' };
+const ARENA_MAP_OPTIONS = [
+  { id: 'open', name: '표준 개활지', favoredTag: '기동·측면', hint: '장애물 없음 — 측면 우회·기동전 유리' },
+  { id: 'pillars', name: '쌍둥이 석주', favoredTag: '엄폐·우회', hint: '기둥 2개가 직선 투사체 차단' },
+  { id: 'bridge', name: '좁은 용암 다리', favoredTag: '도발·광역', hint: '중앙 좁은 통로 격돌' },
+  { id: 'split', name: '쌍갈래 분단 회랑', favoredTag: '분할·암살', hint: '중앙 장벽으로 좌·우 분할전' },
+];
+
+function getArenaMapList() {
+  const fromCat = view?.catalog?.arenaMaps || view?.catalog?.maps;
+  if (Array.isArray(fromCat) && fromCat.length > 0) return fromCat;
+  return ARENA_MAP_OPTIONS;
+}
 
 function getTacticPresets() {
   return Array.isArray(view?.catalog?.tacticPresets) ? view.catalog.tacticPresets : [];
@@ -230,18 +242,56 @@ function getUnitTacticBadge(u) {
   };
 }
 
-function computeFallbackHomeSummary() {
-  const slots = view?.lineups?.league5 || [];
+function getHomePowerForSize(size) {
+  const sNum = Number(size) || 5;
+  const bySize = view?.schedule?.homePowerBySize;
+  if (bySize && Number.isFinite(Number(bySize[sNum]))) {
+    return Number(bySize[sNum]) || 0;
+  }
+  const mode = sNum === 8 ? 'league8' : sNum === 3 ? 'academy3' : 'league5';
+  const slots = view?.lineups?.[mode] || [];
   const roster = view?.roster || [];
   let units = slots.map((s) => roster.find((u) => u.id === s.unitId)).filter(Boolean);
   if (units.length === 0) {
-    units = [...roster].sort((a, b) => (b.power || 0) - (a.power || 0)).slice(0, 5);
+    units = [...roster].sort((a, b) => (b.power || 0) - (a.power || 0)).slice(0, sNum);
   }
-  const homePower = units.reduce((sum, u) => sum + (u.power || 0), 0);
-  const homeAvgLevel = units.length > 0
-    ? units.reduce((sum, u) => sum + (u.level || 1), 0) / units.length
-    : 1;
-  return { homePower, homeAvgLevel };
+  return units.reduce((sum, u) => sum + (Number(u.power) || 0), 0);
+}
+
+function getVerdictInfo(homePower, oppPower) {
+  const hp = Number(homePower) || 0;
+  const op = Math.max(1, Number(oppPower) || 1);
+  const ratio = hp / op;
+  if (ratio >= 1.12) return { text: '우세', cls: 'win' };
+  if (ratio <= 0.88) return { text: '열세', cls: 'lose' };
+  return { text: '박빙', cls: 'even' };
+}
+
+function renderRoleChipsHtml(roleCounts) {
+  if (!roleCounts || typeof roleCounts !== 'object') return '';
+  const roleOrder = ['tank', 'melee', 'ranged', 'support'];
+  return roleOrder
+    .filter((rk) => (Number(roleCounts[rk]) || 0) > 0)
+    .map((rk) => `<span class="vs-role-chip">${ROLE_KO[rk]} ${Number(roleCounts[rk]) || 0}</span>`)
+    .join('');
+}
+
+function renderMiniFormationHtml(previewUnits) {
+  const cells = new Array(15).fill(null);
+  for (const u of (Array.isArray(previewUnits) ? previewUnits : [])) {
+    const r = Math.max(0, Math.min(2, Number(u?.row) || 0));
+    const col = Math.max(0, Math.min(4, Number(u?.col) || 0));
+    cells[r * 5 + col] = u;
+  }
+  return `
+    <div class="mini-formation-grid" aria-label="상대 진형 미리보기">
+      ${cells.map((u) => {
+        if (!u) return '<div class="mini-cell">·</div>';
+        const cls = getClassName(u.classId, u.finalClassId).slice(0, 3);
+        return `<div class="mini-cell filled" title="${escHtml(u.name || '')}">${escHtml(cls)} ${Number(u.level) || 1}</div>`;
+      }).join('')}
+    </div>
+  `;
 }
 
 function getClassName(classId, finalClassId = null) {
@@ -342,6 +392,10 @@ let view = null;
 const ui = {
   activeTab: 'match',
   standingsMode: '5',
+  standingsExpanded: false,
+  mirrorPickerOpen: false,
+  bossPreviewOpen: false,
+  expandedBoardPreviews: new Set(),
   lineupMode: 'league5',
   quickSlot: null,          // { unitId, row, col } | null (짧은 탭 퀵 바)
   marketSub: 'players',
@@ -505,9 +559,15 @@ function renderAll() {
 
 function renderHeader() {
   const c = view.club;
+  const s = view.schedule;
+  const div = Number(c.division) || 4;
+  const matchNum = (Number(c.matchCount) || 0) + 1;
+  const target = Number(c.promoTarget ?? s?.bossChallenge?.target ?? 4) || 4;
+  const prog = Math.max(0, Math.min(target, Number(c.promoProgress ?? s?.bossChallenge?.progress ?? 0) || 0));
+
   $('hdr-club-name').textContent = c.name || '벨의 마계 구단';
-  $('hdr-division-badge').textContent = `${c.division}부`;
-  $('hdr-season-week').textContent = `S${c.season} · W${c.week}/30`;
+  $('hdr-division-badge').textContent = `${div}부`;
+  $('hdr-season-week').textContent = `${div}부 투기장 · 제 ${matchNum}전 (승급 ${prog}/${target})`;
 
   const modPill = $('hdr-modifier-pill');
   if (c.seasonModifier) {
@@ -543,156 +603,259 @@ function renderBottomNavBadges() {
   }
 }
 
-// ======================== 1. 경기 탭 ========================
+// ======================== 1. 경기 탭 (자유 매치 보드 A안 + 승급 보스전) ========================
+function renderBossChallengeCard(s, c) {
+  const card = $('boss-challenge-card');
+  if (!card) return;
+
+  const boss = s?.bossChallenge;
+  const div = Number(boss?.division ?? c?.division ?? 4) || 4;
+  const target = Math.max(1, Number(boss?.target ?? c?.promoTarget ?? 4) || 4);
+  const prog = Math.max(0, Math.min(target, Number(boss?.progress ?? c?.promoProgress ?? 0) || 0));
+  const unlocked = Boolean(boss?.unlocked);
+  const bossName = boss?.name || `${div}부 승급전 수문장`;
+  const mapName = boss?.mapName || '좁은 용암 다리';
+  const size = Number(boss?.size) || 5;
+
+  card.classList.toggle('unlocked', unlocked);
+
+  if (!unlocked) {
+    const pct = Math.max(0, Math.min(100, (prog / target) * 100));
+    card.innerHTML = `
+      <div class="boss-head-row">
+        <div class="boss-title-group">
+          <span class="badge badge-div">${div}부 승급전</span>
+          <span class="boss-title">${prog} / ${target}점</span>
+        </div>
+        <span class="muted-xs">${size}v${size} 보스 도전</span>
+      </div>
+      <div class="boss-gauge-track" aria-label="승급 보스전 진행도">
+        <div class="boss-gauge-fill" style="width:${pct.toFixed(1)}%"></div>
+      </div>
+      <div class="boss-locked-meta">
+        ${div}부 승급전까지 <strong>${prog} / ${target}점</strong> · 보스: <strong>${escHtml(bossName)}</strong> · 🗺 ${escHtml(mapName)}
+      </div>
+    `;
+    return;
+  }
+
+  const homePow = getHomePowerForSize(size);
+  const bossPow = Number(boss?.power) || 0;
+  const verdict = getVerdictInfo(homePow, bossPow);
+  const totalPow = Math.max(1, homePow + bossPow);
+  const homeShare = Math.max(14, Math.min(86, (homePow / totalPow) * 100));
+  const previewOpen = Boolean(ui.bossPreviewOpen);
+  const roleHtml = renderRoleChipsHtml(boss?.roleCounts);
+
+  card.innerHTML = `
+    <div class="boss-head-row">
+      <div class="boss-title-group">
+        <span class="badge badge-gold">🔥 승급 보스 해금</span>
+        <span class="boss-title">${escHtml(bossName)}</span>
+      </div>
+      <div class="board-head-actions">
+        <span class="badge badge-style">${escHtml(boss?.style || '보스')}</span>
+        <span class="badge vs-verdict ${verdict.cls}">${verdict.text}</span>
+      </div>
+    </div>
+
+    <div class="boss-unlock-vs">
+      <span class="board-pow-home">우리(${size}인) ${fmtNum(homePow)}</span>
+      <span class="muted-xs">🗺 ${escHtml(mapName)} · Lv.${Number(boss?.avgLevel || 1).toFixed(1)}</span>
+      <span class="board-pow-away">보스 ${fmtNum(bossPow)}</span>
+    </div>
+
+    <div class="vs-power-bar" aria-label="보스 전력 비교">
+      <div class="vs-bar-fill home" style="width:${homeShare.toFixed(1)}%"></div>
+      <div class="vs-bar-fill away" style="width:${(100 - homeShare).toFixed(1)}%"></div>
+    </div>
+
+    <div class="vs-threat-line">⚠ ${escHtml(boss?.threatSummary || boss?.desc || `${div}부 승급을 건 결전입니다.`)}</div>
+
+    <div class="board-card-foot">
+      <div class="board-rewards-row">
+        ${roleHtml}
+        ${Number(boss?.rewardGold) > 0 ? `<span class="board-rw-chip gold">+${fmtNum(boss.rewardGold)}G</span>` : ''}
+        ${Number(boss?.rewardRenown) > 0 ? `<span class="board-rw-chip promo">명성 +${fmtNum(boss.rewardRenown)}</span>` : ''}
+      </div>
+      ${Array.isArray(boss?.previewUnits) && boss.previewUnits.length > 0 ? `
+        <button id="btn-boss-preview" class="btn-xs" type="button">${previewOpen ? '진형 접기 ▴' : '진형 보기 ▾'}</button>
+      ` : ''}
+    </div>
+
+    ${previewOpen && Array.isArray(boss?.previewUnits) ? `
+      <div class="board-preview-wrap">
+        ${boss?.mapHint ? `<div class="muted-xs">🗺 ${escHtml(boss.mapHint)}</div>` : ''}
+        ${renderMiniFormationHtml(boss.previewUnits)}
+      </div>
+    ` : ''}
+
+    <button id="btn-play-boss" class="btn-boss-cta" type="button">
+      🔥 ${div}부 승급 보스전 도전!
+    </button>
+  `;
+}
+
+function renderMatchBoardCard(card) {
+  const cardId = String(card?.id || '');
+  const size = Number(card?.size) || 5;
+  const kind = String(card?.kind || 'standard');
+  const homePow = getHomePowerForSize(size);
+  const oppPow = Number(card?.power) || 0;
+  const verdict = getVerdictInfo(homePow, oppPow);
+  const totalPow = Math.max(1, homePow + oppPow);
+  const homeShare = Math.max(14, Math.min(86, (homePow / totalPow) * 100));
+  const isExpanded = ui.expandedBoardPreviews.has(cardId);
+
+  const kindBadgeCls = `badge-kind-${['standard', 'academy', 'league8', 'bounty'].includes(kind) ? kind : 'standard'}`;
+  const labelText = card?.label || (kind === 'academy' ? '3v3 육성' : kind === 'league8' ? '8v8 대항전' : kind === 'bounty' ? '5v5 강적' : `${size}v${size} 정규`);
+
+  const rwChips = [];
+  if (Number(card?.rewardGold) > 0) rwChips.push(`<span class="board-rw-chip gold">+${fmtNum(card.rewardGold)}G</span>`);
+  if (Number(card?.promoPoints) > 0) rwChips.push(`<span class="board-rw-chip promo">승급 +${Number(card.promoPoints) || 0}</span>`);
+  if (Number(card?.tomesReward) > 0) rwChips.push(`<span class="board-rw-chip tome">육성서 +${Number(card.tomesReward) || 0}</span>`);
+  if (Number(card?.rewardRenown) > 0) rwChips.push(`<span class="board-rw-chip">명성 +${fmtNum(card.rewardRenown)}</span>`);
+  if (card?.noFormCost) rwChips.push('<span class="board-rw-chip free">폼 소모 0</span>');
+
+  const roleHtml = renderRoleChipsHtml(card?.roleCounts);
+
+  return `
+    <article class="board-card kind-${escHtml(kind)}" data-board-card="${escHtml(cardId)}">
+      <div class="board-card-badges">
+        <div class="board-badges-left">
+          <span class="badge ${kindBadgeCls}">${escHtml(labelText)}</span>
+          <span class="badge badge-map" title="${escHtml(card?.mapHint || '')}">🗺 ${escHtml(card?.mapName || '표준 개활지')}</span>
+        </div>
+        <span class="badge vs-verdict ${verdict.cls}">${verdict.text}</span>
+      </div>
+
+      <div class="board-opp-row">
+        <div class="board-opp-main">
+          <span class="board-opp-name">${escHtml(card?.opponentName || '도전 구단')}</span>
+          <span class="badge badge-style">${escHtml(card?.style || '균형')}</span>
+        </div>
+        <span class="muted-xs">평균 Lv.${Number(card?.avgLevel || 1).toFixed(1)}</span>
+      </div>
+
+      <div class="board-power-line">
+        <span class="board-pow-home">우리(${size}인) ${fmtNum(homePow)}</span>
+        <span class="muted-xs">VS</span>
+        <span class="board-pow-away">적 ${fmtNum(oppPow)}</span>
+      </div>
+      <div class="vs-power-bar" aria-label="전력 비교">
+        <div class="vs-bar-fill home" style="width:${homeShare.toFixed(1)}%"></div>
+        <div class="vs-bar-fill away" style="width:${(100 - homeShare).toFixed(1)}%"></div>
+      </div>
+
+      <div class="vs-threat-line">⚠ ${escHtml(card?.threatSummary || '상대 정보 분석 중')}</div>
+
+      ${roleHtml ? `<div class="vs-role-pills">${roleHtml}</div>` : ''}
+
+      ${isExpanded ? `
+        <div class="board-preview-wrap">
+          <div class="muted-xs">🗺 ${escHtml(card?.mapHint || '투기장 지형 정보')}${card?.mapFavoredTag ? ` · ${escHtml(card.mapFavoredTag)}` : ''}</div>
+          ${renderMiniFormationHtml(card?.previewUnits)}
+        </div>
+      ` : ''}
+
+      <div class="board-card-foot">
+        <div class="board-rewards-row">
+          ${rwChips.join('') || '<span class="muted-xs">전투 보상</span>'}
+        </div>
+        <div class="board-foot-btns">
+          <button class="btn-xs" data-board-preview="${escHtml(cardId)}" type="button">${isExpanded ? '접기 ▴' : '미리보기 ▾'}</button>
+          <button class="btn-board-start" data-board-start="${escHtml(cardId)}" type="button">출전!</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderMirrorMapPicker() {
+  const toggleBtn = $('btn-toggle-mirror');
+  const picker = $('mirror-map-picker');
+  if (!picker || !toggleBtn) return;
+
+  toggleBtn.setAttribute('aria-expanded', String(ui.mirrorPickerOpen));
+  const subEl = $('sub-mirror-desc');
+  if (subEl) {
+    subEl.textContent = ui.mirrorPickerOpen ? '출전할 지형을 고르세요 ▴' : '지형 4종 선택 테스트 ▾';
+  }
+
+  if (!ui.mirrorPickerOpen) {
+    picker.classList.add('hidden');
+    return;
+  }
+
+  picker.classList.remove('hidden');
+  const maps = getArenaMapList();
+  picker.innerHTML = maps.map((m) => `
+    <button class="mirror-map-btn" data-mirror-map="${escHtml(m.id)}" type="button">
+      <span class="mirror-map-title">🗺 ${escHtml(m.name)}</span>
+      <span class="mirror-map-sub">${escHtml(m.favoredTag || m.hint || '')}</span>
+    </button>
+  `).join('');
+}
+
 function renderMatchTab() {
-  const s = view.schedule;
-  const c = view.club;
-  $('match-brief-text').textContent = c.rakazuelBrief || '오늘 경기를 준비하겠습니다, 벨 님.';
+  const s = view.schedule || {};
+  const c = view.club || {};
+  $('match-brief-text').textContent = c.rakazuelBrief || '오늘의 매치 보드 3건 중 유리한 전장을 골라 출전하세요.';
 
-  // 우리 vs 적 VS 매치업 카드 (ARENA-F5)
-  const opp = s.nextOpponent;
-  const fbHome = computeFallbackHomeSummary();
-  const homePower = s.homePower ?? fbHome.homePower;
-  const homeAvgLv = s.homeAvgLevel ?? fbHome.homeAvgLevel;
-  $('vs-home-power').textContent = `전력 ${fmtNum(homePower)}`;
-  $('vs-home-lvl').textContent = `평균 Lv.${Number(homeAvgLv || 1).toFixed(1)}`;
+  renderBossChallengeCard(s, c);
 
-  const nextMap = s.nextMap || { id: 'open', name: '개활 투기장', hint: '장애물 없음 — 순수 전력·진형 승부', favoredTag: '' };
-  $('vs-map-name').textContent = `🗺 ${nextMap.name || '개활 투기장'}${nextMap.favoredTag ? ` · ${nextMap.favoredTag}` : ''}`;
-  $('vs-map-hint').textContent = nextMap.hint || '';
-
-  if (opp) {
-    const oppPower = Math.max(1, opp.power || 0);
-    const ratio = homePower / oppPower;
-    const verdictEl = $('vs-verdict-badge');
-    verdictEl.classList.remove('win', 'even', 'lose');
-    if (ratio >= 1.12) {
-      verdictEl.textContent = '우세';
-      verdictEl.classList.add('win');
-    } else if (ratio <= 0.88) {
-      verdictEl.textContent = '열세';
-      verdictEl.classList.add('lose');
-    } else {
-      verdictEl.textContent = '박빙';
-      verdictEl.classList.add('even');
-    }
-
-    const totalPow = Math.max(1, homePower + oppPower);
-    const homeShare = Math.max(14, Math.min(86, (homePower / totalPow) * 100));
-    $('vs-bar-home').style.width = `${homeShare.toFixed(1)}%`;
-    $('vs-bar-away').style.width = `${(100 - homeShare).toFixed(1)}%`;
-
-    $('opp-name').textContent = opp.name || '라이벌 구단';
-    $('opp-style').textContent = opp.style || '균형';
-    $('opp-power').textContent = `전력 ${fmtNum(opp.power)} · Lv.${Number(opp.avgLevel || 1).toFixed(1)}`;
-
-    const cells = new Array(15).fill(null);
-    let ace = null;
-    for (const u of (opp.previewUnits || [])) {
-      const r = Math.max(0, Math.min(2, u.row ?? 0));
-      const col = Math.max(0, Math.min(4, u.col ?? 0));
-      cells[r * 5 + col] = u;
-      if (!ace || (u.level || 1) > (ace.level || 1)) ace = u;
-    }
-
-    $('opp-preview-grid').innerHTML = cells.map((u) => {
-      if (!u) return '<div class="mini-cell">·</div>';
-      const cls = getClassName(u.classId, u.finalClassId).slice(0, 3);
-      return `<div class="mini-cell filled" title="${escHtml(u.name)}">${escHtml(cls)} ${Number(u.level) || 1}</div>`;
-    }).join('');
-
-    $('opp-ace-line').textContent = opp.threatSummary
-      ? `⚠ ${opp.threatSummary}`
-      : ace
-        ? `에이스 경계: ${ace.name} (${getClassName(ace.classId, ace.finalClassId)} Lv.${Number(ace.level) || 1})`
-        : '상대 출전 선수 정보 확인 중';
-
-    const rc = opp.roleCounts;
-    if (rc) {
-      const roleOrder = ['tank', 'melee', 'ranged', 'support'];
-      $('opp-role-pills').innerHTML = roleOrder
-        .filter((rk) => (Number(rc[rk]) || 0) > 0)
-        .map((rk) => `<span class="vs-role-chip">${ROLE_KO[rk]} ${Number(rc[rk]) || 0}</span>`)
-        .join('');
-    } else {
-      $('opp-role-pills').innerHTML = '';
-    }
+  const refreshBtn = $('btn-refresh-board');
+  if (refreshBtn) {
+    const refreshCost = Number(s.boardRefreshCost ?? 100) || 100;
+    refreshBtn.textContent = `🔄 새로고침 ${fmtNum(refreshCost)}G`;
   }
 
-  // 출전 버튼 상태
-  const prizeMap = { 4: 750, 3: 1000, 2: 1250, 1: 1500 };
-  const winGold = prizeMap[c.division] || 750;
-  const btnLeague = $('btn-play-league');
-  const ctaTitle = btnLeague.querySelector('.cta-title');
-  const ctaSub = btnLeague.querySelector('.cta-sub');
-  if (s.leagueDone) {
-    btnLeague.disabled = true;
-    ctaTitle.textContent = `W${s.week} 정규 5v5 완료`;
-    ctaSub.textContent = '다른 경기 참여 또는 다음 주로 진행하세요';
-  } else if (c.season === 1 && s.week === 1) {
-    btnLeague.disabled = false;
-    ctaTitle.textContent = 'W1 데뷔전 출전!';
-    ctaSub.textContent = `첫 5v5 투기장 데뷔 · 승리 상금 ${winGold}G`;
-  } else {
-    btnLeague.disabled = false;
-    ctaTitle.textContent = `W${s.week} 정규 5v5 출전`;
-    ctaSub.textContent = `승리 ${fmtNum(winGold)}G · 무 500G · 패 300G`;
+  const boardListEl = $('match-board-list');
+  const board = Array.isArray(s.matchBoard) ? s.matchBoard : [];
+  if (boardListEl) {
+    if (board.length > 0) {
+      boardListEl.innerHTML = board.map((card) => renderMatchBoardCard(card)).join('');
+    } else if (s.nextOpponent) {
+      // 구 저장/미전환 상태 호환 폴백 카드
+      const fallbackCard = {
+        id: 'm0',
+        kind: 'standard',
+        label: '5v5 정규',
+        size: 5,
+        mapId: s.nextMap?.id || 'open',
+        mapName: s.nextMap?.name || '표준 개활지',
+        mapHint: s.nextMap?.hint || '',
+        mapFavoredTag: s.nextMap?.favoredTag || '',
+        opponentName: s.nextOpponent.name,
+        style: s.nextOpponent.style,
+        power: s.nextOpponent.power,
+        avgLevel: s.nextOpponent.avgLevel,
+        roleCounts: s.nextOpponent.roleCounts,
+        threatSummary: s.nextOpponent.threatSummary,
+        previewUnits: s.nextOpponent.previewUnits,
+        rewardGold: 750,
+        promoPoints: 1,
+      };
+      boardListEl.innerHTML = renderMatchBoardCard(fallbackCard);
+    } else {
+      boardListEl.innerHTML = '<div class="card"><p class="muted-xs">매치 보드를 불러오는 중입니다.</p></div>';
+    }
   }
-
-  const btn8 = $('btn-play-league8');
-  btn8.disabled = !s.league8Due || s.league8Done;
-  btn8.classList.toggle('is-due', Boolean(s.league8Due && !s.league8Done));
-  $('sub-league8-desc').textContent = s.league8Done
-    ? '이번 주 8v8 완료'
-    : s.league8Due
-      ? '이번 주 개최! (출전 가능)'
-      : 'W8·12·16·20·23·25';
-
-  const btnAcad = $('btn-play-academy');
-  btnAcad.disabled = Boolean(s.academyDone);
-  btnAcad.classList.toggle('is-due', !s.academyDone);
-  $('sub-academy-desc').textContent = s.academyDone ? '이번 주 완료' : '폼 소모 0 · 육성서+2';
-
-  const btnCup = $('btn-play-cup');
-  btnCup.disabled = !s.cupDue || s.cupDone;
-  btnCup.classList.toggle('is-due', Boolean(s.cupDue && !s.cupDone));
-  $('sub-cup-desc').textContent = s.cupDue
-    ? (s.cupDone ? '이번 주 컵 완료' : `${s.cupStage || '결선'} 출전 가능!`)
-    : 'W26~30 상위 8팀';
-
-  const btnSp = $('btn-play-special');
-  btnSp.disabled = !s.specialDue;
-  btnSp.classList.toggle('is-due', Boolean(s.specialDue));
-  $('sub-special-desc').textContent = s.specialDue ? '무료 특별대회 열림!' : 'W5·13·21 개최';
 
   const btnDraft = $('btn-open-draft');
-  const cd = s.draftCooldown || 0;
-  btnDraft.disabled = cd > 0 && !(view.draft && view.draft.active);
-  $('sub-draft-desc').textContent = view.draft?.active
-    ? '진행 중인 드래프트 이어하기'
-    : cd > 0
-      ? `재사용 대기 ${cd}주`
-      : '공유 풀 8팀 토너먼트';
-
-  // 30주 미니 달력
-  const week8Set = new Set([8, 12, 16, 20, 23, 25]);
-  const spSet = new Set([5, 13, 21]);
-  const calHtml = [];
-  for (let w = 1; w <= 30; w++) {
-    const cls = ['cal-cell'];
-    if (w < s.week) cls.push('past');
-    if (w === s.week) cls.push('current');
-    if (week8Set.has(w)) cls.push('mark-8');
-    else if (spSet.has(w)) cls.push('mark-sp');
-    else if (w >= 26) cls.push('mark-cup');
-    calHtml.push(`<div class="${cls.join(' ')}">${w}</div>`);
+  if (btnDraft) {
+    const cd = Number(s.draftCooldown) || 0;
+    btnDraft.disabled = cd > 0 && !(view.draft && view.draft.active);
+    $('sub-draft-desc').textContent = view.draft?.active
+      ? '진행 중인 드래프트 이어하기'
+      : cd > 0
+        ? `재사용 대기 ${cd}턴`
+        : '공유 풀 8팀 토너먼트';
   }
-  $('week-calendar-bar').innerHTML = calHtml.join('');
 
-  // 순위표
+  renderMirrorMapPicker();
   renderStandingsTable();
 
-  // 최근 소식
   const logs = c.recentLogs || [];
   $('recent-logs-list').innerHTML = logs.length > 0
     ? logs.slice(0, 6).map((l) => `<li>${escHtml(l)}</li>`).join('')
@@ -701,15 +864,37 @@ function renderMatchTab() {
 
 function renderStandingsTable() {
   const is5 = ui.standingsMode === '5';
+  const rows5 = view.standings?.divisionClubs || [];
+  const rows8 = view.standings?.league8Clubs || [];
+  const activeRows = is5 ? rows5 : rows8;
+  const sorted = [...activeRows].sort((a, b) => (b.pts - a.pts) || (b.w - a.w));
+
+  const playerIdx = [...rows5]
+    .sort((a, b) => (b.pts - a.pts) || (b.w - a.w))
+    .findIndex((r) => r.isPlayer);
+  const playerRow = playerIdx >= 0 ? [...rows5].sort((a, b) => (b.pts - a.pts) || (b.w - a.w))[playerIdx] : null;
+  const summaryPill = $('standings-summary-pill');
+  if (summaryPill) {
+    summaryPill.textContent = playerRow
+      ? `${playerIdx + 1}위 · ${Number(playerRow.pts) || 0}pts`
+      : '순위 확인';
+  }
+
+  const toggleBtn = $('btn-toggle-standings');
+  const segWrap = $('standings-seg-wrap');
+  const wrap = $('standings-table-wrap');
+  const chev = $('standings-chevron');
+  if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(ui.standingsExpanded));
+  if (chev) chev.textContent = ui.standingsExpanded ? '▴' : '▾';
+  if (segWrap) segWrap.classList.toggle('hidden', !ui.standingsExpanded);
+  if (wrap) wrap.classList.toggle('hidden', !ui.standingsExpanded);
+
+  if (!ui.standingsExpanded || !wrap) return;
+
   $('btn-standings-5').classList.toggle('active', is5);
   $('btn-standings-8').classList.toggle('active', !is5);
 
-  const rows = is5
-    ? (view.standings?.divisionClubs || [])
-    : (view.standings?.league8Clubs || []);
-  const sorted = [...rows].sort((a, b) => (b.pts - a.pts) || (b.w - a.w));
-
-  $('standings-table-wrap').innerHTML = `
+  wrap.innerHTML = `
     <table class="rank-table">
       <thead>
         <tr>
@@ -726,10 +911,10 @@ function renderStandingsTable() {
           <tr class="${r.isPlayer ? 'is-player' : ''}">
             <td>${i + 1}</td>
             <td class="col-name">${escHtml(r.name)}</td>
-            <td>${r.w}</td>
-            <td>${r.d}</td>
-            <td>${r.l}</td>
-            <td><strong>${r.pts}</strong></td>
+            <td>${Number(r.w) || 0}</td>
+            <td>${Number(r.d) || 0}</td>
+            <td>${Number(r.l) || 0}</td>
+            <td><strong>${Number(r.pts) || 0}</strong></td>
           </tr>
         `).join('')}
       </tbody>
@@ -1703,24 +1888,7 @@ function openLoanModal(candidateId) {
   `;
 }
 
-function openSpecialModal() {
-  const opts = view.schedule.specialOptions || [];
-  const entered = view.schedule.specialEntered;
-  $('modal-backdrop').classList.remove('hidden');
-  $('modal-market-action').classList.remove('hidden');
-  $('mkt-modal-title').textContent = `무료 특별대회 신청 (W${view.club.week})`;
-  $('mkt-modal-body').innerHTML = `
-    <div class="muted-xs">무료 특별대회 2안 중 1개를 신청하면 다음 주에 자동 개최·보상 지급됩니다.</div>
-    <div class="modal-body-stack" style="margin-top:8px;">
-      ${opts.map((opt) => `
-        <button class="btn ${entered === opt.id ? 'btn-primary' : 'btn-ghost'}" data-special-enter="${opt.id}" type="button" style="text-align:left;">
-          <strong>${escHtml(opt.name)}${entered === opt.id ? ' (신청됨)' : ''}</strong>
-          <div class="muted-xs">${escHtml(opt.desc || '')}</div>
-        </button>
-      `).join('') || '<p class="muted-xs">이번 주에 신청 가능한 특별대회가 없습니다.</p>'}
-    </div>
-  `;
-}
+
 
 // ======================== 4. 구단 탭 ========================
 function renderClubTab() {
@@ -1887,13 +2055,19 @@ function openSeasonModal() {
     sum.relegated ? `${sum.division}부 ${sum.rank}위 — ${nextDiv}부 강등 (다음 시즌 반등 도전!)` :
     `${sum.division || view.club.division}부 ${sum.rank || '-'}위 · 30주 완주 (${sum.cupResult || '컵 종료'})`
   );
+  const rankNum = Number(sum.rank);
+  const rankText = Number.isFinite(rankNum) && rankNum > 0 ? String(rankNum) : '-';
+  const recW = Number(rec.w) || 0;
+  const recD = Number(rec.d) || 0;
+  const recL = Number(rec.l) || 0;
+  const safeNextDiv = Number(nextDiv) || Number(view.club.division) || 4;
   $('season-modal-body').innerHTML = `
     <div class="highlight-box">${escHtml(headline)}</div>
     <div class="detail-grid-4">
-      <div class="stat-box"><span>최종 순위</span><strong>${sum.rank || '-'}위</strong></div>
-      <div class="stat-box"><span>승/무/패</span><strong>${rec.w}/${rec.d}/${rec.l}</strong></div>
+      <div class="stat-box"><span>최종 순위</span><strong>${rankText}위</strong></div>
+      <div class="stat-box"><span>승/무/패</span><strong>${recW}/${recD}/${recL}</strong></div>
       <div class="stat-box"><span>시즌 MVP</span><strong>${escHtml(mvpName)}</strong></div>
-      <div class="stat-box"><span>다음 디비전</span><strong>${nextDiv}부</strong></div>
+      <div class="stat-box"><span>다음 디비전</span><strong>${safeNextDiv}부</strong></div>
     </div>
   `;
 }
@@ -2324,16 +2498,44 @@ function openBattleResultModal() {
   $('res-highlight-box').textContent = `결정적 하이라이트: ${b.highlightText || '치열한 투기장 혈투가 펼쳐졌습니다.'}`;
 
   const rw = b.rewards;
-  if (rw && (rw.gold || rw.renown || rw.xpEach || rw.tomes || rw.chestText)) {
+  if (rw && (rw.gold || rw.renown || rw.xpEach || rw.tomes || rw.promoPoints || rw.chestText)) {
     const chips = [];
     if (rw.gold) chips.push(`<span class="reward-chip" style="color:var(--accent-gold);">+${fmtNum(rw.gold)}G</span>`);
-    if (rw.renown) chips.push(`<span class="reward-chip" style="color:var(--accent-violet);">명성 +${rw.renown}</span>`);
-    if (rw.xpEach) chips.push(`<span class="reward-chip" style="color:var(--accent-cyan);">경험치 +${rw.xpEach}</span>`);
-    if (rw.tomes) chips.push(`<span class="reward-chip" style="color:var(--accent-emerald);">육성서 +${rw.tomes}</span>`);
+    if (rw.renown) chips.push(`<span class="reward-chip" style="color:var(--accent-violet);">명성 +${fmtNum(rw.renown)}</span>`);
+    if (rw.promoPoints) chips.push(`<span class="reward-chip" style="color:#d6c2ff;">승급 +${Number(rw.promoPoints) || 0}</span>`);
+    if (rw.xpEach) chips.push(`<span class="reward-chip" style="color:var(--accent-cyan);">경험치 +${fmtNum(rw.xpEach)}</span>`);
+    if (rw.tomes) chips.push(`<span class="reward-chip" style="color:var(--accent-emerald);">육성서 +${fmtNum(rw.tomes)}</span>`);
     if (rw.chestText) chips.push(`<span class="reward-chip">${escHtml(rw.chestText)}</span>`);
     $('res-rewards-row').innerHTML = chips.join('');
   } else {
     $('res-rewards-row').innerHTML = '<span class="muted-xs">보상 없음</span>';
+  }
+
+  const promoBanner = $('res-promo-banner');
+  if (promoBanner) {
+    const promoPts = Number(rw?.promoPoints) || 0;
+    const div = Number(view.club?.division) || 4;
+    const curProg = Number(view.club?.promoProgress ?? view.schedule?.bossChallenge?.progress ?? 0) || 0;
+    const target = Number(view.club?.promoTarget ?? view.schedule?.bossChallenge?.target ?? 4) || 4;
+    const isBoss = b.mode === 'boss';
+
+    if (isBoss && b.winner === 'home') {
+      promoBanner.textContent = div > 1
+        ? `👑 ${div}부 승급 보스전 승리! 계속하기를 누르면 ${div - 1}부 투기장으로 승격합니다!`
+        : '👑 1부 마왕성 챔피언 등극! 마계 최고의 구단입니다!';
+      promoBanner.classList.remove('hidden');
+    } else if (isBoss && b.winner !== 'home') {
+      promoBanner.textContent = '보스전 아쉽게 패배 — 패널티 없이 재정비 후 언제든 재도전할 수 있습니다.';
+      promoBanner.classList.remove('hidden');
+    } else if (promoPts > 0) {
+      const nextProg = Math.min(target, curProg + promoPts);
+      promoBanner.textContent = nextProg >= target
+        ? `🔥 승급 포인트 +${promoPts} 획득! (${target}/${target} 달성 — 승급 보스전이 해금됩니다!)`
+        : `📈 승급 포인트 +${promoPts} 획득! (보스전까지 ${nextProg} / ${target})`;
+      promoBanner.classList.remove('hidden');
+    } else {
+      promoBanner.classList.add('hidden');
+    }
   }
 
   const homeUnits = (b.units || []).filter((u) => u.side === 'home' && !u.isSummon);
@@ -2632,52 +2834,87 @@ function bindEvents() {
     switchMainTab(tab);
   });
 
-  // 경기 탭 버튼들
+  // 경기 탭 버튼들 (자유 매치 보드 A안 + 보스전 + 모의전 지형 선택)
   $('btn-goto-squad')?.addEventListener('click', () => {
     audio.play('tab', 0.7);
     switchMainTab('squad');
     $('main-content').scrollTop = 0;
   });
 
-  $('btn-play-league').addEventListener('click', () => {
-    audio.play('waveStart');
-    dispatch({ type: 'startMatch', mode: 'league', autoFill: true });
+  $('boss-challenge-card')?.addEventListener('click', (e) => {
+    if (e.target.closest('#btn-play-boss')) {
+      audio.play('waveStart');
+      dispatch({ type: 'startBossMatch', autoFill: true });
+      return;
+    }
+    if (e.target.closest('#btn-boss-preview')) {
+      audio.play('click', 0.6);
+      ui.bossPreviewOpen = !ui.bossPreviewOpen;
+      renderBossChallengeCard(view.schedule, view.club);
+    }
   });
-  $('btn-play-league8').addEventListener('click', () => {
-    audio.play('waveStart');
-    dispatch({ type: 'startMatch', mode: 'league8', autoFill: true });
-  });
-  $('btn-play-academy').addEventListener('click', () => {
-    audio.play('waveStart');
-    dispatch({ type: 'startMatch', mode: 'academy', autoFill: true });
-  });
-  $('btn-play-cup').addEventListener('click', () => {
-    audio.play('waveStart');
-    dispatch({ type: 'startMatch', mode: 'cup', autoFill: true });
-  });
-  $('btn-play-special').addEventListener('click', () => {
+
+  $('btn-refresh-board')?.addEventListener('click', () => {
     audio.play('click');
-    openSpecialModal();
+    const r = dispatch({ type: 'refreshMatchBoard' });
+    if (r && r.ok !== false) {
+      ui.expandedBoardPreviews.clear();
+      showToast('매치 보드 3건을 새로고침했습니다.');
+    }
   });
-  $('btn-play-mirror').addEventListener('click', () => {
-    audio.play('waveStart');
-    dispatch({ type: 'startMatch', mode: 'mirror', autoFill: true });
+
+  $('match-board-list')?.addEventListener('click', (e) => {
+    const startBtn = e.target.closest('[data-board-start]');
+    if (startBtn) {
+      const boardId = startBtn.dataset.boardStart;
+      audio.play('waveStart');
+      const r = dispatch({ type: 'startBoardMatch', boardId, autoFill: true });
+      if (r && r.ok === false && r.reason && r.reason.includes('명령')) {
+        // 미병합 코어 폴백
+        dispatch({ type: 'startMatch', mode: 'league', autoFill: true });
+      }
+      return;
+    }
+    const prevBtn = e.target.closest('[data-board-preview]');
+    if (prevBtn) {
+      const cardId = prevBtn.dataset.boardPreview;
+      audio.play('click', 0.6);
+      if (ui.expandedBoardPreviews.has(cardId)) ui.expandedBoardPreviews.delete(cardId);
+      else ui.expandedBoardPreviews.add(cardId);
+      renderMatchTab();
+    }
   });
-  $('btn-open-draft').addEventListener('click', () => {
+
+  $('btn-open-draft')?.addEventListener('click', () => {
     audio.play('click');
     openDraftModal();
   });
-  $('btn-advance-week').addEventListener('click', () => {
-    audio.play('click');
-    dispatch({ type: 'advanceWeek' });
-    flushPlaylog(false);
+
+  $('btn-toggle-mirror')?.addEventListener('click', () => {
+    audio.play('click', 0.65);
+    ui.mirrorPickerOpen = !ui.mirrorPickerOpen;
+    renderMirrorMapPicker();
   });
 
-  $('btn-standings-5').addEventListener('click', () => {
+  $('mirror-map-picker')?.addEventListener('click', (e) => {
+    const mapBtn = e.target.closest('[data-mirror-map]');
+    if (!mapBtn) return;
+    audio.play('waveStart');
+    ui.mirrorPickerOpen = false;
+    dispatch({ type: 'startMatch', mode: 'mirror', mapId: mapBtn.dataset.mirrorMap, autoFill: true });
+  });
+
+  $('btn-toggle-standings')?.addEventListener('click', () => {
+    audio.play('click', 0.6);
+    ui.standingsExpanded = !ui.standingsExpanded;
+    renderStandingsTable();
+  });
+
+  $('btn-standings-5')?.addEventListener('click', () => {
     ui.standingsMode = '5';
     renderStandingsTable();
   });
-  $('btn-standings-8').addEventListener('click', () => {
+  $('btn-standings-8')?.addEventListener('click', () => {
     ui.standingsMode = '8';
     renderStandingsTable();
   });
@@ -3236,19 +3473,6 @@ function bindEvents() {
         closeAllOverlays();
         showToast('선수를 임대 영입했습니다!');
       }
-      return;
-    }
-    const spBtn = e.target.closest('[data-special-enter]');
-    if (spBtn) {
-      const r = dispatch({
-        type: 'enterSpecial',
-        tournamentId: spBtn.dataset.specialEnter,
-      });
-      if (r && r.ok !== false) {
-        audio.play('upgrade');
-        closeAllOverlays();
-        showToast('무료 특별대회를 신청했습니다! 다음 주에 개최됩니다.');
-      }
     }
   });
 
@@ -3313,6 +3537,10 @@ function bindEvents() {
     saveToLocal(true);
     ui.quickSlot = null;
     ui.customTacticDraft = null;
+    ui.expandedBoardPreviews.clear();
+    ui.bossPreviewOpen = false;
+    ui.mirrorPickerOpen = false;
+    ui.standingsExpanded = false;
     renderAll();
     showToast(`새 구단을 창단했습니다 (seed ${newSeed}).`);
   });
@@ -3362,20 +3590,41 @@ function bindEvents() {
   $('btn-close-bu').addEventListener('click', resumeFromBu);
   $('btn-resume-from-bu').addEventListener('click', resumeFromBu);
 
-  // 경기 결과 모달 계속하기
+  // 경기 결과 모달 계속하기 (autoAdvance: true — 자동으로 1턴 갱신 + 새 매치 보드 3장)
   $('btn-res-continue').addEventListener('click', () => {
     audio.play('click');
-    const wasDebut = view.club.season === 1 && view.club.week === 1 && view.battle?.mode === 'league';
+    const prevMatchCount = Number(view.club.matchCount) || 0;
+    const prevDiv = Number(view.club.division) || 4;
+    const prevUnlocked = Boolean(view.schedule?.bossChallenge?.unlocked);
     const prevGrowthCount = view.pendingGrowth?.length || 0;
+    const wasDebut = prevMatchCount === 0;
+
     $('modal-battle-result').classList.add('hidden');
     $('modal-backdrop').classList.add('hidden');
-    dispatch({ type: 'finishMatch', autoAdvance: false });
+    ui.expandedBoardPreviews.clear();
+
+    const battleMode = view.battle?.mode;
+    const isFreeNoTurn = battleMode === 'mirror' || battleMode === 'draft';
+    dispatch({ type: 'finishMatch', autoAdvance: !isFreeNoTurn });
+
+    const newDiv = Number(view.club.division) || 4;
+    const newUnlocked = Boolean(view.schedule?.bossChallenge?.unlocked);
     const newGrowthCount = view.pendingGrowth?.length || 0;
+
+    if (newDiv < prevDiv) {
+      audio.play('levelup');
+      showToast(`👑 ${newDiv}부 투기장으로 승격했습니다!`);
+    } else if (!prevUnlocked && newUnlocked) {
+      audio.play('levelup');
+      showToast(`🔥 ${newDiv}부 승급 보스전이 해금되었습니다!`);
+    }
+
     if (wasDebut && newGrowthCount > 0) {
       openGrowthModal();
     } else if (newGrowthCount > prevGrowthCount) {
       showToast(`성장 선택 ${newGrowthCount}건이 도착했습니다! 선수단 탭에서 확인하세요.`);
     }
+    flushPlaylog(false);
   });
 
   // 시즌 결산 모달

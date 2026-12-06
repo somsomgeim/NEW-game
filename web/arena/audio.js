@@ -6,7 +6,7 @@
 
 const STORAGE_MUTED = 'arena_sfx_muted_v1';
 const STORAGE_VOLUME = 'arena_sfx_volume_v1';
-const SFX_BASE = '/web/assets/sfx/s4';
+const SFX_BASE = new URL('../assets/sfx/s4', import.meta.url).href;
 
 const SOUND_KEYS = [
   'hit', 'swing',

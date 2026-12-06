@@ -1,6 +1,6 @@
-import * as Core from '/m0/arena/index.mjs';
-import { ArenaRenderer } from '/web/arena/renderer.js';
-import { ArenaAudio } from '/web/arena/audio.js';
+import * as Core from '../../m0/arena/index.mjs';
+import { ArenaRenderer } from './renderer.js';
+import { ArenaAudio } from './audio.js';
 
 const {
   createGame,
